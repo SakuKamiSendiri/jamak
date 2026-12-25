@@ -153,7 +153,7 @@ nav a[aria-current]{background:var(--teal);color:var(--bg);font-weight:700}
 <div class="docs" id="docs">
 <nav id="menu" aria-label="Isi dokumentasi"><h2>Mulai</h2><ul><li><a href="#pasang">Memasang Jamak</a></li><li><a href="#program-pertama">Program pertama</a></li><li><a href="#dari-python">Bedanya dengan Python</a></li></ul><h2>Dasar bahasa</h2><ul><li><a href="#variabel">Variabel dan tipe</a></li><li><a href="#teks">Teks</a></li><li><a href="#kondisi">Kondisi dan perulangan</a></li><li><a href="#koleksi">List, map, set, dan tuple</a></li><li><a href="#fungsi">Fungsi</a></li><li><a href="#struct">Struct</a></li><li><a href="#error">Menangani error</a></li><li><a href="#modul">Membagi kode ke beberapa file</a></li></ul><h2>Data dan AI</h2><ul><li><a href="#berkas">File dan CSV</a></li><li><a href="#json">JSON</a></li><li><a href="#matematika">Matematika dan matrix</a></li><li><a href="#paralel">Banyak inti prosesor</a></li><li><a href="#python">Memakai library Python</a></li><li><a href="#notebook">Jupyter dan Google Colab</a></li></ul><h2>Alat</h2><ul><li><a href="#perintah">Perintah jmk</a></li><li><a href="#tes">Menulis tes</a></li><li><a href="#vscode">VS Code</a></li></ul><h2>Referensi</h2><ul><li><a href="#bawaan">Fungsi bawaan</a></li><li><a href="#modul-bawaan">Modul bawaan</a></li><li><a href="#status">Status dan batasan</a></li></ul></nav>
 <div class="read"><div>
-<article class="page" id="pasang" data-group="Mulai" hidden><h1>Memasang Jamak</h1><p>Kamu butuh Python 3.10 atau lebih baru. Jamak dibagikan sebagai file <code>.whl</code> dan belum ada di PyPI, jadi unduh dulu file yang sesuai:</p>
+<article class="page" id="pasang" data-group="Mulai" hidden><h1>Memasang Jamak</h1><p>Kamu butuh Python 3.10 atau lebih baru. Unduh dulu file yang sesuai dengan komputermu:</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -164,19 +164,19 @@ nav a[aria-current]{background:var(--teal);color:var(--bg);font-weight:700}
 <tbody>
 <tr>
 <td>Windows</td>
-<td><code>jamak-0.11.1-py3-none-win_amd64.whl</code></td>
+<td><a href="https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak-0.11.1-py3-none-win_amd64.whl">jamak-0.11.1-py3-none-win_amd64.whl</a></td>
 </tr>
 <tr>
 <td>Linux</td>
-<td><code>jamak-0.11.1-py3-none-manylinux2014_x86_64.whl</code></td>
+<td><a href="https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak-0.11.1-py3-none-manylinux2014_x86_64.whl">jamak-0.11.1-py3-none-manylinux2014_x86_64.whl</a></td>
 </tr>
 <tr>
 <td>Mac M1 atau lebih baru</td>
-<td><code>jamak-0.11.1-py3-none-macosx_13_0_arm64.whl</code></td>
+<td><a href="https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak-0.11.1-py3-none-macosx_13_0_arm64.whl">jamak-0.11.1-py3-none-macosx_13_0_arm64.whl</a></td>
 </tr>
 <tr>
 <td>Mac Intel</td>
-<td><code>jamak-0.11.1-py3-none-macosx_13_0_x86_64.whl</code></td>
+<td><a href="https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak-0.11.1-py3-none-macosx_13_0_x86_64.whl">jamak-0.11.1-py3-none-macosx_13_0_x86_64.whl</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -204,7 +204,7 @@ pipx install ./jamak-0.11.1-py3-none-macosx_13_0_arm64.whl</code></pre></figure>
 <p>Tes otomatis lolos di Mac M1 ke atas, tapi paket ini belum banyak dicoba orang. Mac Intel belum pernah dicoba. Kalau ada masalah, <a href="https://github.com/SakuKamiSendiri/jamak/issues">laporkan di GitHub</a>.</p>
 </blockquote>
 <h2 id="pasang-google-colab-dan-jupyter">Google Colab dan Jupyter</h2>
-<p>Unggah file untuk Linux, lalu di sel pertama:</p>
+<p>Unggah file untuk Linux, lalu di sel pertama tulis perintah di bawah. Ada juga <a href="https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak_colab.ipynb">contoh notebook</a> yang bisa langsung dibuka.</p>
 <figure class="code plain"><figcaption>Notebook<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>%pip install jamak-0.11.1-py3-none-manylinux2014_x86_64.whl
 %load_ext jamak</code></pre></figure>
 <h2 id="pasang-program-percobaan">Program percobaan</h2>
@@ -932,7 +932,7 @@ func add(a: int, b: int) -&gt; int:
 <ol>
 <li>Buka <strong>Extensions</strong> di VS Code.</li>
 <li>Klik <code>...</code> di pojok atas panel, lalu pilih <strong>Install from VSIX...</strong></li>
-<li>Pilih file <code>jamak-vscode.vsix</code>.</li>
+<li>Pilih file <a href="https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak-vscode-0.11.1.vsix">jamak-vscode-0.11.1.vsix</a> yang sudah diunduh.</li>
 </ol>
 <p><code>Shift+Alt+F</code> merapikan kode. Tes bisa dijalankan dari panah di sebelah tombol jalankan.</p>
 <p>Saran otomatis setelah titik dan "go to definition" belum ada.</p></article>
