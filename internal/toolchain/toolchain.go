@@ -215,7 +215,12 @@ func Compile(code, out string, opt Options) error {
 		}
 	}
 	args = append(args, "-o", out, filepath.Join(dir, "main.c"))
+	runtimeNames := make([]string, 0, len(runtime.Sources))
 	for name := range runtime.Sources {
+		runtimeNames = append(runtimeNames, name)
+	}
+	sort.Strings(runtimeNames)
+	for _, name := range runtimeNames {
 		args = append(args, filepath.Join(lib, strings.TrimSuffix(name, ".c")+".o"))
 	}
 	if windows {
