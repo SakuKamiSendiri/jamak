@@ -1,8 +1,10 @@
 """Membuat situs dokumentasi: python3 site/build.py <keluaran.html>
 
 Setiap contoh di isi.md dijalankan dengan jmk dari folder utama, lalu hasilnya ditempel.
-Jenis blok: ```jmk (harus berhasil), ```jmk error (harus ditolak), ```jmk stop (harus berhenti
-karena kesalahan), ```jmk tes (jmk test), ```jmk python, dan ```jmk file=nama.jmk (disimpan saja).
+Jenis blok: ```jmk (harus berhasil), ```jmk-error (harus ditolak), ```jmk-stop (harus berhenti
+karena kesalahan), ```jmk-tes (jmk test), ```jmk-python, dan ```jmk-file (disimpan saja, namanya di
+baris pertama). Jenisnya menyatu dengan nama bahasanya, karena sebagian editor menghapus teks lain
+di belakang tanda ```.
 """
 import html, os, re, subprocess, sys, tempfile
 
@@ -33,7 +35,7 @@ def color(code):
 def run(code, kind, folder, name="contoh.jmk"):
     path = os.path.join(folder, name)
     open(path, "w").write(code)
-    if kind.startswith("file="):
+    if kind == "file":
         return None
     cmd = [JMK, {"tes": "test", "error": "check"}.get(kind, "run"), name]
     got = subprocess.run(cmd, cwd=folder, capture_output=True, text=True, timeout=120, env={**os.environ, "NO_COLOR": "1"})
@@ -46,12 +48,16 @@ def run(code, kind, folder, name="contoh.jmk"):
 
 def figure(code, lang, kind, folder):
     code = code.strip("\n")
+    file = ""
+    if kind == "file":
+        first, code = code.split("\n", 1)
+        file = first.strip("# ")
     if lang != "jmk":
         label = {"sh": "Terminal", "py": "Python"}.get(lang, "Notebook")
         return f'<figure class="code plain"><figcaption>{label}<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>{html.escape(code, quote=False)}</code></pre></figure>'
-    name = kind[5:] if kind.startswith("file=") else "hitung.jmk" if kind == "tes" else "contoh.jmk"
-    out = run(code + "\n", kind, folder, name)
-    head = html.escape(name) if kind.startswith("file=") else "Jamak"
+    name = "hitung.jmk" if kind == "tes" else "contoh.jmk"
+    out = run(code + "\n", kind, folder, file or name)
+    head = html.escape(file) or "Jamak"
     body = f'<figure class="code"><figcaption>{head}<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>{color(code)}</code></pre>'
     if out:
         what = {"error": "Ditolak compiler", "stop": "Program berhenti", "tes": "Hasil jmk test"}.get(kind, "Hasil")
@@ -71,9 +77,9 @@ def pages():
         blocks = []
         with tempfile.TemporaryDirectory() as folder:
             def block(m):
-                blocks.append(figure(m.group(3), m.group(1), (m.group(2) or "").strip(), folder))
+                blocks.append(figure(m.group(3), m.group(1), (m.group(2) or "")[1:], folder))
                 return f"\n\nBLOCK{len(blocks) - 1}END\n\n"
-            text = re.sub(r"^```(\w+)([^\n]*)\n([\s\S]*?)^```$", block, text, flags=re.M)
+            text = re.sub(r"^```(\w+)(-\w+)?[ \t]*\n([\s\S]*?)^```[ \t]*$", block, text, flags=re.M)
         body = markdown.markdown(text, extensions=["tables"])
         body = re.sub(r"<p>BLOCK(\d+)END</p>", lambda m: blocks[int(m.group(1))], body)
         body = body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
