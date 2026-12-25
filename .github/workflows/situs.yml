@@ -1,20 +1,17 @@
+# Menjalankan semua contoh kode di dokumentasi, lalu menyimpan halaman jadinya di site/public.
+# Vercel menayangkan folder itu, lihat vercel.json.
 name: situs
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: situs
 jobs:
   situs:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.kirim.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -26,7 +23,12 @@ jobs:
           python-version: "3.13"
       - run: pip install markdown numpy
       - run: go build -o jmk ./cmd/jmk
-      - run: mkdir _site && python site/build.py _site/index.html
-      - uses: actions/upload-pages-artifact@v3
-      - id: kirim
-        uses: actions/deploy-pages@v4
+      - run: python site/build.py site/public/index.html
+      - name: Simpan halaman jika berubah
+        run: |
+          git add site/public
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Perbarui halaman situs"
+          git push

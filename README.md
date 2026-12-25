@@ -108,7 +108,7 @@ func add(a: int, b: int) -> int:
 
 ## Dokumentasi
 
-`python3 site/build.py index.html` membuat situs dokumentasi dari `site/isi.md`. Semua contoh kodenya dijalankan dulu, dan hasilnya ditempel otomatis. Butuh `pip install markdown`.
+Isinya ada di `site/isi.md`. Setelah di-push, GitHub membuat halamannya di `site/public` dan Vercel menayangkannya. Untuk mencoba di komputer sendiri: `python3 site/build.py index.html`. Semua contoh kodenya dijalankan dulu, dan hasilnya ditempel otomatis. Butuh `pip install markdown`.
 
 ## Tes
 

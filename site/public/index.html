@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dokumentasi Jamak</title>
+<meta name="claude:search" content="Dokumentasi bahasa pemrograman Jamak (JMK) dalam bahasa Indonesia. Berisi cara memasang, panduan dasar bahasa, data dan AI, alat, serta daftar fungsi, dengan contoh kode dan hasilnya. Ada menu samping, pencarian, dan tombol salin, seperti situs dokumentasi Python atau Go.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%230f766e'/%3E%3Cpath d='M19 8v11a5 5 0 0 1-10 0' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='23' r='2' fill='%23facc15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1615);--ink:light-dark(#14201f,#e6efed);--soft:light-dark(#526462,#9db3b0);--line:light-dark(#dbe5e3,#263634);--tint:light-dark(#eef5f3,#15211f);--teal:light-dark(#0f766e,#5ed0c3);--deep:light-dark(#0b524c,#0a3b37);--sun:#facc15;
+--k:light-dark(#0b655e,#5ed0c3);--s:light-dark(#9a4a00,#f2b66d);--n:light-dark(#a3265f,#f394bd);--t:light-dark(#2456a6,#8fbcff);--c:light-dark(#5f706e,#8aa09d);--bad:light-dark(#b3261e,#ff9a90);--badbg:light-dark(#fdf0ee,#2a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal);text-underline-offset:3px}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:14px}
+pre{margin:0;overflow-x:auto;line-height:1.6;tab-size:4}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:64px;padding:0 max(16px,calc((100vw - 1360px)/2));background:var(--deep);color:#fff}
+header .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px}
+header .logo svg{width:32px;height:32px}
+header .logo small{font-weight:600;font-size:13px;color:#cfe5e2}
+header button{height:44px;border:0;border-radius:8px;background:#ffffff1f;color:#fff;cursor:pointer;padding:0 14px}
+header button:hover{background:#ffffff33}
+#find{margin-left:auto;display:flex;align-items:center;gap:10px}
+#find kbd{font:600 13px "JetBrains Mono",monospace;border:1px solid #ffffff59;border-radius:4px;padding:0 6px}
+#open svg,#find svg{width:20px;height:20px;display:block}
+@media(min-width:900px){#open{display:none}#find{min-width:240px}#find kbd{margin-left:auto}}
+@media(max-width:899px){#find kbd{display:none}}
+@media(max-width:480px){header .logo small{display:none}}
+</style>
+<header>
+<button type="button" id="open" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+<a class="logo" href="#beranda"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#fff"/><path d="M19 7v12a5 5 0 0 1-10 0" fill="none" stroke="#0f766e" stroke-width="3.6" stroke-linecap="round"/><circle cx="25" cy="24" r="2.4" fill="#eab308"/></svg>Jamak <small>0.11</small></a>
+<button type="button" id="find"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 4 4"/></svg><span>Cari</span><kbd>/</kbd></button>
+</header>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding:clamp(24px,4vw,56px) max(16px,calc((100vw - 1240px)/2)) clamp(40px,6vw,80px)}
+.hero>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.08;font-weight:800;margin:0 0 18px;text-wrap:balance;letter-spacing:-.02em}
+.hero p{font-size:17px;margin:0 0 26px;color:#e0efed;max-width:46ch}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--sun);color:#1c1a05}
+.go a+a{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff73}
+.hero .code{margin:0;border:0;box-shadow:0 24px 48px #00000047}
+.code{margin:20px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);color:var(--ink)}
+.code figcaption{display:flex;align-items:center;justify-content:space-between;padding-left:16px;font-size:13px;font-weight:600;color:var(--soft);background:var(--tint);border-bottom:1px solid var(--line)}
+.copy{border:0;background:none;color:var(--teal);font-weight:600;min-height:44px;padding:0 16px;cursor:pointer}
+.code>pre{padding:14px 16px}
+.out{border-top:1px solid var(--line);background:var(--tint);padding:10px 16px 14px}
+.out b{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+.out.bad{background:var(--badbg)}.out.bad b{color:var(--bad)}
+.k{color:var(--k);font-weight:600}.s{color:var(--s)}.n{color:var(--n)}.t{color:var(--t)}.c{color:var(--c)}.f{font-weight:600}
+@media(max-width:820px){.hero>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="beranda">
+<section class="hero"><div>
+<div><h1>Bahasa pemrograman untuk data dan AI</h1>
+<p>Jamak ditulis seperti Python, diperiksa seketat Go, lalu menjadi satu file program yang cepat. Dokumentasi ini membawamu dari program pertama sampai memakai semua inti prosesor.</p>
+<div class="go"><a href="#pasang">Pasang Jamak</a><a href="#dari-python">Sudah bisa Python?</a></div></div>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> parallel
+
+<span class="k">struct</span> <span class="f">Student</span>:
+    name: <span class="t">str</span>
+    score: <span class="t">int</span>
+
+<span class="k">func</span> <span class="f">parse</span>(line: <span class="t">str</span>) -&gt; Student <span class="k">or</span> <span class="t">Error</span>:
+    parts = line.<span class="f">split</span>(<span class="s">","</span>)
+    <span class="k">return</span> <span class="f">Student</span>(parts[<span class="n">0</span>], <span class="t">int</span>(parts[<span class="n">1</span>])?)
+
+lines = [<span class="s">"Ana,90"</span>, <span class="s">"Budi,75"</span>, <span class="s">"Citra,88"</span>]
+students = parallel.<span class="f">map</span>(parse, lines)?
+students.<span class="f">sort</span>(key=<span class="k">lambda</span> s: -s.score)
+
+<span class="k">for</span> i, s <span class="k">in</span> <span class="f">enumerate</span>(students, start=<span class="n">1</span>):
+    <span class="f">println</span>(<span class="s">f"{i}. {s.name:&lt;6} {s.score}"</span>)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">1. Ana    90
+2. Citra  88
+3. Budi   75</pre></div></figure>
+</div></section>
+<style>
+.band{padding:clamp(36px,5vw,68px) max(16px,calc((100vw - 1240px)/2))}
+.band h2{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;font-weight:800}
+.speed{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.speed p{color:var(--soft);margin:0 0 12px;max-width:52ch}
+.bars{display:grid;gap:18px}
+.bars h3{margin:0 0 4px;font-size:16px}
+.bars div div{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:10px;font-size:14px;line-height:1.7}
+.bars i{display:flex;align-items:center;gap:8px;font-style:normal;font-variant-numeric:tabular-nums}
+.bars i::before{content:"";flex:0 0 auto;width:calc(var(--w)*(100% - 76px));min-width:3px;height:14px;border-radius:3px;background:var(--line)}
+.bars .me i::before{background:var(--teal)}.bars .me{font-weight:700}
+.why{background:var(--tint)}
+.why ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 40px}
+.why h3{margin:0 0 6px;font-size:18px;line-height:1.3}.why p{margin:0;color:var(--soft)}
+.why a{font-weight:600}
+@media(max-width:820px){.speed{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band speed">
+<div><h2>Loop angka 19 sampai 32 kali lebih cepat dari Python</h2>
+<p>Program yang sama ditulis dalam tiga bahasa, dalam detik. Makin pendek makin cepat.</p>
+<p>Diukur 25 Desember 2026 dengan Jamak 0.11, Go, dan Python 3.13 di mesin cloud 2 inti. Untuk olah teks selisihnya hanya 4 kali, dan Go lebih cepat di program yang membuat banyak objek kecil.</p></div>
+<div class="bars" id="bars"></div>
+</section>
+<section class="band why"><h2>Yang membuatnya berbeda</h2>
+<ul>
+<li><h3>Error tidak bisa terlupa</h3><p>Fungsi yang bisa gagal menuliskannya di tipenya. Kalau tidak ditangani, program tidak bisa di-compile. <a href="#error">Menangani error</a></p></li>
+<li><h3>Semua inti prosesor, tanpa rebutan data</h3><p>Cukup <code>parallel.map</code>. Kode yang berbahaya ditolak sebelum berjalan. <a href="#paralel">Banyak inti</a></p></li>
+<li><h3>pandas dan PyTorch tetap bisa dipakai</h3><p>Tulis <code>use python</code>, lalu import seperti biasa. <a href="#python">Library Python</a></p></li>
+<li><h3>Hasilnya satu file</h3><p>Program bisa dijalankan di komputer lain tanpa memasang Jamak atau Python. <a href="#perintah">Perintah jmk</a></p></li>
+<li><h3>Alatnya sudah termasuk</h3><p>Tes, perapi kode, dan ekstensi VS Code tersedia sejak awal. <a href="#tes">Menulis tes</a></p></li>
+<li><h3>Masih beta</h3><p>Cocok untuk belajar dan bereksperimen. Sintaksnya masih bisa berubah sebelum 1.0. <a href="#status">Status dan batasan</a></p></li>
+</ul></section>
+</main>
+
+<style>
+.docs{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1360px;margin:auto;padding:0 16px}
+nav h2{font-size:14px;margin:22px 0 6px;font-weight:800}
+nav ul{list-style:none;margin:0;padding:0}
+nav a{display:flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:6px;color:var(--soft);text-decoration:none;font-size:15px;line-height:1.35}
+nav a:hover{color:var(--ink);background:var(--tint)}
+nav a[aria-current]{background:var(--teal);color:var(--bg);font-weight:700}
+#menu{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow-y:auto;padding:6px 16px 40px 0;border-right:1px solid var(--line)}
+.read{display:grid;grid-template-columns:minmax(0,760px) minmax(0,200px);gap:56px;padding:36px 0 56px clamp(0px,4vw,56px)}
+.page h1{font-size:clamp(32px,4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;font-weight:800}
+.page h2{font-size:24px;line-height:1.25;margin:44px 0 10px;font-weight:700}
+.page p,.page li{max-width:68ch}.page p{margin:12px 0}
+.page li{margin:6px 0}.page ul,.page ol{padding-left:22px}
+.page :not(pre)>code{background:var(--tint);border-radius:4px;padding:2px 5px;font-size:.88em;overflow-wrap:anywhere}
+.page blockquote{margin:20px 0;padding:4px 18px;background:light-dark(#fff6cf,#2b2609);border-radius:8px}
+.page table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}
+.page th{text-align:left;font-weight:700;border-bottom:2px solid var(--teal);padding:8px 14px 8px 0}
+.page td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}
+#toc{position:sticky;top:96px;align-self:start;font-size:14px}
+#toc b{display:block;margin-bottom:6px}#toc a{display:block;padding:5px 0;color:var(--soft);text-decoration:none;line-height:1.35}#toc a:hover{color:var(--teal)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.next a{text-decoration:none;font-weight:700;padding:10px 0}.next a+a,.next span+a{text-align:right}
+.next small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+#shade{position:fixed;inset:64px 0 0;background:#00000080;z-index:3}
+@media(max-width:1199px){.read{grid-template-columns:minmax(0,760px)}#toc{display:none}}
+@media(max-width:899px){.docs{grid-template-columns:minmax(0,1fr)}.read{padding-left:0;padding-top:24px}nav a{min-height:44px}
+#menu{display:none;position:fixed;z-index:4;left:0;top:64px;width:min(300px,86vw);background:var(--bg);padding:6px 14px 40px;border:0}#menu.on{display:block}}
+@media(max-width:600px){.page table{font-size:14px}.page table code{font-size:12.5px}}
+</style>
+<div class="docs" id="docs">
+<nav id="menu" aria-label="Isi dokumentasi"><h2>Mulai</h2><ul><li><a href="#pasang">Memasang Jamak</a></li><li><a href="#program-pertama">Program pertama</a></li><li><a href="#dari-python">Bedanya dengan Python</a></li></ul><h2>Dasar bahasa</h2><ul><li><a href="#variabel">Variabel dan tipe</a></li><li><a href="#teks">Teks</a></li><li><a href="#kondisi">Kondisi dan perulangan</a></li><li><a href="#koleksi">List, map, set, dan tuple</a></li><li><a href="#fungsi">Fungsi</a></li><li><a href="#struct">Struct</a></li><li><a href="#error">Menangani error</a></li><li><a href="#modul">Membagi kode ke beberapa file</a></li></ul><h2>Data dan AI</h2><ul><li><a href="#berkas">File dan CSV</a></li><li><a href="#json">JSON</a></li><li><a href="#matematika">Matematika dan matrix</a></li><li><a href="#paralel">Banyak inti prosesor</a></li><li><a href="#python">Memakai library Python</a></li><li><a href="#notebook">Jupyter dan Google Colab</a></li></ul><h2>Alat</h2><ul><li><a href="#perintah">Perintah jmk</a></li><li><a href="#tes">Menulis tes</a></li><li><a href="#vscode">VS Code</a></li></ul><h2>Referensi</h2><ul><li><a href="#bawaan">Fungsi bawaan</a></li><li><a href="#modul-bawaan">Modul bawaan</a></li><li><a href="#status">Status dan batasan</a></li></ul></nav>
+<div class="read"><div>
+<article class="page" id="pasang" data-group="Mulai" hidden><h1>Memasang Jamak</h1><p>Kamu butuh Python 3.10 atau lebih baru. Jamak dibagikan sebagai file <code>.whl</code> dan belum ada di PyPI, jadi unduh dulu file yang sesuai:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Komputer</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>jamak-0.11.1-py3-none-win_amd64.whl</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>jamak-0.11.1-py3-none-manylinux2014_x86_64.whl</code></td>
+</tr>
+<tr>
+<td>Mac M1 atau lebih baru</td>
+<td><code>jamak-0.11.1-py3-none-macosx_13_0_arm64.whl</code></td>
+</tr>
+<tr>
+<td>Mac Intel</td>
+<td><code>jamak-0.11.1-py3-none-macosx_13_0_x86_64.whl</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sesudah itu buka terminal di folder tempat file itu diunduh.</p>
+<h2 id="pasang-windows">Windows</h2>
+<p>Pasang Python dari <a href="https://www.python.org/downloads/">python.org</a> jika belum ada. Lalu di PowerShell:</p>
+<figure class="code plain"><figcaption>Terminal<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>py -m pip install jamak-0.11.1-py3-none-win_amd64.whl
+py -m jamak run halo.jmk</code></pre></figure>
+<p>Pip ikut mengunduh Zig (sekitar 100 MB) sebagai compiler C, jadi tidak ada lagi yang perlu dipasang. Perintah pertama butuh satu sampai beberapa menit, sesudahnya kurang dari satu detik.</p>
+<h2 id="pasang-linux">Linux</h2>
+<p>Contoh untuk Ubuntu dan Debian. Yang dibutuhkan hanya <code>gcc</code> dan <code>pipx</code>:</p>
+<figure class="code plain"><figcaption>Terminal<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>sudo apt install gcc pipx
+pipx ensurepath
+pipx install ./jamak-0.11.1-py3-none-manylinux2014_x86_64.whl</code></pre></figure>
+<p>Tutup lalu buka lagi terminalnya, kemudian:</p>
+<figure class="code plain"><figcaption>Terminal<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>jmk run halo.jmk</code></pre></figure>
+<h2 id="pasang-mac">Mac</h2>
+<p>Butuh macOS 13 atau lebih baru. Pasang compiler C bawaan Apple, lalu <code>pipx</code> lewat <a href="https://brew.sh">Homebrew</a>:</p>
+<figure class="code plain"><figcaption>Terminal<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>xcode-select --install
+brew install pipx
+pipx ensurepath
+pipx install ./jamak-0.11.1-py3-none-macosx_13_0_arm64.whl</code></pre></figure>
+<p>Untuk Mac Intel, ganti nama filenya. Tutup lalu buka lagi terminalnya, kemudian jalankan <code>jmk run halo.jmk</code>.</p>
+<blockquote>
+<p>Tes otomatis lolos di Mac M1 ke atas, tapi paket ini belum banyak dicoba orang. Mac Intel belum pernah dicoba. Kalau ada masalah, <a href="https://github.com/SakuKamiSendiri/jamak/issues">laporkan di GitHub</a>.</p>
+</blockquote>
+<h2 id="pasang-google-colab-dan-jupyter">Google Colab dan Jupyter</h2>
+<p>Unggah file untuk Linux, lalu di sel pertama:</p>
+<figure class="code plain"><figcaption>Notebook<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>%pip install jamak-0.11.1-py3-none-manylinux2014_x86_64.whl
+%load_ext jamak</code></pre></figure>
+<h2 id="pasang-program-percobaan">Program percobaan</h2>
+<p>Simpan ini sebagai <code>halo.jmk</code>:</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="f">println</span>(<span class="s">"Halo, dunia!"</span>)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">Halo, dunia!</pre></div></figure>
+<h2 id="pasang-kalau-ada-masalah">Kalau ada masalah</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pesan</th>
+<th>Yang dilakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jmk</code> tidak dikenal</td>
+<td>Buka terminal baru. Di Windows pakai <code>py -m jamak</code></td>
+</tr>
+<tr>
+<td><code>externally-managed-environment</code></td>
+<td>Pakai <code>pipx</code>, bukan <code>pip</code></td>
+</tr>
+<tr>
+<td><code>no C compiler found</code></td>
+<td>Linux: pasang <code>gcc</code>. Mac: <code>xcode-select --install</code></td>
+</tr>
+<tr>
+<td>pandas atau library lain tidak ditemukan</td>
+<td>Jika memakai <code>pipx</code>: <code>pipx inject jamak pandas</code></td>
+</tr>
+<tr>
+<td><code>is not a supported wheel</code></td>
+<td>Filenya untuk sistem lain, cek tabel di atas</td>
+</tr>
+</tbody>
+</table></div></article>
+<article class="page" id="program-pertama" data-group="Mulai" hidden><h1>Program pertama</h1><p>Kode dijalankan dari atas ke bawah, seperti di Python. <code>func main()</code> boleh ditulis, tapi tidak wajib.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="c"># Menghitung rata-rata nilai</span>
+scores = [<span class="n">90</span>, <span class="n">75</span>, <span class="n">82</span>]
+
+total = <span class="n">0</span>
+<span class="k">for</span> s <span class="k">in</span> scores:
+    total += s
+
+<span class="f">println</span>(<span class="s">"rata-rata:"</span>, total / <span class="f">len</span>(scores))</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">rata-rata: 82.33333333333333</pre></div></figure>
+<p>Setiap nilai yang dipisah koma dicetak dengan satu spasi di antaranya. <code>println</code> menambah ganti baris, <code>print</code> tidak.</p>
+<h2 id="program-pertama-compiler-nya-ketat">Compiler-nya ketat</h2>
+<p>Jamak memeriksa seluruh program sebelum menjalankannya. Variabel dan import yang tidak dipakai dianggap kesalahan, jadi salah ketik cepat ketahuan.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>total = <span class="n">10</span>
+totl = total + <span class="n">5</span>
+<span class="f">println</span>(total)</code></pre><div class="out bad"><b>Ditolak compiler</b><pre tabindex="0">contoh.jmk:2:1: error: variable `totl` is never used
+    totl = total + 5
+    ^^^^
+help: remove it, or name it `_` if you do not need the value</pre></div></figure>
+<h2 id="program-pertama-menjadi-satu-file-program">Menjadi satu file program</h2>
+<figure class="code plain"><figcaption>Terminal<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>jmk build halo.jmk</code></pre></figure>
+<p>Hasilnya satu file yang bisa dibagikan. Di Windows namanya <code>halo.exe</code>. Komputer lain tidak perlu memasang Jamak atau Python.</p>
+<h2 id="program-pertama-dengan-func-main">Dengan <code>func main()</code></h2>
+<p>Bentuk ini cocok untuk program yang lebih besar. Satu file memakai kode bebas atau <code>main</code>, tidak keduanya.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">func</span> <span class="f">greet</span>(name: <span class="t">str</span>) -&gt; <span class="t">str</span>:
+    <span class="k">return</span> <span class="s">"Halo, "</span> + name
+
+<span class="k">func</span> <span class="f">main</span>():
+    <span class="f">println</span>(<span class="f">greet</span>(<span class="s">"Ana"</span>))</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">Halo, Ana</pre></div></figure></article>
+<article class="page" id="dari-python" data-group="Mulai" hidden><h1>Bedanya dengan Python</h1><p>Kalau sudah bisa Python, sebagian besar Jamak langsung terbaca. Ini yang berbeda:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Python</th>
+<th>Jamak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fungsi</td>
+<td><code>def f(x):</code></td>
+<td><code>func f(x: int) -&gt; int:</code></td>
+</tr>
+<tr>
+<td>Kelas data</td>
+<td><code>class</code></td>
+<td><code>struct</code></td>
+</tr>
+<tr>
+<td>Kesalahan</td>
+<td><code>try</code> / <code>except</code></td>
+<td><code>T or Error</code>, <code>?</code>, dan <code>match</code></td>
+</tr>
+<tr>
+<td>Mencetak satu baris</td>
+<td><code>print(x)</code></td>
+<td><code>println(x)</code></td>
+</tr>
+<tr>
+<td>Tipe</td>
+<td>diperiksa saat berjalan</td>
+<td>diperiksa sebelum berjalan</td>
+</tr>
+<tr>
+<td>Variabel tak terpakai</td>
+<td>dibiarkan</td>
+<td>ditolak</td>
+</tr>
+<tr>
+<td><code>if x:</code> untuk angka</td>
+<td>boleh</td>
+<td>tulis <code>if x != 0:</code></td>
+</tr>
+<tr>
+<td>Nilai kosong</td>
+<td>variabel apa pun bisa <code>None</code></td>
+<td>hanya tipe <code>T or None</code></td>
+</tr>
+<tr>
+<td>Banyak inti</td>
+<td><code>multiprocessing</code></td>
+<td><code>parallel.map(f, items)</code></td>
+</tr>
+<tr>
+<td>Hasil</td>
+<td>butuh Python</td>
+<td>satu file program</td>
+</tr>
+</tbody>
+</table></div>
+<p>Yang tetap sama: indentasi, <code>for x in items</code>, <code>list</code>, f-string, comprehension, <code>lambda</code>, potongan <code>items[1:3]</code>, indeks negatif, dan operator matematika.</p>
+<h2 id="dari-python-jebakan-yang-sering">Jebakan yang sering</h2>
+<p><code>{}</code> dan <code>[]</code> kosong harus ditulis tipenya, karena compiler tidak bisa menebak isinya:</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>names: <span class="t">list</span>[<span class="t">str</span>] = []
+names.<span class="f">append</span>(<span class="s">"Ana"</span>)
+<span class="f">println</span>(names)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">['Ana']</pre></div></figure>
+<p><code>int</code> tidak bisa sebesar apa pun seperti di Python. Batasnya 64-bit, dan program berhenti dengan pesan jelas jika terlewati, bukan memberi hasil yang salah.</p>
+<p>Tipe variabel tidak bisa berubah di tengah jalan:</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>x = <span class="n">5</span>
+x = <span class="s">"lima"</span>
+<span class="f">println</span>(x)</code></pre><div class="out bad"><b>Ditolak compiler</b><pre tabindex="0">contoh.jmk:2:5: error: `x` is `int`, but this is `str`
+    x = "lima"
+        ^^^^^^</pre></div></figure></article>
+<article class="page" id="variabel" data-group="Dasar bahasa" hidden><h1>Variabel dan tipe</h1><p>Tipe ditebak dari nilai pertamanya. Kamu boleh menulisnya sendiri.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>age = <span class="n">20</span>                <span class="c"># int</span>
+height = <span class="n">1.65</span>           <span class="c"># float</span>
+name = <span class="s">"Ana"</span>            <span class="c"># str</span>
+active = <span class="k">True</span>           <span class="c"># bool</span>
+price: <span class="t">float</span> = <span class="n">5</span>        <span class="c"># ditulis sendiri</span>
+<span class="f">println</span>(age, height, name, active, price)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">20 1.65 Ana True 5.0</pre></div></figure>
+<h2 id="variabel-tipe-dasar">Tipe dasar</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tipe</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>bilangan bulat 64-bit</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>bilangan desimal 64-bit</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>True</code> atau <code>False</code></td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td>teks UTF-8</td>
+</tr>
+<tr>
+<td><code>rune</code></td>
+<td>satu karakter</td>
+</tr>
+<tr>
+<td><code>complex</code></td>
+<td>bilangan kompleks, <code>3 + 4j</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk data besar atau format khusus ada <code>int8</code>, <code>int16</code>, <code>int32</code>, <code>uint8</code>, <code>uint16</code>, <code>uint32</code>, <code>uint64</code>, dan <code>float32</code>. Sebagai contoh, piksel gambar cukup <code>uint8</code>.</p>
+<h2 id="variabel-mengubah-tipe">Mengubah tipe</h2>
+<p><code>int</code> otomatis menjadi <code>float</code>. Selain itu ditulis sendiri. Mengubah teks menjadi angka bisa gagal, jadi hasilnya perlu ditangani, lihat <a href="#error">Menangani error</a>.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>x = <span class="n">7</span>
+<span class="f">println</span>(x / <span class="n">2</span>, x // <span class="n">2</span>, x % <span class="n">2</span>, x ** <span class="n">2</span>)
+<span class="f">println</span>(<span class="t">float</span>(x), <span class="t">int</span>(<span class="n">3.9</span>), <span class="t">str</span>(x) + <span class="s">" apel"</span>)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">3.5 3 1 49
+7.0 3 7 apel</pre></div></figure>
+<p><code>/</code> selalu memberi <code>float</code>, dan <code>//</code> membulatkan ke bawah.</p>
+<h2 id="variabel-beberapa-variabel-sekaligus">Beberapa variabel sekaligus</h2>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>a, b = <span class="n">1</span>, <span class="n">2</span>
+a, b = b, a
+<span class="f">println</span>(a, b)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">2 1</pre></div></figure>
+<h2 id="variabel-konstanta">Konstanta</h2>
+<p>Nama dengan huruf besar semua di luar fungsi adalah konstanta. Semua fungsi bisa memakainya, dan nilainya tidak bisa diganti.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>TAX = <span class="n">0.11</span>
+
+<span class="k">func</span> <span class="f">total</span>(price: <span class="t">float</span>) -&gt; <span class="t">float</span>:
+    <span class="k">return</span> price * (<span class="n">1</span> + TAX)
+
+<span class="f">println</span>(<span class="s">f"{total(100000):,.0f}"</span>)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">111,000</pre></div></figure>
+<blockquote>
+<p>Fungsi hanya bisa memakai konstanta dari luar, bukan variabel biasa. Nilai lain diberikan lewat parameter.</p>
+</blockquote></article>
+<article class="page" id="teks" data-group="Dasar bahasa" hidden><h1>Teks</h1><p>Teks ditulis dengan <code>"</code> atau <code>'</code>, dan isinya tidak bisa diubah. Tiga tanda kutip dipakai untuk beberapa baris.</p>
+<h2 id="teks-memasukkan-nilai-ke-teks">Memasukkan nilai ke teks</h2>
+<p>Tulis <code>f</code> di depan kutip, lalu taruh nilainya di dalam <code>{}</code>. Bentuk setelah <code>:</code> sama dengan di Python.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>name = <span class="s">"Ana"</span>
+balance = <span class="n">1250000.5</span>
+<span class="f">println</span>(<span class="s">f"{name} punya Rp{balance:,.2f}"</span>)
+<span class="f">println</span>(<span class="s">f"[{name:&lt;8}] [{name:&gt;8}] [{name:^8}]"</span>)
+<span class="f">println</span>(<span class="s">f"{0.256:.1%} {42:05d} {255:x}"</span>)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">Ana punya Rp1,250,000.50
+[Ana     ] [     Ana] [  Ana   ]
+25.6% 00042 ff</pre></div></figure>
+<h2 id="teks-memotong-dan-memeriksa">Memotong dan memeriksa</h2>
+<p><code>len</code> dan potongan menghitung karakter, bukan byte, jadi aman untuk huruf selain Latin.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>text = <span class="s">"Bahasa Jamak"</span>
+<span class="f">println</span>(<span class="f">len</span>(text), text[<span class="n">0</span>:<span class="n">6</span>], text[-<span class="n">5</span>:])
+<span class="f">println</span>(<span class="s">"Jamak"</span> <span class="k">in</span> text, text.<span class="f">startswith</span>(<span class="s">"Bahasa"</span>))
+<span class="f">println</span>(text.<span class="f">lower</span>(), text.<span class="f">replace</span>(<span class="s">"a"</span>, <span class="s">"o"</span>))
+<span class="f">println</span>(<span class="s">"1,2,3"</span>.<span class="f">split</span>(<span class="s">","</span>), <span class="s">"-"</span>.<span class="f">join</span>([<span class="s">"a"</span>, <span class="s">"b"</span>]))</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">12 Bahasa Jamak
+True True
+bahasa jamak Bohoso Jomok
+['1', '2', '3'] a-b</pre></div></figure>
+<p><code>text.index("J")</code> menghasilkan <code>int or None</code>, karena yang dicari mungkin tidak ada.</p>
+<h2 id="teks-karakter-satu-per-satu">Karakter satu per satu</h2>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>vowels = <span class="n">0</span>
+<span class="k">for</span> c <span class="k">in</span> <span class="s">"Bahasa Jamak"</span>.<span class="f">runes</span>():
+    <span class="k">if</span> c == <span class="s">"a"</span>:
+        vowels += <span class="n">1</span>
+<span class="f">println</span>(<span class="s">"huruf a:"</span>, vowels)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">huruf a: 5</pre></div></figure></article>
+<article class="page" id="kondisi" data-group="Dasar bahasa" hidden><h1>Kondisi dan perulangan</h1><h2 id="kondisi-if"><code>if</code></h2>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>score = <span class="n">78</span>
+<span class="k">if</span> score &gt;= <span class="n">85</span>:
+    <span class="f">println</span>(<span class="s">"A"</span>)
+<span class="k">elif</span> score &gt;= <span class="n">70</span>:
+    <span class="f">println</span>(<span class="s">"B"</span>)
+<span class="k">else</span>:
+    <span class="f">println</span>(<span class="s">"C"</span>)
+
+status = <span class="s">"lulus"</span> <span class="k">if</span> score &gt;= <span class="n">60</span> <span class="k">else</span> <span class="s">"ulang"</span>
+<span class="f">println</span>(status)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">B
+lulus</pre></div></figure>
+<p>Syarat harus <code>bool</code>. Pakai <code>and</code>, <code>or</code>, dan <code>not</code> untuk menggabungkannya. <code>1 &lt; x &lt; 3</code> ditulis <code>1 &lt; x and x &lt; 3</code>.</p>
+<h2 id="kondisi-for"><code>for</code></h2>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">3</span>):
+    <span class="f">print</span>(i, <span class="s">""</span>)
+<span class="f">println</span>()
+
+<span class="k">for</span> i, name <span class="k">in</span> <span class="f">enumerate</span>([<span class="s">"Ana"</span>, <span class="s">"Budi"</span>], start=<span class="n">1</span>):
+    <span class="f">println</span>(i, name)
+
+<span class="k">for</span> name, score <span class="k">in</span> <span class="f">zip</span>([<span class="s">"Ana"</span>, <span class="s">"Budi"</span>], [<span class="n">90</span>, <span class="n">75</span>]):
+    <span class="f">println</span>(name, score)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">0 1 2 
+1 Ana
+2 Budi
+Ana 90
+Budi 75</pre></div></figure>
+<p><code>range(from, to, step)</code> juga bisa dipakai.</p>
+<h2 id="kondisi-while"><code>while</code></h2>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>n = <span class="n">27</span>
+steps = <span class="n">0</span>
+<span class="k">while</span> n != <span class="n">1</span>:
+    n = n // <span class="n">2</span> <span class="k">if</span> n % <span class="n">2</span> == <span class="n">0</span> <span class="k">else</span> <span class="n">3</span> * n + <span class="n">1</span>
+    steps += <span class="n">1</span>
+<span class="f">println</span>(steps)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">111</pre></div></figure>
+<p><code>break</code> menghentikan loop, dan <code>continue</code> lanjut ke putaran berikutnya.</p>
+<h2 id="kondisi-match"><code>match</code></h2>
+<p>Membandingkan satu nilai dengan beberapa kemungkinan. Semua kemungkinan wajib ditangani, sisanya dengan <code>case _:</code>.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>day = <span class="n">6</span>
+<span class="k">match</span> day:
+    <span class="k">case</span> <span class="n">6</span>: <span class="f">println</span>(<span class="s">"Sabtu"</span>)
+    <span class="k">case</span> <span class="n">7</span>: <span class="f">println</span>(<span class="s">"Minggu"</span>)
+    <span class="k">case</span> _: <span class="f">println</span>(<span class="s">"hari kerja"</span>)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">Sabtu</pre></div></figure></article>
+<article class="page" id="koleksi" data-group="Dasar bahasa" hidden><h1>List, map, set, dan tuple</h1><h2 id="koleksi-list">List</h2>
+<p>Deretan nilai dengan tipe yang sama.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>items = [<span class="n">3</span>, <span class="n">1</span>, <span class="n">2</span>]
+items.<span class="f">append</span>(<span class="n">5</span>)
+items.<span class="f">insert</span>(<span class="n">0</span>, <span class="n">9</span>)
+items.<span class="f">sort</span>()
+<span class="f">println</span>(items, <span class="f">len</span>(items))
+<span class="f">println</span>(items[<span class="n">0</span>], items[-<span class="n">1</span>], items[<span class="n">1</span>:<span class="n">3</span>])
+<span class="f">println</span>(items.<span class="f">pop</span>(), <span class="n">9</span> <span class="k">in</span> items, items.<span class="f">count</span>(<span class="n">2</span>))</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">[1, 2, 3, 5, 9] 5
+1 9 [2, 3]
+9 False 1</pre></div></figure>
+<p>Mengurutkan dengan aturan sendiri:</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>words = [<span class="s">"pisang"</span>, <span class="s">"apel"</span>, <span class="s">"jeruk"</span>]
+words.<span class="f">sort</span>(key=<span class="k">lambda</span> w: <span class="f">len</span>(w), reverse=<span class="k">True</span>)
+<span class="f">println</span>(words)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">['pisang', 'jeruk', 'apel']</pre></div></figure>
+<h2 id="koleksi-comprehension">Comprehension</h2>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>squares = [x * x <span class="k">for</span> x <span class="k">in</span> <span class="f">range</span>(<span class="n">6</span>) <span class="k">if</span> x % <span class="n">2</span> == <span class="n">0</span>]
+lengths = {w: <span class="f">len</span>(w) <span class="k">for</span> w <span class="k">in</span> [<span class="s">"satu"</span>, <span class="s">"dua"</span>]}
+<span class="f">println</span>(squares, lengths)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">[0, 4, 16] {'satu': 4, 'dua': 3}</pre></div></figure>
+<h2 id="koleksi-map">Map</h2>
+<p>Pasangan kunci dan nilai, seperti <code>dict</code> di Python. Urutannya mengikuti urutan masuk.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>stock = {<span class="s">"apel"</span>: <span class="n">5</span>, <span class="s">"jeruk"</span>: <span class="n">2</span>}
+stock[<span class="s">"mangga"</span>] = <span class="n">7</span>
+stock[<span class="s">"apel"</span>] += <span class="n">1</span>
+<span class="f">println</span>(stock.<span class="f">get</span>(<span class="s">"durian"</span>, <span class="n">0</span>), <span class="s">"apel"</span> <span class="k">in</span> stock)
+
+<span class="k">for</span> name, count <span class="k">in</span> stock:
+    <span class="f">println</span>(name, count)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">0 True
+apel 6
+jeruk 2
+mangga 7</pre></div></figure>
+<p><code>stock["durian"]</code> menghentikan program jika kuncinya tidak ada. <code>stock.get("durian")</code> memberi <code>int or None</code>, dan <code>stock.get("durian", 0)</code> memakai nilai cadangan.</p>
+<h2 id="koleksi-set">Set</h2>
+<p>Kumpulan nilai tanpa yang berulang.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>seen = {<span class="n">1</span>, <span class="n">2</span>, <span class="n">2</span>, <span class="n">3</span>}
+seen.<span class="f">add</span>(<span class="n">4</span>)
+<span class="f">println</span>(seen, <span class="f">len</span>(seen))</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">{1, 2, 3, 4} 4</pre></div></figure>
+<h2 id="koleksi-tuple">Tuple</h2>
+<p>Beberapa nilai yang tipenya boleh berbeda. Jumlah isinya tetap.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>point = (<span class="n">3</span>, <span class="s">"kiri"</span>)
+x, side = point
+<span class="f">println</span>(point[<span class="n">0</span>], x, side)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">3 3 kiri</pre></div></figure>
+<h2 id="koleksi-dibagi-atau-disalin">Dibagi atau disalin</h2>
+<p><code>list</code>, <code>map</code>, dan <code>set</code> dibagi, seperti di Python: dua variabel bisa menunjuk isi yang sama. Pakai <code>copy</code> untuk menyalin.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>a = [<span class="n">1</span>, <span class="n">2</span>]
+b = a
+c = <span class="f">copy</span>(a)
+b.<span class="f">append</span>(<span class="n">3</span>)
+<span class="f">println</span>(a, c)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">[1, 2, 3] [1, 2]</pre></div></figure></article>
+<article class="page" id="fungsi" data-group="Dasar bahasa" hidden><h1>Fungsi</h1><p>Tipe parameter dan hasil wajib ditulis. Fungsi tanpa hasil tidak perlu <code>-&gt;</code>.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">func</span> <span class="f">area</span>(width: <span class="t">float</span>, height: <span class="t">float</span> = <span class="n">1</span>) -&gt; <span class="t">float</span>:
+    <span class="k">return</span> width * height
+
+<span class="k">func</span> <span class="f">show</span>(text: <span class="t">str</span>, times: <span class="t">int</span> = <span class="n">1</span>):
+    <span class="k">for</span> _ <span class="k">in</span> <span class="f">range</span>(times):
+        <span class="f">println</span>(text)
+
+<span class="f">println</span>(<span class="f">area</span>(<span class="n">3</span>, <span class="n">2</span>), <span class="f">area</span>(<span class="n">5</span>))
+<span class="f">show</span>(<span class="s">"hai"</span>, times=<span class="n">2</span>)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">6.0 5.0
+hai
+hai</pre></div></figure>
+<p>Parameter boleh punya nilai bawaan dan boleh dipanggil dengan namanya. Nilai bawaan <code>[]</code> dibuat baru di setiap panggilan, jadi tidak ada jebakan seperti di Python.</p>
+<h2 id="fungsi-beberapa-hasil">Beberapa hasil</h2>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">func</span> <span class="f">min_max</span>(items: <span class="t">list</span>[<span class="t">int</span>]) -&gt; (<span class="t">int</span>, <span class="t">int</span>):
+    low, high = items[<span class="n">0</span>], items[<span class="n">0</span>]
+    <span class="k">for</span> x <span class="k">in</span> items:
+        low = x <span class="k">if</span> x &lt; low <span class="k">else</span> low
+        high = x <span class="k">if</span> x &gt; high <span class="k">else</span> high
+    <span class="k">return</span> low, high
+
+low, high = <span class="f">min_max</span>([<span class="n">4</span>, <span class="n">9</span>, <span class="n">2</span>])
+<span class="f">println</span>(low, high)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">2 9</pre></div></figure>
+<h2 id="fungsi-fungsi-sebagai-nilai">Fungsi sebagai nilai</h2>
+<p>Tipenya ditulis <code>func(int) -&gt; int</code>. Isinya nama fungsi atau <code>lambda</code>.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">func</span> <span class="f">apply</span>(items: <span class="t">list</span>[<span class="t">int</span>], f: <span class="k">func</span>(<span class="t">int</span>) -&gt; <span class="t">int</span>) -&gt; <span class="t">list</span>[<span class="t">int</span>]:
+    <span class="k">return</span> [<span class="f">f</span>(x) <span class="k">for</span> x <span class="k">in</span> items]
+
+<span class="k">func</span> <span class="f">double</span>(x: <span class="t">int</span>) -&gt; <span class="t">int</span>: <span class="k">return</span> x * <span class="n">2</span>
+
+<span class="f">println</span>(<span class="f">apply</span>([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>], double))
+<span class="f">println</span>(<span class="f">apply</span>([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>], <span class="k">lambda</span> x: x * x))</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">[2, 4, 6]
+[1, 4, 9]</pre></div></figure>
+<blockquote>
+<p><code>lambda</code> menyalin variabel luar saat dibuat. Perubahan variabel itu sesudahnya tidak ikut terlihat.</p>
+</blockquote></article>
+<article class="page" id="struct" data-group="Dasar bahasa" hidden><h1>Struct</h1><p><code>struct</code> menggabungkan beberapa nilai menjadi satu tipe baru. Fungsi di dalamnya memakai <code>self</code>.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">struct</span> <span class="f">Account</span>:
+    owner: <span class="t">str</span>
+    balance: <span class="t">float</span> = <span class="n">0</span>
+
+    <span class="k">func</span> <span class="f">deposit</span>(self, amount: <span class="t">float</span>):
+        self.balance += amount
+
+    <span class="k">func</span> <span class="f">summary</span>(self) -&gt; <span class="t">str</span>:
+        <span class="k">return</span> <span class="s">f"{self.owner}: {self.balance:,.0f}"</span>
+
+ana = <span class="f">Account</span>(<span class="s">"Ana"</span>)
+ana.<span class="f">deposit</span>(<span class="n">50000</span>)
+budi = <span class="f">Account</span>(<span class="s">"Budi"</span>, balance=<span class="n">1000</span>)
+<span class="f">println</span>(ana.<span class="f">summary</span>())
+<span class="f">println</span>(budi)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">Ana: 50,000
+Account(owner='Budi', balance=1000.0)</pre></div></figure>
+<p>Tidak ada pewarisan (<code>inheritance</code>). Kalau dua struct butuh data yang sama, simpan satu struct sebagai field struct lain.</p>
+<h2 id="struct-struct-disalin">Struct disalin</h2>
+<p>Berbeda dengan list, struct disalin saat dimasukkan ke variabel lain. Karena itu <code>for a in accounts</code> memberi salinan, dan mengubahnya ditolak compiler. Ubah lewat nomornya:</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">struct</span> <span class="f">Player</span>:
+    name: <span class="t">str</span>
+    score: <span class="t">int</span>
+
+players = [<span class="f">Player</span>(<span class="s">"Ana"</span>, <span class="n">1</span>), <span class="f">Player</span>(<span class="s">"Budi"</span>, <span class="n">2</span>)]
+<span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(players)):
+    players[i].score += <span class="n">10</span>
+<span class="f">println</span>(players)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">[Player(name='Ana', score=11), Player(name='Budi', score=12)]</pre></div></figure>
+<h2 id="struct-membandingkan">Membandingkan</h2>
+<p><code>==</code> membandingkan isi, sampai ke bagian terdalam.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">struct</span> <span class="f">Point</span>:
+    x: <span class="t">int</span>
+    y: <span class="t">int</span>
+
+<span class="f">println</span>(<span class="f">Point</span>(<span class="n">1</span>, <span class="n">2</span>) == <span class="f">Point</span>(<span class="n">1</span>, <span class="n">2</span>), [<span class="f">Point</span>(<span class="n">0</span>, <span class="n">0</span>)] == [])</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">True False</pre></div></figure></article>
+<article class="page" id="error" data-group="Dasar bahasa" hidden><h1>Menangani error</h1><p>Jamak tidak punya <code>try</code> dan <code>except</code>. Fungsi yang bisa gagal menuliskannya di tipe hasilnya: <code>int or Error</code>. Kamu selalu tahu dari tanda tangannya apakah sebuah fungsi bisa gagal.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">func</span> <span class="f">divide</span>(a: <span class="t">int</span>, b: <span class="t">int</span>) -&gt; <span class="t">float</span> <span class="k">or</span> <span class="t">Error</span>:
+    <span class="k">if</span> b == <span class="n">0</span>:
+        <span class="k">return</span> <span class="t">Error</span>(<span class="s">"tidak bisa dibagi nol"</span>)
+    <span class="k">return</span> a / b
+
+<span class="k">match</span> <span class="f">divide</span>(<span class="n">10</span>, <span class="n">0</span>):
+    <span class="k">case</span> <span class="t">Ok</span>(x): <span class="f">println</span>(<span class="s">"hasil"</span>, x)
+    <span class="k">case</span> <span class="t">Error</span>(e): <span class="f">println</span>(<span class="s">"gagal:"</span>, e)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">gagal: tidak bisa dibagi nol</pre></div></figure>
+<h2 id="error-meneruskan-error-dengan">Meneruskan error dengan <code>?</code></h2>
+<p><code>?</code> mengambil nilainya jika berhasil. Jika gagal, fungsi langsung berhenti dan memberikan error itu ke pemanggilnya.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">func</span> <span class="f">add_text</span>(a: <span class="t">str</span>, b: <span class="t">str</span>) -&gt; <span class="t">int</span> <span class="k">or</span> <span class="t">Error</span>:
+    <span class="k">return</span> <span class="t">int</span>(a)? + <span class="t">int</span>(b)?
+
+<span class="k">func</span> <span class="f">show</span>(a: <span class="t">str</span>, b: <span class="t">str</span>):
+    <span class="k">match</span> <span class="f">add_text</span>(a, b):
+        <span class="k">case</span> <span class="t">Ok</span>(x): <span class="f">println</span>(x)
+        <span class="k">case</span> <span class="t">Error</span>(e): <span class="f">println</span>(<span class="s">"gagal:"</span>, e)
+
+<span class="f">show</span>(<span class="s">"2"</span>, <span class="s">"3"</span>)
+<span class="f">show</span>(<span class="s">"2"</span>, <span class="s">"tiga"</span>)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">5
+gagal: `tiga` is not an int</pre></div></figure>
+<p>Di kode luar fungsi, <code>?</code> menampilkan error lalu menghentikan program.</p>
+<h2 id="error-tidak-bisa-terlupa">Tidak bisa terlupa</h2>
+<p>Error yang tidak ditangani membuat program tidak bisa di-compile:</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>age = <span class="t">int</span>(<span class="s">"20"</span>)
+<span class="f">println</span>(age + <span class="n">1</span>)</code></pre><div class="out bad"><b>Ditolak compiler</b><pre tabindex="0">contoh.jmk:2:9: error: this may be an `Error` and is not handled
+    println(age + 1)
+            ^^^
+help: add `?` to pass the error on, or use `match`</pre></div></figure>
+<h2 id="error-nilai-yang-mungkin-kosong">Nilai yang mungkin kosong</h2>
+<p><code>T or None</code> berarti nilainya boleh tidak ada. Harus diperiksa dulu sebelum dipakai.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">func</span> <span class="f">find</span>(names: <span class="t">list</span>[<span class="t">str</span>], letter: <span class="t">str</span>) -&gt; <span class="t">str</span> <span class="k">or</span> <span class="k">None</span>:
+    <span class="k">for</span> n <span class="k">in</span> names:
+        <span class="k">if</span> n.<span class="f">startswith</span>(letter):
+            <span class="k">return</span> n
+    <span class="k">return</span> <span class="k">None</span>
+
+<span class="k">match</span> <span class="f">find</span>([<span class="s">"Ana"</span>, <span class="s">"Budi"</span>], <span class="s">"B"</span>):
+    <span class="k">case</span> <span class="k">None</span>: <span class="f">println</span>(<span class="s">"tidak ada"</span>)
+    <span class="k">case</span> name: <span class="f">println</span>(<span class="s">"ketemu"</span>, name)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">ketemu Budi</pre></div></figure>
+<h2 id="error-kesalahan-yang-menghentikan-program">Kesalahan yang menghentikan program</h2>
+<p>Indeks di luar batas, kunci map yang tidak ada, <code>int</code> yang meluap, dan pembagian <code>int</code> dengan nol adalah kesalahan di kodenya. Program berhenti dengan nama file dan nomor baris:</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>items = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+i = <span class="n">5</span>
+<span class="f">println</span>(items[i])</code></pre><div class="out bad"><b>Program berhenti</b><pre tabindex="0">contoh.jmk:3: error: index 5 is out of range, the list has 3 items</pre></div></figure></article>
+<article class="page" id="modul" data-group="Dasar bahasa" hidden><h1>Membagi kode ke beberapa file</h1><p><code>import nama</code> memuat modul bawaan, atau file <code>nama.jmk</code> di folder yang sama. Isinya dipakai dengan nama modulnya.</p>
+<figure class="code"><figcaption>bentuk.jmk<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>PI = <span class="n">3.14</span>
+
+<span class="k">struct</span> <span class="f">Circle</span>:
+    radius: <span class="t">float</span>
+
+<span class="k">func</span> <span class="f">area</span>(c: Circle) -&gt; <span class="t">float</span>:
+    <span class="k">return</span> PI * c.radius ** <span class="n">2</span></code></pre></figure>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> bentuk
+
+c = bentuk.<span class="f">Circle</span>(<span class="n">2</span>)
+<span class="f">println</span>(bentuk.<span class="f">area</span>(c), bentuk.PI)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">12.56 3.14</pre></div></figure>
+<p>File yang di-import hanya boleh berisi <code>struct</code>, <code>func</code>, dan konstanta. Dua file tidak boleh saling meng-import.</p>
+<p>Jangan beri nama file sama dengan modul bawaan, misalnya <code>math.jmk</code> atau <code>parallel.jmk</code>.</p></article>
+<article class="page" id="berkas" data-group="Data dan AI" hidden><h1>File dan CSV</h1><h2 id="berkas-membaca-dan-menulis-file">Membaca dan menulis file</h2>
+<p>Semua fungsi file bisa gagal, jadi pakai <code>?</code> atau <code>match</code>.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> file
+
+file.<span class="f">write</span>(<span class="s">"catatan.txt"</span>, <span class="s">"baris satu\nbaris dua\n"</span>)?
+file.<span class="f">append</span>(<span class="s">"catatan.txt"</span>, <span class="s">"baris tiga\n"</span>)?
+<span class="f">println</span>(file.<span class="f">read</span>(<span class="s">"catatan.txt"</span>)?)
+
+n = <span class="n">0</span>
+<span class="k">for</span> line <span class="k">in</span> file.<span class="f">lines</span>(<span class="s">"catatan.txt"</span>):
+    n += <span class="f">len</span>(line?)
+<span class="f">println</span>(n, file.<span class="f">exists</span>(<span class="s">"tidak-ada.txt"</span>))</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">baris satu
+baris dua
+baris tiga
+
+29 False</pre></div></figure>
+<p><code>file.lines</code> membaca baris demi baris, jadi file yang lebih besar dari RAM pun bisa diproses.</p>
+<h2 id="berkas-csv">CSV</h2>
+<p><code>csv.rows</code> memberi satu baris sebagai <code>list[str]</code>. Nilai di dalam tanda kutip ditangani dengan benar.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> csv
+<span class="k">import</span> file
+
+file.<span class="f">write</span>(<span class="s">"jual.csv"</span>, <span class="s">"kota,jumlah\nDenpasar,10\nUbud,4\nDenpasar,6\n"</span>)?
+
+totals: <span class="t">map</span>[<span class="t">str</span>, <span class="t">int</span>] = {}
+header = <span class="k">True</span>
+<span class="k">for</span> row <span class="k">in</span> csv.<span class="f">rows</span>(<span class="s">"jual.csv"</span>):
+    r = row?
+    <span class="k">if</span> header:
+        header = <span class="k">False</span>
+        <span class="k">continue</span>
+    totals[r[<span class="n">0</span>]] = totals.<span class="f">get</span>(r[<span class="n">0</span>], <span class="n">0</span>) + <span class="t">int</span>(r[<span class="n">1</span>])?
+<span class="f">println</span>(totals)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">{'Denpasar': 16, 'Ubud': 4}</pre></div></figure>
+<p>Pemisah lain ditulis sebagai nilai kedua: <code>csv.rows("data.csv", ";")</code>. Untuk menulis, <code>csv.line(values)</code> membuat satu baris CSV.</p></article>
+<article class="page" id="json" data-group="Data dan AI" hidden><h1>JSON</h1><p>Tulis tipe yang kamu harapkan, lalu Jamak mencocokkan isinya. Tidak perlu memeriksa kunci satu per satu.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> json
+
+<span class="k">struct</span> <span class="f">Student</span>:
+    name: <span class="t">str</span>
+    scores: <span class="t">list</span>[<span class="t">int</span>]
+    email: <span class="t">str</span> <span class="k">or</span> <span class="k">None</span> = <span class="k">None</span>
+
+text = <span class="s">"""[{"name": "Ana", "scores": [90, 85]},
+           {"name": "Budi", "scores": [70], "email": "budi@example.com"}]"""</span>
+
+students: <span class="t">list</span>[Student] = json.<span class="f">loads</span>(text)?
+<span class="k">for</span> s <span class="k">in</span> students:
+    <span class="f">println</span>(s.name, s.scores, s.email)
+
+<span class="f">println</span>(json.<span class="f">dumps</span>(students[<span class="n">0</span>], indent=<span class="n">2</span>))</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">Ana [90, 85] None
+Budi [70] budi@example.com
+{
+  "name": "Ana",
+  "scores": [
+    90,
+    85
+  ],
+  "email": null
+}</pre></div></figure>
+<p>Field tanpa isi memakai nilai bawaannya. Field yang tidak dikenal dilewati. Jika isinya tidak cocok, error-nya menyebut letaknya:</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> json
+
+<span class="k">func</span> <span class="f">read</span>(text: <span class="t">str</span>) -&gt; <span class="t">list</span>[<span class="t">map</span>[<span class="t">str</span>, <span class="t">int</span>]] <span class="k">or</span> <span class="t">Error</span>:
+    <span class="k">return</span> json.<span class="f">loads</span>(text)
+
+<span class="k">match</span> <span class="f">read</span>(<span class="s">"[{\"a\": 1}, {\"a\": \"dua\"}]"</span>):
+    <span class="k">case</span> <span class="t">Ok</span>(x): <span class="f">println</span>(x)
+    <span class="k">case</span> <span class="t">Error</span>(e): <span class="f">println</span>(e)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">JSON line 1: `[1].a` needs a whole number, but this is text</pre></div></figure>
+<blockquote>
+<p>JSON yang bentuknya tidak diketahui sebelumnya belum didukung. Untuk itu pakai modul <code>json</code> milik Python lewat <code>use python</code>.</p>
+</blockquote></article>
+<article class="page" id="matematika" data-group="Data dan AI" hidden><h1>Matematika dan matrix</h1><h2 id="matematika-math"><code>math</code></h2>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> math
+
+<span class="f">println</span>(math.<span class="f">sqrt</span>(<span class="n">2</span>), math.pi)
+<span class="f">println</span>(math.<span class="f">max</span>(<span class="n">3</span>, <span class="n">8</span>), math.<span class="f">sum</span>([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]), math.<span class="f">round</span>(<span class="n">2.6</span>))
+
+math.<span class="f">seed</span>(<span class="n">42</span>)
+<span class="f">println</span>(math.<span class="f">randint</span>(<span class="n">1</span>, <span class="n">6</span>), <span class="n">0</span> &lt;= math.<span class="f">random</span>())</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">1.4142135623730951 3.141592653589793
+8 6 3
+2 True</pre></div></figure>
+<p><code>math.seed</code> membuat bilangan acak selalu sama di setiap percobaan.</p>
+<h2 id="matematika-matrix"><code>matrix</code></h2>
+<p><code>matrix.Matrix</code> berisi <code>float</code> yang rapat di memori.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> matrix
+
+a = matrix.<span class="f">from_rows</span>([[<span class="n">1</span>, <span class="n">2</span>], [<span class="n">3</span>, <span class="n">4</span>]])
+b = matrix.<span class="f">identity</span>(<span class="n">2</span>)
+
+<span class="f">println</span>(a @ b)
+<span class="f">println</span>(a * <span class="n">10</span> + <span class="n">1</span>)
+<span class="f">println</span>(a[<span class="n">0</span>, <span class="n">1</span>], a.rows, a.cols, a.<span class="f">sum</span>())
+<span class="f">println</span>(a.<span class="f">transpose</span>(), a.<span class="f">row</span>(<span class="n">1</span>))</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">[[1.0, 2.0],
+ [3.0, 4.0]]
+[[11.0, 21.0],
+ [31.0, 41.0]]
+2.0 2 2 10.0
+[[1.0, 3.0],
+ [2.0, 4.0]] [3.0, 4.0]</pre></div></figure>
+<p><code>@</code> adalah perkalian matriks. <code>+ - * /</code> bekerja per elemen, juga dengan satu angka. Matrix yang besar otomatis memakai semua inti prosesor.</p>
+<h2 id="matematika-contoh-regresi-linear-dari-nol">Contoh: regresi linear dari nol</h2>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>x = [<span class="n">1.0</span>, <span class="n">2.0</span>, <span class="n">3.0</span>, <span class="n">4.0</span>]
+y = [<span class="n">3.1</span>, <span class="n">4.9</span>, <span class="n">7.2</span>, <span class="n">8.8</span>]
+
+w, b = <span class="n">0.0</span>, <span class="n">0.0</span>
+<span class="k">for</span> _ <span class="k">in</span> <span class="f">range</span>(<span class="n">5000</span>):
+    dw, db = <span class="n">0.0</span>, <span class="n">0.0</span>
+    <span class="k">for</span> xi, yi <span class="k">in</span> <span class="f">zip</span>(x, y):
+        miss = w * xi + b - yi
+        dw += miss * xi
+        db += miss
+    w -= <span class="n">0.01</span> * dw
+    b -= <span class="n">0.01</span> * db
+
+<span class="f">println</span>(<span class="s">f"y = {w:.2f}x + {b:.2f}"</span>)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">y = 1.94x + 1.15</pre></div></figure></article>
+<article class="page" id="paralel" data-group="Data dan AI" hidden><h1>Banyak inti prosesor</h1><p><code>parallel.map(f, items)</code> menjalankan <code>f</code> untuk setiap item di semua inti prosesor. Loop biasa tetap memakai satu inti.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> parallel
+
+<span class="k">func</span> <span class="f">count_primes</span>(limit: <span class="t">int</span>) -&gt; <span class="t">int</span>:
+    n = <span class="n">0</span>
+    <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">2</span>, limit):
+        prime = <span class="k">True</span>
+        d = <span class="n">2</span>
+        <span class="k">while</span> d * d &lt;= i:
+            <span class="k">if</span> i % d == <span class="n">0</span>:
+                prime = <span class="k">False</span>
+                <span class="k">break</span>
+            d += <span class="n">1</span>
+        n += <span class="n">1</span> <span class="k">if</span> prime <span class="k">else</span> <span class="n">0</span>
+    <span class="k">return</span> n
+
+<span class="f">println</span>(parallel.<span class="f">map</span>(count_primes, [<span class="n">1000</span>, <span class="n">5000</span>, <span class="n">10000</span>]))
+<span class="f">println</span>(parallel.<span class="f">map</span>(<span class="k">lambda</span> x: x * x, <span class="f">range</span>(<span class="n">8</span>)))</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">[168, 669, 1229]
+[0, 1, 4, 9, 16, 25, 36, 49]</pre></div></figure>
+<p>Hasil, urutan <code>print</code>, error, dan bilangan acaknya sama berapa pun jumlah intinya.</p>
+<h2 id="paralel-aman-sejak-compile">Aman sejak compile</h2>
+<p>Bug paling sulit di program paralel adalah dua inti yang mengubah data yang sama. Di Jamak program seperti itu tidak bisa di-compile:</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> parallel
+
+<span class="k">func</span> <span class="f">add</span>(total: <span class="t">list</span>[<span class="t">int</span>], x: <span class="t">int</span>) -&gt; <span class="t">int</span>:
+    total[<span class="n">0</span>] += x
+    <span class="k">return</span> x
+
+<span class="k">func</span> <span class="f">main</span>():
+    total = [<span class="n">0</span>]
+    <span class="f">println</span>(parallel.<span class="f">map</span>(<span class="k">lambda</span> x: <span class="f">add</span>(total, x), <span class="f">range</span>(<span class="n">100</span>)))</code></pre><div class="out bad"><b>Ditolak compiler</b><pre tabindex="0">contoh.jmk:9:26: error: this cannot run in parallel, because line 4 changes `total`
+        println(parallel.map(lambda x: add(total, x), range(100)))
+                             ^^^^^^
+help: change a copy, or return the new value</pre></div></figure>
+<p>Kembalikan hasilnya, lalu gabungkan sesudahnya, misalnya dengan <code>math.sum</code>.</p>
+<h2 id="paralel-jika-bisa-gagal">Jika bisa gagal</h2>
+<p>Jika <code>f</code> menghasilkan <code>T or Error</code>, hasil akhirnya <code>list[T] or Error</code> dengan error dari item paling awal.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> parallel
+
+<span class="k">func</span> <span class="f">parse</span>(text: <span class="t">str</span>) -&gt; <span class="t">int</span> <span class="k">or</span> <span class="t">Error</span>: <span class="k">return</span> <span class="t">int</span>(text)
+
+<span class="k">match</span> parallel.<span class="f">map</span>(parse, [<span class="s">"1"</span>, <span class="s">"2"</span>, <span class="s">"x"</span>, <span class="s">"y"</span>]):
+    <span class="k">case</span> <span class="t">Ok</span>(all): <span class="f">println</span>(all)
+    <span class="k">case</span> <span class="t">Error</span>(e): <span class="f">println</span>(e)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">`x` is not an int</pre></div></figure>
+<h2 id="paralel-kapan-dipakai">Kapan dipakai</h2>
+<ul>
+<li>Cocok jika setiap item butuh perhitungan yang cukup lama.</li>
+<li>Untuk pekerjaan sangat ringan, waktu membagi kerja bisa lebih besar dari hasilnya.</li>
+<li>Fungsi yang memakai library Python tidak bisa diparalelkan di sini. NumPy dan PyTorch sudah punya cara sendiri.</li>
+</ul>
+<p><code>parallel.cores()</code> memberi jumlah inti. Untuk membatasinya, isi variabel lingkungan <code>JMK_THREADS</code>.</p></article>
+<article class="page" id="python" data-group="Data dan AI" hidden><h1>Memakai library Python</h1><p>Tulis <code>use python</code>, lalu import seperti biasa. pandas, NumPy, scikit-learn, dan PyTorch bisa dipakai langsung.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> math
+
+<span class="k">use</span> python
+<span class="k">import</span> numpy as np
+
+<span class="k">func</span> <span class="f">smooth</span>(items: <span class="t">list</span>[<span class="t">float</span>]) -&gt; <span class="t">list</span>[<span class="t">float</span>]:
+    out: <span class="t">list</span>[<span class="t">float</span>] = []
+    <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(items)):
+        from_i = math.<span class="f">max</span>(<span class="n">0</span>, i - <span class="n">1</span>)
+        part = items[from_i:i + <span class="n">1</span>]
+        out.<span class="f">append</span>(math.<span class="f">sum</span>(part) / <span class="f">len</span>(part))
+    <span class="k">return</span> out
+
+data = np.<span class="f">arange</span>(<span class="n">5</span>) ** <span class="n">2</span>
+<span class="f">println</span>(<span class="f">smooth</span>(data))
+mean: <span class="t">float</span> = data.<span class="f">mean</span>()
+<span class="f">println</span>(mean)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">[0.0, 0.5, 2.5, 6.5, 12.5]
+6.0</pre></div></figure>
+<p>Modul Jamak seperti <code>math</code> dan <code>parallel</code> di-import <strong>sebelum</strong> <code>use python</code>. Sesudahnya milik Python.</p>
+<h2 id="python-yang-perlu-diketahui">Yang perlu diketahui</h2>
+<ul>
+<li>Nilai dari Python bertipe <code>python.Object</code>, dan salah tipenya baru ketahuan saat program berjalan. Tulis tipenya, seperti <code>mean: float</code>, untuk kembali ke tipe Jamak.</li>
+<li>Exception Python bisa menjadi <code>Error</code> dengan <code>?</code>: <code>df = pd.read_csv(path)?</code>.</li>
+<li>Program seperti ini tetap butuh Python dan package-nya. <code>jmk build</code> memberi skrip, bukan program mandiri.</li>
+<li>Kode di dalam library berjalan secepat library itu. Yang dipercepat Jamak adalah loop buatanmu sendiri.</li>
+</ul>
+<h2 id="python-sebaliknya-jamak-dari-python">Sebaliknya: Jamak dari Python</h2>
+<p>Fungsi Jamak bisa dijadikan modul Python, cocok untuk mempercepat satu bagian yang lambat.</p>
+<figure class="code plain"><figcaption>Terminal<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>jmk build --python fitur.jmk</code></pre></figure>
+<figure class="code plain"><figcaption>Python<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>import fitur
+print(fitur.smooth([1.0, 2.0, 3.0]))</code></pre></figure>
+<p><code>list</code>, <code>dict</code>, dan array NumPy diubah otomatis, dan <code>Error</code> menjadi exception. Di Linux dibutuhkan header Python (<code>python3-dev</code>).</p></article>
+<article class="page" id="notebook" data-group="Data dan AI" hidden><h1>Jupyter dan Google Colab</h1><p>Setelah Jamak terpasang, muat sekali di awal notebook:</p>
+<figure class="code plain"><figcaption>Notebook<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>%load_ext jamak</code></pre></figure>
+<p>Lalu tulis <code>%%jamak</code> di baris pertama sel:</p>
+<figure class="code plain"><figcaption>Notebook<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>%%jamak
+func add(a: int, b: int) -&gt; int:
+    return a + b</code></pre></figure>
+<p><code>add(2, 3)</code> langsung bisa dipanggil dari sel Python biasa. Kode di luar fungsi langsung dijalankan.</p>
+<p>Setiap sel <code>%%jamak</code> berdiri sendiri. Fungsi Jamak di satu sel belum bisa memanggil fungsi Jamak di sel lain.</p></article>
+<article class="page" id="perintah" data-group="Alat" hidden><h1>Perintah jmk</h1><div class="scroll"><table>
+<thead>
+<tr>
+<th>Perintah</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jmk run app.jmk</code></td>
+<td>compile lalu jalankan</td>
+</tr>
+<tr>
+<td><code>jmk build app.jmk -o app</code></td>
+<td>buat file program</td>
+</tr>
+<tr>
+<td><code>jmk build --python app.jmk</code></td>
+<td>buat modul Python</td>
+</tr>
+<tr>
+<td><code>jmk check app.jmk</code></td>
+<td>hanya periksa kesalahan</td>
+</tr>
+<tr>
+<td><code>jmk test</code></td>
+<td>jalankan semua tes</td>
+</tr>
+<tr>
+<td><code>jmk fmt .</code></td>
+<td>rapikan semua file di folder ini</td>
+</tr>
+<tr>
+<td><code>jmk fmt --check .</code></td>
+<td>sebutkan file yang belum rapi</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nilai setelah nama file diterima program lewat <code>os.args</code>:</p>
+<figure class="code plain"><figcaption>Terminal<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>jmk run app.jmk data.csv</code></pre></figure>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">import</span> os
+
+<span class="f">println</span>(<span class="s">"jumlah argumen:"</span>, <span class="f">len</span>(os.args) - <span class="n">1</span>)</code></pre><div class="out"><b>Hasil</b><pre tabindex="0">jumlah argumen: 0</pre></div></figure></article>
+<article class="page" id="tes" data-group="Alat" hidden><h1>Menulis tes</h1><p>Fungsi yang namanya diawali <code>test_</code> adalah tes. <code>assert</code> memeriksa sebuah syarat, dan pesannya boleh ditambahkan setelah koma.</p>
+<figure class="code"><figcaption>Jamak<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code><span class="k">func</span> <span class="f">add</span>(a: <span class="t">int</span>, b: <span class="t">int</span>) -&gt; <span class="t">int</span>: <span class="k">return</span> a + b
+
+<span class="k">func</span> <span class="f">test_add</span>():
+    <span class="k">assert</span> <span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>) == <span class="n">3</span>
+    <span class="k">assert</span> <span class="f">add</span>(-<span class="n">1</span>, <span class="n">1</span>) == <span class="n">0</span>, <span class="s">"harus nol"</span>
+
+<span class="k">func</span> <span class="f">test_wrong</span>():
+    <span class="k">assert</span> <span class="f">add</span>(<span class="n">2</span>, <span class="n">2</span>) == <span class="n">5</span></code></pre><div class="out"><b>Hasil jmk test</b><pre tabindex="0">hitung.jmk
+  ok    test_add (0.01s)
+  FAIL  test_wrong (0.01s)
+        hitung.jmk:8: error: assert failed: add(2, 2) == 5
+            left is  4
+            right is 5
+
+1 passed, 1 failed (0.01s)</pre></div></figure>
+<p>Jalankan dengan <code>jmk test</code>. Tes yang gagal menampilkan nilai di kedua sisinya. Setiap tes berjalan sendiri, jadi satu yang gagal tidak menghentikan yang lain.</p>
+<figure class="code plain"><figcaption>Terminal<button type="button" class="copy">Salin</button></figcaption><pre tabindex="0"><code>jmk test hitung.jmk add</code></pre></figure>
+<p>Perintah ini hanya menjalankan tes di <code>hitung.jmk</code> yang namanya memuat <code>add</code>.</p></article>
+<article class="page" id="vscode" data-group="Alat" hidden><h1>VS Code</h1><p>Ekstensinya memberi warna kode, garis merah saat mengetik, tipe saat nama disorot, tombol jalankan, dan perapi kode.</p>
+<ol>
+<li>Buka <strong>Extensions</strong> di VS Code.</li>
+<li>Klik <code>...</code> di pojok atas panel, lalu pilih <strong>Install from VSIX...</strong></li>
+<li>Pilih file <code>jamak-vscode.vsix</code>.</li>
+</ol>
+<p><code>Shift+Alt+F</code> merapikan kode. Tes bisa dijalankan dari panah di sebelah tombol jalankan.</p>
+<p>Saran otomatis setelah titik dan "go to definition" belum ada.</p></article>
+<article class="page" id="bawaan" data-group="Referensi" hidden><h1>Fungsi bawaan</h1><p>Bisa dipakai tanpa <code>import</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>print(...)</code></td>
+<td>mencetak tanpa ganti baris</td>
+</tr>
+<tr>
+<td><code>println(...)</code></td>
+<td>mencetak lalu ganti baris</td>
+</tr>
+<tr>
+<td><code>input("Nama: ")</code></td>
+<td><code>str or Error</code>, satu baris dari pengguna</td>
+</tr>
+<tr>
+<td><code>len(x)</code></td>
+<td>jumlah isi, atau jumlah karakter</td>
+</tr>
+<tr>
+<td><code>copy(x)</code></td>
+<td>salinan list, map, set, atau matrix</td>
+</tr>
+<tr>
+<td><code>int(x)</code>, <code>float(x)</code></td>
+<td>mengubah ke angka. Dari teks hasilnya <code>or Error</code></td>
+</tr>
+<tr>
+<td><code>str(x)</code></td>
+<td>mengubah ke teks</td>
+</tr>
+<tr>
+<td><code>rune(x)</code></td>
+<td>satu karakter</td>
+</tr>
+<tr>
+<td><code>complex(a, b)</code></td>
+<td>bilangan kompleks</td>
+</tr>
+<tr>
+<td><code>Error("pesan")</code></td>
+<td>nilai error</td>
+</tr>
+<tr>
+<td><code>range(...)</code>, <code>enumerate(...)</code>, <code>zip(...)</code></td>
+<td>hanya di dalam <code>for</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bawaan-fungsi-milik-list">Fungsi milik list</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>append(x)</code></td>
+<td>tambah di akhir</td>
+</tr>
+<tr>
+<td><code>insert(i, x)</code></td>
+<td>sisipkan di nomor <code>i</code></td>
+</tr>
+<tr>
+<td><code>extend(items)</code></td>
+<td>tambah semua isi list lain</td>
+</tr>
+<tr>
+<td><code>pop()</code>, <code>pop(i)</code></td>
+<td>ambil dan hapus satu isi</td>
+</tr>
+<tr>
+<td><code>sort(key=..., reverse=...)</code></td>
+<td>urutkan</td>
+</tr>
+<tr>
+<td><code>reverse()</code>, <code>clear()</code></td>
+<td>balik urutan, kosongkan</td>
+</tr>
+<tr>
+<td><code>index(x)</code></td>
+<td>letaknya, <code>int or None</code></td>
+</tr>
+<tr>
+<td><code>count(x)</code></td>
+<td>berapa kali muncul</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bawaan-fungsi-milik-map-dan-set">Fungsi milik map dan set</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>m.get(k)</code></td>
+<td>nilainya, atau <code>None</code></td>
+</tr>
+<tr>
+<td><code>m.get(k, default)</code></td>
+<td>nilainya, atau cadangan</td>
+</tr>
+<tr>
+<td><code>m.keys()</code>, <code>m.values()</code></td>
+<td>semua kunci atau nilai sebagai list</td>
+</tr>
+<tr>
+<td><code>m.remove(k)</code>, <code>m.clear()</code></td>
+<td>hapus satu atau semua</td>
+</tr>
+<tr>
+<td><code>s.add(x)</code>, <code>s.remove(x)</code>, <code>s.clear()</code></td>
+<td>untuk set</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bawaan-fungsi-milik-teks">Fungsi milik teks</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>split(sep)</code>, <code>join(items)</code></td>
+<td>pisah dan gabung</td>
+</tr>
+<tr>
+<td><code>strip()</code></td>
+<td>buang spasi di ujung</td>
+</tr>
+<tr>
+<td><code>lower()</code>, <code>upper()</code></td>
+<td>huruf kecil dan besar, A sampai Z</td>
+</tr>
+<tr>
+<td><code>replace(a, b)</code></td>
+<td>ganti semua</td>
+</tr>
+<tr>
+<td><code>startswith(x)</code>, <code>endswith(x)</code>, <code>contains(x)</code></td>
+<td>memeriksa isi</td>
+</tr>
+<tr>
+<td><code>index(x)</code>, <code>count(x)</code></td>
+<td>letak dan jumlah</td>
+</tr>
+<tr>
+<td><code>runes()</code></td>
+<td>semua karakter sebagai <code>list[rune]</code></td>
+</tr>
+</tbody>
+</table></div></article>
+<article class="page" id="modul-bawaan" data-group="Referensi" hidden><h1>Modul bawaan</h1><h2 id="modul-bawaan-math"><code>math</code></h2>
+<p><code>pi</code>, <code>e</code>, <code>sqrt</code>, <code>exp</code>, <code>log</code>, <code>log2</code>, <code>log10</code>, <code>pow</code>, <code>hypot</code>, <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>atan2</code>, <code>sinh</code>, <code>cosh</code>, <code>tanh</code>, <code>floor</code>, <code>ceil</code>, <code>round</code>, <code>abs</code>, <code>min</code>, <code>max</code>, <code>sum</code>, <code>is_nan</code>, <code>seed</code>, <code>random</code>, <code>randint</code>, <code>normal</code>.</p>
+<h2 id="modul-bawaan-matrix"><code>matrix</code></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zeros(rows, cols)</code></td>
+<td>berisi nol</td>
+</tr>
+<tr>
+<td><code>identity(n)</code></td>
+<td>matriks identitas</td>
+</tr>
+<tr>
+<td><code>random(rows, cols)</code></td>
+<td>acak dari 0 sampai 1</td>
+</tr>
+<tr>
+<td><code>from_rows(items)</code></td>
+<td>dari <code>list[list[float]]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Milik matrix: <code>transpose()</code>, <code>sum()</code>, <code>row(i)</code>, <code>col(j)</code>, <code>rows</code>, <code>cols</code>.</p>
+<h2 id="modul-bawaan-file-dan-csv"><code>file</code> dan <code>csv</code></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file.read(path)</code></td>
+<td><code>str or Error</code></td>
+</tr>
+<tr>
+<td><code>file.write(path, text)</code></td>
+<td><code>None or Error</code>, isi lama diganti</td>
+</tr>
+<tr>
+<td><code>file.append(path, text)</code></td>
+<td><code>None or Error</code></td>
+</tr>
+<tr>
+<td><code>file.exists(path)</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>file.lines(path)</code></td>
+<td>baris demi baris, di dalam <code>for</code></td>
+</tr>
+<tr>
+<td><code>csv.rows(path, sep)</code></td>
+<td>baris sebagai <code>list[str]</code>, di dalam <code>for</code></td>
+</tr>
+<tr>
+<td><code>csv.line(values)</code></td>
+<td>satu baris CSV sebagai teks</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="modul-bawaan-json"><code>json</code></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>json.loads(text)</code></td>
+<td>tipe yang diminta <code>or Error</code></td>
+</tr>
+<tr>
+<td><code>json.dumps(x, indent=2)</code></td>
+<td>teks JSON</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="modul-bawaan-parallel"><code>parallel</code></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parallel.map(f, items)</code></td>
+<td>list hasil, dihitung di semua inti</td>
+</tr>
+<tr>
+<td><code>parallel.cores()</code></td>
+<td>jumlah inti</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="modul-bawaan-time"><code>time</code></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time.time()</code></td>
+<td>detik sejak 1970</td>
+</tr>
+<tr>
+<td><code>time.perf_counter()</code></td>
+<td>mengukur lama proses</td>
+</tr>
+<tr>
+<td><code>time.sleep(seconds)</code></td>
+<td>menunggu</td>
+</tr>
+<tr>
+<td><code>time.strftime("%Y-%m-%d")</code></td>
+<td>tanggal dan jam setempat sebagai teks</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="modul-bawaan-os"><code>os</code></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Isi</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>os.args</code></td>
+<td>argumen program, nomor 0 adalah nama programnya</td>
+</tr>
+<tr>
+<td><code>os.env(name)</code></td>
+<td>variabel lingkungan, <code>str or None</code></td>
+</tr>
+<tr>
+<td><code>os.exit(code)</code></td>
+<td>menghentikan program</td>
+</tr>
+</tbody>
+</table></div></article>
+<article class="page" id="status" data-group="Referensi" hidden><h1>Status dan batasan</h1><p>Jamak versi 0.11 masih beta. Cocok untuk belajar dan bereksperimen, dan sintaksnya masih bisa berubah sebelum versi 1.0.</p>
+<h2 id="status-sudah-diuji">Sudah diuji</h2>
+<ul>
+<li>Linux, Windows, dan Mac (Apple Silicon). Semua tes otomatis dijalankan di ketiganya setiap kodenya berubah.</li>
+</ul>
+<h2 id="status-belum-dicoba">Belum dicoba</h2>
+<ul>
+<li>Mac Intel, Linux ARM, dan Google Colab sungguhan.</li>
+</ul>
+<h2 id="status-belum-ada">Belum ada</h2>
+<ul>
+<li>Tipe umum (generics), interface, dan pewarisan.</li>
+<li>Modul jaringan atau HTTP.</li>
+<li>Pemasang paket untuk pustaka Jamak.</li>
+<li>GPU langsung dari Jamak. Pakai PyTorch lewat <code>use python</code>.</li>
+<li>Tuple sebagai kunci map.</li>
+</ul>
+<h2 id="status-lisensi">Lisensi</h2>
+<p>Jamak memakai lisensi <strong>MIT</strong>, hak cipta 2026 SakuKamiSendiri dan para kontributor Jamak. Kamu bebas memakai, mengubah, dan membagikannya asal catatan lisensinya disertakan.</p>
+<p>Program yang kamu buat dengan Jamak sepenuhnya milikmu. Lisensinya bebas, dan kamu tidak wajib mencantumkan Jamak.</p>
+<h2 id="status-tentang-kecepatan">Tentang kecepatan</h2>
+<p>Pembersihan memori otomatis masih memakai satu inti, jadi <code>parallel.map</code> tidak naik penuh untuk program yang membuat sangat banyak objek. Fungsi teks Python sudah ditulis dengan C, sehingga selisihnya di sana jauh lebih kecil daripada di loop angka.</p></article>
+
+<div class="next" id="next"></div></div>
+<aside id="toc" aria-label="Di halaman ini"></aside></div>
+</div>
+<div id="shade" hidden></div>
+
+<style>
+footer{background:var(--deep);color:#d6e8e5;padding:28px max(16px,calc((100vw - 1240px)/2));display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+footer p{margin:0;margin-right:auto}footer a{color:#fff}
+dialog{width:min(640px,calc(100vw - 24px));max-height:min(620px,80vh);margin:72px auto auto;padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 24px 80px #0008;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0008}
+dialog form{display:flex;border-bottom:1px solid var(--line)}
+dialog input{flex:1;height:58px;border:0;background:none;padding:0 18px;font-size:17px;outline-offset:-3px}
+dialog button{border:0;background:none;padding:0 18px;color:var(--soft);cursor:pointer}
+#hits{overflow-y:auto;padding:8px}
+#hits a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+#hits a:hover,#hits a.on{background:var(--tint)}
+#hits b{display:block}#hits span{display:block;font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hits p{padding:12px;margin:0;color:var(--soft)}
+</style>
+<footer><p>Jamak 0.11, © 2026 SakuKamiSendiri</p><a href="#pasang">Pasang</a><a href="#bawaan">Fungsi bawaan</a><a href="#modul-bawaan">Modul bawaan</a><a href="#status">Status</a><a href="#status-lisensi">Lisensi MIT</a><a href="https://github.com/SakuKamiSendiri/jamak">GitHub</a></footer>
+<dialog id="search" aria-label="Cari di dokumentasi"><form id="ask"><input id="q" type="search" placeholder="Cari, misalnya: sort, csv, error" autocomplete="off" aria-label="Kata yang dicari"><button type="button" id="shut">Tutup</button></form><div id="hits"></div></dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id), all = [...document.querySelectorAll('.page')];
+
+// Grafik kecepatan, hasil bench/run.py
+const speed = [['Mandelbrot', .026, .026, .82], ['Bilangan prima', .043, .070, 1.24], ['K-means, 100.000 titik', .155, .112, 3.53], ['Banyak objek kecil', .046, .027, .87], ['Olah teks', .044, .057, .16]];
+const num = x => String(x).replace('.', ',');
+$('bars').innerHTML = speed.map(([name, ...t]) => `<div><h3>${name}</h3>${['Jamak', 'Go', 'Python'].map((l, i) => `<div class="${i ? '' : 'me'}"><span>${l}</span><i style="--w:${t[i] / Math.max(...t)}">${num(t[i])} s</i></div>`).join('')}</div>`).join('');
+
+// Halaman mengikuti alamat: #error, atau #error-meneruskan-error-dengan untuk satu bagian.
+const title = p => p.querySelector('h1').textContent;
+const drawer = on => { $('menu').classList.toggle('on', on); $('shade').hidden = !on; $('open').setAttribute('aria-expanded', on); };
+const show = first => {
+  const at = document.getElementById(decodeURIComponent(location.hash.slice(1))), page = at?.closest('.page');
+  $('beranda').hidden = !!page; $('docs').hidden = !page;
+  drawer(false);
+  for (const p of all) p.hidden = p !== page;
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + page?.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = page ? title(page) + ' | Jamak' : 'Dokumentasi Jamak';
+  if (!page) { if (!first) scrollTo(0, 0); return; }
+  const heads = [...page.querySelectorAll('h2')], i = all.indexOf(page);
+  $('toc').innerHTML = heads.length > 1 ? '<b>Di halaman ini</b>' + heads.map(h => `<a href="#${h.id}">${h.innerHTML.replace(/<\/?code>/g, '')}</a>`).join('') : '';
+  const link = (p, l) => p ? `<a href="#${p.id}"><small>${l}</small>${title(p).replace(/</g, '&lt;')}</a>` : '<span></span>';
+  $('next').innerHTML = link(all[i - 1], 'Sebelumnya') + link(all[i + 1], 'Berikutnya');
+  const now = document.querySelector('nav a[aria-current]'), m = $('menu');
+  if (now && (now.offsetTop < m.scrollTop || now.offsetTop > m.scrollTop + m.clientHeight - 60)) m.scrollTop = now.offsetTop - 120;
+  at === page ? scrollTo(0, 0) : at.scrollIntoView();
+};
+addEventListener('hashchange', () => show());
+$('open').onclick = () => drawer(!$('menu').classList.contains('on'));
+$('shade').onclick = () => drawer(false);
+show(true);
+
+// Salin
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.copy');
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.closest('figure').querySelector('pre').textContent); b.textContent = 'Tersalin'; }
+  catch { b.textContent = 'Gagal menyalin'; }
+  setTimeout(() => b.textContent = 'Salin', 1600);
+});
+
+// Pencarian per bagian
+const index = [];
+for (const p of all) {
+  let part = { id: p.id, page: title(p), head: title(p), text: '' };
+  index.push(part);
+  for (const el of p.children) {
+    if (el.tagName === 'H1') continue;
+    if (el.tagName === 'H2') index.push(part = { id: el.id, page: title(p), head: el.textContent, text: '' });
+    else part.text += ' ' + (el.matches('figure') ? el.querySelector('pre').textContent : el.textContent).replace(/\s+/g, ' ');
+  }
+}
+let picked = 0;
+const safe = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const look = () => {
+  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = !words.length ? index.filter(x => x.head === x.page).slice(0, 8) : index.map(x => {
+    const h = x.head.toLowerCase(), g = x.page.toLowerCase(), t = x.text.toLowerCase();
+    let score = 0;
+    for (const w of words) { const s = (h.includes(w) ? 10 : 0) + (g.includes(w) ? 4 : 0) + Math.min(3, t.split(w).length - 1); if (!s) return null; score += s; }
+    return { ...x, score };
+  }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 12);
+  picked = 0;
+  $('hits').innerHTML = hits.map((x, i) => {
+    const at = words.length ? Math.max(0, x.text.toLowerCase().indexOf(words[0]) - 24) : 0;
+    return `<a href="#${x.id}" class="${i ? '' : 'on'}"><b>${safe(x.head)}</b><span>${x.head === x.page ? '' : safe(x.page) + ': '}${safe(x.text.slice(at, at + 110).trim())}</span></a>`;
+  }).join('') || '<p>Tidak ada yang cocok. Coba kata lain, atau nama fungsinya.</p>';
+};
+const ask = () => { if ($('search').open) return; $('search').showModal(); $('q').select(); look(); };
+$('find').onclick = ask; $('shut').onclick = () => $('search').close(); $('q').oninput = look;
+$('search').onclick = e => { if (e.target === $('search') || e.target.closest('#hits a')) $('search').close(); };
+$('ask').onsubmit = e => { e.preventDefault(); document.querySelector('#hits a.on')?.click(); };
+$('q').onkeydown = e => {
+  const list = [...document.querySelectorAll('#hits a')], step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (!step || !list.length) return;
+  e.preventDefault();
+  list[picked].classList.remove('on');
+  picked = (picked + step + list.length) % list.length;
+  list[picked].classList.add('on'); list[picked].scrollIntoView({ block: 'nearest' });
+};
+addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) || e.key === 'k' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ask(); } });
+}
+</script>
+</body>
+</html>
