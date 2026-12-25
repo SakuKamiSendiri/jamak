@@ -1,0 +1,9 @@
+func main():
+    a = 1  # error: variable `a` is never used
+    b = 2  # error: variable `b` is never used
+    b += 1
+    for i in range(3):  # error: variable `i` is never used
+        println("x")
+    _ = 5
+    for _ in range(2):
+        println("y")

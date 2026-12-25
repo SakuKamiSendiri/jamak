@@ -1,0 +1,30 @@
+struct User:
+    name: str
+    age: int = 0
+
+    func birthday(self): self.age += 1
+
+    func later(self): self.birthday()
+
+    func hello(self, times: int = 1) -> str: return f"{self.name} {times}"
+
+func pay(amount: int, tax: int = 1, note: str = "") -> int:
+    return amount + tax + len(note)
+
+func main():
+    u = User("Ana")
+    u.birthdy()  # error: `User` has no function `birthdy`
+    println(u.birthday)  # error: `birthday` is a function
+    println(u.age())  # error: `age` is a field, not a function
+    User("x").birthday()  # error: this value is temporary
+    for v in [u]:
+        v.later()  # error: `v` is a copy
+        println(v.hello())
+    println(u.hello(1, 2))  # error: `hello` takes 0 to 1 values, but 2 given
+    println(u.hello("a"))  # error: `times` is `int`, but this is `str`
+    println(pay())  # error: `pay` takes 1 to 3 values, but 0 given
+    println(pay(1, taks=2))  # error: `pay` has no parameter `taks`
+    println(pay(1, amount=2))  # error: `pay` was already given `amount`
+    println(pay(tax=2))  # error: `pay` needs a value for `amount`
+    println(User(age=2))  # error: `User` needs a value for `name`
+    println(len(text="a"))  # error: this function does not take named values

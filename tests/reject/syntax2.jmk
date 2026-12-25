@@ -1,0 +1,1 @@
+x = 1 if True  # error: expected `else` after the condition

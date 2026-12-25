@@ -1,0 +1,1 @@
+g: func(int) -> int = lambda 5: 1  # error: expected a parameter name or `:`

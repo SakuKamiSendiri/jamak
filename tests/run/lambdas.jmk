@@ -1,0 +1,119 @@
+import math
+
+RATE = 0.5
+SIZE = 28 * 28
+NAMES = ["a", "b"]
+LIMITS: map[str, int] = {"low": 1}
+HALF_PI = math.pi / 2
+PIXEL = uint8(200)
+PAIR = (1, "x")
+LETTER: rune = "k"
+NEGATIVE = -3
+GREETING = "halo " + "dunia"
+
+struct Layer:
+    size: int
+    act: func(float) -> float
+
+    func run(self, x: float) -> float: return self.act(x) * RATE
+
+struct Person:
+    name: str
+    age: int
+
+func double(x: float) -> float: return x * 2
+
+func apply(f: func(int) -> int, items: list[int]) -> list[int]:
+    return [f(x) for x in items]
+
+func adder(n: int) -> func(int) -> int:
+    return lambda x: x + n
+
+func compose(f: func(int) -> int, g: func(int) -> int) -> func(int) -> int:
+    return lambda x: g(f(x))
+
+func minimize(loss: func(float) -> float, start: float = 0, steps: int = 50) -> float:
+    x = start
+    for _ in range(steps):
+        slope = (loss(x + 0.0001) - loss(x - 0.0001)) / 0.0002
+        x -= 0.1 * slope
+    return x
+
+func each(items: list[str], f: func(str)):
+    for x in items: f(x)
+
+func check(text: str) -> int or Error:
+    f: func(str) -> int or Error = lambda t: int(t)? * 2
+    return f(text)?
+
+func tag(n: int) -> str:
+    match n:
+        case NEGATIVE: return "neg"
+        case SIZE: return "size"
+        case _: return LETTERS()
+
+func LETTERS() -> str: return f"{LETTER}{len(NAMES)}"
+
+println(RATE, SIZE, NAMES, LIMITS["low"], HALF_PI, PIXEL, PAIR, NEGATIVE, GREETING)
+println(tag(-3), tag(784), tag(0))
+println(Layer(3, double).run(4), Layer(1, lambda x: x * x).run(3))
+base = 10
+println(apply(lambda x: x * base, [1, 2]), apply(adder(5), [1, 2]), compose(adder(1), lambda x: x ** 2)(3))
+println(f"{minimize(lambda x: (x - 3) ** 2):.3f}")
+seen: list[str] = []
+each(["p", "q"], lambda s: seen.append(s + "!"))
+each(seen, lambda s: println(s))
+println(check("21")?, seen)
+match check("x"):
+    case Ok(v): println(v)
+    case Error(e): println(e)
+ops: map[str, func(int, int) -> int] = {"add": lambda a, b: a + b, "mul": lambda a, b: a * b}
+println([ops[k](3, 4) for k in ["add", "mul"]], ops["add"])
+size: func(str) -> int = len
+println(size("né"))
+none: func(int) -> int or None = lambda x: x if x > 0 else None
+println(none(1), none(-1))
+makers = [adder(i) for i in range(5)]
+println([f(100) for f in makers])
+big: list[func(int) -> int] = []
+for i in range(300): big.append(lambda x: x + i)
+garbage = [str(i) for i in range(500)]
+println(big[299](1), big[7](0), len(garbage))
+
+people = [Person("Citra", 20), Person("Ana", 30), Person("Budi", 20), Person("Dewi", 30)]
+people.sort(key=lambda p: p.age)
+println([p.name for p in people])
+people.sort(key=lambda p: p.age, reverse=True)
+println([p.name for p in people])
+people.sort(key=lambda p: (-p.age, p.name))
+println([p.name for p in people])
+words = ["ccc", "a", "bb", "dd"]
+words.sort(key=len)
+println(words)
+words.sort(reverse=True)
+println(words)
+pairs = [(2, "b"), (1, "z"), (2, "a")]
+pairs.sort()
+println(pairs)
+flags = [True, False, True]
+flags.sort()
+println(flags)
+numbers = [(i * 7919) % 1000 for i in range(700)]
+numbers.sort(key=lambda x: -x)
+good = True
+for i in range(1, len(numbers)):
+    if numbers[i - 1] < numbers[i]: good = False
+println(good)
+
+println(2 ** 10, 2.0 ** 0.5, -2 ** 2, 2 ** 3 ** 2, (-2) ** 3, 2.0 ** -1, 4 ** 0.5, uint8(3) ** 4, float32(2) ** 3, 7 ** 0)
+n = 3
+n **= 4
+println(n, "a" if n > 80 else "b", 1 if n > 100 else 2.5, [x if x % 2 == 0 else 0 for x in range(5)])
+flag: int or None = n if n < 0 else None
+println(flag, None if n > 0 else 5)
+text = """baris "satu"
+  baris 'dua'\tx
+"""
+println([text], len(text))
+println(f"""{n}
+{text[0:5]}""")

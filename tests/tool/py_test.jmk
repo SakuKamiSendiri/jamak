@@ -1,0 +1,10 @@
+use python
+import json
+
+func test_loads():
+    data = json.loads("[1, 2]")
+    assert len(data) == 2
+    assert data == [1, 2]
+
+func test_wrong():
+    assert json.loads("5") > 6, "terlalu kecil"

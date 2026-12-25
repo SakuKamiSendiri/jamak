@@ -1,0 +1,31 @@
+name: tes
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tes:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy pandas ziglang==0.17.1
+      - name: Pakai Zig di Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: python -c "import os, ziglang; print('CC=' + os.path.join(os.path.dirname(ziglang.__file__), 'zig.exe'))" >> "$GITHUB_ENV"
+      - name: Folder /tmp di Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: mkdir -p /c/tmp /d/tmp
+      - run: go vet ./...
+      - run: go test ./tests -count=1 -timeout 30m

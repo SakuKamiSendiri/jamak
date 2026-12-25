@@ -1,0 +1,3 @@
+func main():
+    println("C:\qwe")  # error: unknown escape `\q`
+    println($)  # error: unexpected character `$`

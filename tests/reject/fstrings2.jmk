@@ -1,0 +1,17 @@
+import file
+
+struct A:
+    x: int
+
+func may() -> int or Error: return 1
+
+func main():
+    x, y, name = 1, 2.5, "Ana"
+    println(f"{unknown}")  # error: unknown name `unknown`
+    println(f"{name:.2f}")  # error: the format `f` cannot be used with `str`
+    println(f"{y:d}")  # error: the format `d` needs `int`
+    println(f"{y:.2}")  # error: the number of digits needs the format
+    println(f"{x:abc}")  # error: `abc` is not a valid format
+    println(f"{A(1):>5}")  # error: `A` cannot have a format
+    println(f"{may()}")  # error: this may be an `Error` and is not handled
+    println(f"{x:9999}")  # error: `9999` is not a valid format

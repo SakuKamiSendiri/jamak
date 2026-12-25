@@ -1,0 +1,16 @@
+func is_prime(n: int) -> bool:
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+func main():
+    count = 0
+    for n in range(500000):
+        if is_prime(n):
+            count += 1
+    println(count)

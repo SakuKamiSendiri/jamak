@@ -1,0 +1,26 @@
+ok 42
+failed: age cannot be negative 22
+failed: `abc` is not an int 19
+failed: `9223372036854775808` does not fit in int 41
+ok -9223372036854775808
+1003.5
+`x` is not a float!
+checked 0
+checked 1
+fine
+checked 1
+fine
+too big: 3
+found 1
+None True True
+empty
+one
+unknown
+negative
+Ana has no email budi@example.com
+User(name='Ana', email=None, age=20) User(name='Budi', email='budi@example.com', age=21)
+Budi Ana None
+2 1.0 z [3, 2, 1]
+[1, None, 3, None] 200 Tree(left=[], value=5) Tree(left=[], value=None)
+0 1 2 
+B

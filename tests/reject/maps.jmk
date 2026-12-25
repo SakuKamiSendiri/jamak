@@ -1,0 +1,15 @@
+func main():
+    a = {}  # error: the type of this empty `{}` is not known
+    b: map[float, int] = {}  # error: `float` cannot be a key
+    c = {"a": 1, "b": "x"}  # error: these values are `int`, but this is `str`
+    d = {"a": 1}
+    d[5] = 1  # error: the keys are `str`, but this is `int`
+    d["x"] = "y"  # error: this item is `int`, but this is `str`
+    println(d.get("x") + 1)  # error: this may be `None` and is not handled
+    for i, x in [1, 2]:  # error: each item of `list[int]` is one value
+        println(i, x)
+    s = {1, 2}
+    println(s[0])  # error: `set[int]` cannot be used with `[]`
+    println("a" in s, a, b, c)  # error: this holds `int`, but this is `str`
+    e: map[str] = {}  # error: write it like `map[str, int]`
+    println(e, 5 in 6)  # error: `in` cannot be used with `int`

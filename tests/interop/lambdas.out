@@ -1,0 +1,10 @@
+1 x None
+k [1, 2]
+[3, 6] ['<a>']
+[11, 12] 6
+[None] RuntimeError: tests/interop/lambdas.jmk:22: ValueError: math domain error [(5, 1)]
+[1, "a", [2.5, null]] [1]
+0 5 1 6 1 p 2 q 1 a 1 2 b 2 3 2 1 6 5 4 
+49 1 None
+6 51 [6, 1, 2] 200
+[1, 2, 3]

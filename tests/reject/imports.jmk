@@ -1,0 +1,6 @@
+import os
+import csv  # error: `csv` is imported but never used
+import file  # error: `file` is imported but never used
+
+func main():
+    println(len(os.args))

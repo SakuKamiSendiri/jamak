@@ -1,0 +1,55 @@
+# Regresi logistik dari nol: membedakan Iris versicolor dan virginica
+# jmk run examples/logistic.jmk examples/iris.csv
+
+import csv
+import math
+import matrix
+import os
+
+struct Data:
+    x: matrix.Matrix
+    y: matrix.Matrix
+
+func load(path: str) -> Data or Error:
+    rows: list[list[float]] = []
+    labels: list[list[float]] = []
+    for line in csv.rows(path):
+        row = line?
+        match row.pop():
+            case "versicolor": labels.append([0])
+            case "virginica": labels.append([1])
+            case _: continue
+        values = [1.0]
+        for text in row:
+            values.append(float(text)?)
+        rows.append(values)
+    return Data(matrix.from_rows(rows), matrix.from_rows(labels))
+
+func sigmoid(z: matrix.Matrix) -> matrix.Matrix:
+    out = matrix.zeros(z.rows, z.cols)
+    for i in range(z.rows):
+        for j in range(z.cols):
+            out[i, j] = 1 / (1 + math.exp(-z[i, j]))
+    return out
+
+func train(d: Data, steps: int, rate: float) -> matrix.Matrix:
+    w = matrix.zeros(d.x.cols, 1)
+    xt = d.x.transpose()
+    for _ in range(steps):
+        error = sigmoid(d.x @ w) - d.y
+        w -= xt @ error * (rate / d.x.rows)
+    return w
+
+func main() -> None or Error:
+    path = "examples/iris.csv"
+    if len(os.args) > 1:
+        path = os.args[1]
+    d = load(path)?
+    w = train(d, 20000, 0.1)
+    p = sigmoid(d.x @ w)
+    correct = 0
+    for i in range(p.rows):
+        if (p[i, 0] > 0.5) == (d.y[i, 0] == 1):
+            correct += 1
+    println("weights:", w.col(0))
+    println("correct:", correct, "of", p.rows)

@@ -1,0 +1,14 @@
+import math
+import matrix
+
+func main():
+    m = matrix.zeros(2, 2)
+    println(m[0])  # error: a matrix needs two indexes
+    println(2 @ 3)  # error: `@` multiplies two matrices
+    println(m + "a")  # error: `+` cannot be used with `matrix.Matrix` and `str`
+    m.rows = 5  # error: the size of a matrix cannot be changed
+    println([1, 2][0, 1])  # error: only a matrix takes two indexes
+    println(math.sqrt("a"))  # error: `sqrt` needs `float`, but this is `str`
+    println(math.abs("a"), math.sqr(2))  # error: `abs` cannot be used with `str`
+    println(math.pi(), 5)  # error: `math` has no function `pi`
+    m.invert()  # error: `matrix.Matrix` has no function `invert`

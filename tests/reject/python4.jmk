@@ -1,0 +1,9 @@
+import csv
+
+use python
+import csv  # error: `csv` is imported twice
+import os.path
+from json import loads, dumps
+
+func main():
+    println(loads("1"), os.getcwd())

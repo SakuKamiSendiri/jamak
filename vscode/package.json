@@ -1,0 +1,144 @@
+{
+  "name": "jamak",
+  "displayName": "Jamak",
+  "description": "Warna kode, garis merah error, dan tombol jalankan untuk bahasa Jamak (.jmk)",
+  "version": "0.11.1",
+  "publisher": "sakukamisendiri",
+  "author": "SakuKamiSendiri",
+  "license": "MIT",
+  "icon": "icons/jamak.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:jamak"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Kode baru diperiksa dan dijalankan setelah folder ini dipercaya."
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "jamak",
+        "aliases": [
+          "Jamak",
+          "jamak",
+          "jmk"
+        ],
+        "extensions": [
+          ".jmk"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/file.svg",
+          "dark": "./icons/file.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "jamak",
+        "scopeName": "source.jamak",
+        "path": "./syntaxes/jamak.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "jamak",
+        "path": "./snippets.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "jamak.run",
+        "title": "Jalankan File",
+        "category": "Jamak",
+        "icon": "$(play)"
+      },
+      {
+        "command": "jamak.build",
+        "title": "Buat Program",
+        "category": "Jamak"
+      },
+      {
+        "command": "jamak.test",
+        "title": "Jalankan Tes di File Ini",
+        "category": "Jamak"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "jamak.run",
+          "when": "resourceLangId == jamak",
+          "group": "navigation@1"
+        },
+        {
+          "command": "jamak.build",
+          "when": "resourceLangId == jamak",
+          "group": "navigation@2"
+        },
+        {
+          "command": "jamak.test",
+          "when": "resourceLangId == jamak",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "jamak.run",
+          "when": "editorLangId == jamak"
+        },
+        {
+          "command": "jamak.build",
+          "when": "editorLangId == jamak"
+        },
+        {
+          "command": "jamak.test",
+          "when": "editorLangId == jamak"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "jamak.run",
+        "key": "ctrl+f5",
+        "mac": "cmd+f5",
+        "when": "editorLangId == jamak"
+      }
+    ],
+    "configuration": {
+      "title": "Jamak",
+      "properties": {
+        "jamak.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Letak program jmk. Kosongkan supaya dicari sendiri, dari PATH atau dari paket pip."
+        },
+        "jamak.python": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Letak Python untuk program yang memakai `use python`. Kosongkan untuk memakai yang bawaan."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[jamak]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.detectIndentation": false
+      }
+    }
+  }
+}

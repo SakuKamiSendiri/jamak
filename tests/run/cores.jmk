@@ -1,0 +1,130 @@
+import file
+import math
+import matrix
+import parallel
+import time
+
+const_free = 3
+
+struct User:
+    name: str
+    scores: list[int]
+
+    func best(self) -> int:
+        top = 0
+        for s in self.scores:
+            top = s if s > top else top
+        return top
+
+    func add(self, x: int):
+        self.scores.append(x)
+
+func square(x: int) -> int: return x * x
+
+func half(x: int) -> int or Error:
+    if x % 2 == 1:
+        return Error(f"{x} is odd")
+    return x // 2
+
+func check(x: int) -> None or Error:
+    if x > 50:
+        return Error(f"{x} is too large")
+
+func words(text: str) -> map[str, int]:
+    out: map[str, int] = {}
+    for w in text.split(" "):
+        out[w] = out[w] + 1 if w in out else 1
+    println(f"{text}: {len(out)}")
+    return out
+
+func fill(rows: list[list[int]], n: int):
+    rows.append([n, n + 1])
+
+func grow(n: int) -> list[str]:
+    out: list[str] = []
+    text = ""
+    for i in range(n):
+        text += str(i)
+        out.append(text)
+    return out
+
+func nested(n: int) -> int:
+    return math.sum(parallel.map(square, range(n)))
+
+func first_long(items: list[list[int]]) -> list[list[int]]:
+    rows = [r for r in items if len(r) > 1]
+    rows.sort(key=lambda r: -r[0])
+    return rows
+
+func user(i: int) -> User:
+    u = User(f"u{i}", [i])
+    u.add(i * 2)
+    return u
+
+func positive(x: int) -> int or None:
+    if x > 0:
+        return x
+    return None
+
+func save(i: int) -> int or Error:
+    name = f"/tmp/jamak-parallel-{i}.txt"
+    file.write(name, "a\n" + str(i) + "\n")?
+    n = 0
+    for line in file.lines(name):
+        n += len(line?)
+    return n
+
+println(parallel.cores() > 0)
+println(parallel.map(square, range(10)))
+println(parallel.map(square, range(3, 12, 4)))
+none: list[int] = []
+println(parallel.map(square, none))
+println(parallel.map(lambda x: x * const_free, [1, 2, 3]))
+println(parallel.map(str, [1, 2, 3]))
+println(parallel.map(half, [2, 4, 6])?)
+match parallel.map(half, [2, 4, 5, 6, 7, 8]):
+    case Ok(v): println(v)
+    case Error(e): println("Error:", e)
+parallel.map(check, range(40))?
+match parallel.map(check, range(100)):
+    case Ok: println("ok")
+    case Error(e): println("Error:", e)
+println(parallel.map(positive, [-1, 0, 5]))
+println(parallel.map(words, ["a b a", "c", "d e f", "g g g g"]))
+println(parallel.map(nested, range(6)))
+println(parallel.map(user, range(3)))
+println(parallel.map(lambda u: u.best(), parallel.map(user, range(5))))
+println(parallel.map(first_long, [[[1], [2, 3], [4, 5]], [[6, 7]]]))
+println([len(x) for x in parallel.map(grow, range(60))] == [i for i in range(60)])
+println(parallel.map(grow, [3, 4]))
+println(parallel.map(save, range(12))?)
+rows: list[list[int]] = []
+fill(rows, 1)
+println(parallel.map(lambda r: len(r) + len(rows), rows))
+
+# Bilangan acak mengikuti nomor item, bukan pembagian inti.
+math.seed(7)
+a = parallel.map(lambda _: math.randint(0, 1000000), range(200))
+x = math.random()
+math.seed(7)
+println(a == parallel.map(lambda _: math.randint(0, 1000000), range(200)), x == math.random())
+
+# Keluaran tetap menurut urutan item, walaupun yang pertama paling lama.
+func slow(i: int) -> int:
+    time.sleep(0.02 if i == 0 else 0.0)
+    println("item", i)
+    return i
+
+println(len(parallel.map(slow, range(9))))
+
+# Matrix besar dibagi ke semua inti, hasilnya tetap sama.
+m = matrix.from_rows([[float((i * 7 + k * 3) % 11) for k in range(200)] for i in range(210)])
+p = m @ m.transpose()
+same = True
+for i in range(0, 210, 13):
+    for k in range(0, 210, 17):
+        want = 0.0
+        for j in range(200):
+            want += m[i, j] * m[k, j]
+        same = same and want == p[i, k]
+println(same)

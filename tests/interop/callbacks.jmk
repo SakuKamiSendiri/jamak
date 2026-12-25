@@ -1,0 +1,70 @@
+import file
+import os
+
+use python
+import helper_module as h
+import functools
+import json
+
+struct Row:
+    name: str
+    score: int
+
+func double(x: int) -> int: return x * 2
+
+func half(x: int) -> float or Error:
+    if x < 0:
+        return Error("negative")
+    return x / 2
+
+func bad(x: int) -> int:
+    items = [1, 2, 3]
+    return items[x]
+
+func label(r: Row) -> str: return r.name + str(r.score)
+
+func deep(x: int) -> int:
+    if x == 0: return 0
+    r: list[int] = h.each(deep, [x - 1])
+    return r[0] + 1
+
+func add(a: python.Object, b: python.Object) -> python.Object: return a + b
+
+func garbage(x: int) -> str:
+    items: list[str] = []
+    for i in range(200): items.append(str(i * x))
+    return items[-1]
+
+func quiet(_x: int): return
+
+func stop(x: int):
+    os.exit(x)
+
+func main() -> None or Error:
+    println(h.each(double, [1, 2, 3]), h.each(half, [3]), h.each(label, [Row("a", 1), Row("b", 2)]))
+    println(h.safe(half, -1), "|", h.safe(bad, 9), "|", h.safe(double, "x"))
+    println(h.twice(double)(5), deep(30), functools.reduce(add, ["a", "b", "c"]))
+    kept: list[str] = []
+    for i in range(50):
+        kept.append("k" + str(i))
+        r: list[str] = h.each(garbage, [i, i + 1])
+        if r[1] != str(199 * (i + 1)): println("wrong", r)
+    println(kept[0], kept[49], len(kept))
+    path = "/tmp/jamak-callback.txt"
+    file.write(path, "1\n2\n3\n")?
+    for line in file.lines(path):
+        print(line?, h.safe(bad, 9), "")
+    println()
+    s = h.Show()
+    n = 2
+    println(s[1:3], s[:], s[::n], s[1:, 0], s[:, 1:n, n], s["a":"b"])
+    s[1:2] = 5
+    println(s.last)
+    for _ in range(20):
+        h.Noisy(quiet)
+        h.Noisy(quiet)
+    six, three = json.loads("6"), json.loads("3")
+    println(six + three, six - three, six * three, six / three, six // three, six % three)
+    println(six & three, six | three, six ^ three, ~six, -six, 6 & three)
+    println(six == three, six != three, six < three, six <= three, six > three, six >= three)
+    println(h.each(stop, [0]))

@@ -1,0 +1,19 @@
+{"a": [1, "x", null, true], "b": {"c": 1.5}} 4.0
+13 14 True 42
+16 8 8! 2.6666666666666665
+[1, 2.5, 3] 3 1 3 True False 6.5
+new 2.5 3 
+caught JSONDecodeError: Expecting value: line 1 column 5 (char 4)
+trying value
+ValueError: bad value
+trying key
+KeyError: 'bad key'
+a 10
+b 20
+{'name': 'Ana', 'age': 20} 2.5 -2.5
+Ana 20 None True [{'name': 'Ana', 'age': 20}, 8]
+true
+jamak first python: second
+b.txt True
+4 2000 {'name': 'Ana', 'age': 20}
+tests/interop/main.jmk:68: TypeError: this value must be str, not int

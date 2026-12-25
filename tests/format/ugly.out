@@ -1,0 +1,49 @@
+# komentar atas
+import json
+RATE = 0.1
+
+struct User:
+    name: str
+    age: int = 18
+
+    # sebelum fungsi
+    func greet(self, times: int = 1) -> str:
+        # dalam
+        return f'{self.name}' * times if times > 1 else "x"
+    # akhir struct
+
+func add(a: int, b: int = -1) -> int: return a + b
+func sub(a: int) -> int: return -a
+
+# menempel
+func main() -> None or Error:
+    x = [1, 2, 3]
+
+    y = {"a": 1, "b": -2}  # samping
+    println(x[0:2], x[:-1], y["a"], add(1, b=2), not (x[0] == 1), -3 ** -2)
+    z = add(
+        1,
+        # di dalam kurung
+
+        b=2)
+    f: func(int) -> int = lambda k: k * 2
+    g = [(lambda k: k + 1)(1) if False else 2,]
+    long = [
+        [1,
+            2],
+
+        [3],
+    ]
+    if x[0] > 1: println('it\'s', 'say "hi"')
+    elif True:
+        println(f, g)
+        # masih di elif
+    # di main
+    for i, v in enumerate(x):
+        println(i, v)
+    # agak masuk
+    t = """a
+   b  """
+    println(t, z, long, sub(1), json.loads)
+    return None
+# penutup

@@ -1,0 +1,25 @@
+import json
+import time
+
+struct F:
+    f: func(int) -> int
+
+func one(x: int) -> int: return x
+
+func lambda_of() -> func(int) -> int: return one
+
+func main() -> None or Error:
+    a = json.loads("1")?  # error: the type of this JSON is not known
+    b: int = json.loads("1")  # error: this may be an `Error` and is not handled
+    c: F = json.loads("{}")?  # error: `func(int) -> int` cannot be used as JSON
+    d: map[rune, int] = json.loads("{}")?  # error: `map[rune, int]` cannot be used as JSON
+    println(json.dumps({"a": 1}, 2))  # error: write it like `json.dumps(data)`
+    println(json.dumps(lambda x: x))  # error: the types in this `lambda` are not known
+    println(time.strftime("%Q"))  # error: `%Q` is not a valid time code
+    println(time.strftime("%Y %"))  # error: `%` is not a valid time code
+    time.sleep("1")  # error: `sleep` needs `float`
+    x = [lambda_of()]
+    println(x.index(lambda_of()))  # error: `func(int) -> int` values cannot be compared
+    y: int = [1].index(1)  # error: this may be `None` and is not handled
+    x.insert([1])  # error: `insert` takes 2 values, but 1 given
+    println(a, b, c, d, x, y)

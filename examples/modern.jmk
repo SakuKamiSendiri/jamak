@@ -1,0 +1,31 @@
+# f-string, fungsi di dalam struct, nilai bawaan, dan membuat list dalam satu baris
+
+struct Account:
+    owner: str
+    balance: float = 0
+    history: list[str] = []
+
+    func deposit(self, amount: float, note: str = "setor"):
+        self.balance += amount
+        self.history.append(f"{note}: {amount:,.0f}")
+
+    func withdraw(self, amount: float) -> None or Error:
+        if amount > self.balance:
+            return Error(f"saldo {self.owner} kurang {amount - self.balance:,.0f}")
+        self.deposit(-amount, note="tarik")
+
+    func summary(self) -> str:
+        return f"{self.owner:<6}{self.balance:>12,.2f}"
+
+accounts = [Account("Ana", 1500000), Account("Budi"), Account("Citra", balance=250000.5)]
+accounts[1].deposit(75000)
+match accounts[1].withdraw(100000):
+    case Ok: println("berhasil")
+    case Error(e): println("gagal:", e)
+
+for a in accounts:
+    println(a.summary())
+
+rich = [a.owner for a in accounts if a.balance > 100000]
+lengths = {name: len(name) for name in rich}
+println(rich, lengths, accounts[1].history)

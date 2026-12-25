@@ -1,0 +1,46 @@
+func total(items: list[int]) -> int:
+    sum = 0
+    for x in items:
+        sum += x
+    return sum
+
+func add(items: list[int], x: int):
+    items.append(x)
+
+func show(name: str, i: int) -> int:
+    print(name, "")
+    return i
+
+func main():
+    a = [3, 1, 2]
+    add(a, 10)
+    b = a
+    b[0] = 99
+    c = copy(a)
+    c[-1] += 5
+    println(a, c, len(a), total(a))
+    a.sort()
+    println(a, a.pop(), a)
+    empty: list[str] = []
+    empty.append("x")
+    println(empty, [1, 2.5], [True], [0] * 3, ["it's", 'a "b"', "n\n\\"])
+    grid: list[list[float]] = []
+    for i in range(2):
+        grid.append([0.0] * 2)
+        grid[i][i] = 1
+    grid[0][1] += 0.5
+    println(grid)
+    grid[show("a", 0)][show("b", 1)] += show("c", 1)
+    println(grid)
+    a[show("t", 0)] = show("v", 7)
+    println(a)
+    f = [2.5, -1.0, 1e9]
+    f.sort()
+    s = ["b", "", "ab", "a"]
+    s.sort()
+    println(f, s)
+    x = [1]
+    x.append(x[0])
+    for _ in range(3): x.append(len(x))
+    _ = x.pop()
+    println(x)

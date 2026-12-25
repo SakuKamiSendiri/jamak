@@ -1,0 +1,37 @@
+use python
+import helper_module as h
+import json
+import functools
+import math
+
+RATE = 3
+
+func pair() -> (str, python.Object):
+    return "k", json.loads("[1, 2]")
+
+func keep(n: int) -> python.Object:
+    return h.keep(lambda x: x + n)
+
+a, b, c = json.loads("[1, \"x\", null]")
+println(a, b, c)
+k, v = pair()
+println(k, v)
+println(h.each(lambda x: x * RATE, [1, 2]), h.each(lambda x: f"<{x}>", ["a"]))
+offset = json.loads("10")
+println(h.each(lambda x: x + offset, [1, 2]), functools.reduce(lambda p, q: p + q, [1, 2, 3]))
+println(h.each(lambda x: None, [1]), h.safe(lambda x: math.sqrt(x), -1), h.each(lambda x: (x, 1), [5]))
+println(json.dumps((1, "a", (2.5, None))), h.each(lambda t: t[0], [(1, 2)]))
+for i, x in enumerate(json.loads("[5, 6]")): print(i, x, "")
+for x, y in zip(json.loads("[1, 2]"), ["p", "q"]): print(x, y, "")
+for x, (y, z) in zip([1, 2], h.pairs()): print(x, y, z, "")
+for x, y, z in json.loads("[[1, 2, 3], [4, 5, 6]]"): print(z, y, x, "")
+println()
+println(json.loads("7") ** 2, a if a > 0 else 0, json.loads("[1]") if False else None)
+f = keep(5)
+garbage = [str(i) for i in range(2000)]
+keepers = [keep(i) for i in range(60)]
+for _ in range(20): garbage = [str(i) for i in range(200)]
+println(f(1), keepers[50](1), h.kept(), len(garbage))
+items = [json.loads(str(i)) for i in [3, 1, 2]]
+items.sort(key=lambda x: float(x))
+println(items)

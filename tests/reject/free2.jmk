@@ -1,0 +1,4 @@
+func main():
+    println("a")
+
+println("b")  # error: code cannot be outside a function

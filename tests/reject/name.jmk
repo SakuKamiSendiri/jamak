@@ -1,0 +1,5 @@
+func main():
+    println(hello)  # error: unknown name `hello`
+    println(main())  # error: `main` does not return a value
+    "a"  # error: this value is not used
+    main("x")  # error: `main` takes 0 values

@@ -1,0 +1,72 @@
+{
+  "Fungsi": {
+    "prefix": "func",
+    "body": [
+      "func ${1:name}(${2:x}: ${3:int}) -> ${4:int}:",
+      "    ${0:return x}"
+    ],
+    "description": "Fungsi baru"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name}:",
+      "    ${2:field}: ${3:str}",
+      "",
+      "    func ${4:show}(self) -> str:",
+      "        return ${0:self.${2:field}}"
+    ],
+    "description": "Struct dengan satu fungsi"
+  },
+  "For": {
+    "prefix": "for",
+    "body": [
+      "for ${1:x} in ${2:items}:",
+      "    ${0:println(${1:x})}"
+    ],
+    "description": "Loop isi list"
+  },
+  "Enumerate": {
+    "prefix": "fore",
+    "body": [
+      "for ${1:i}, ${2:x} in enumerate(${3:items}):",
+      "    ${0:println(${1:i}, ${2:x})}"
+    ],
+    "description": "Loop dengan nomor urut"
+  },
+  "Match Error": {
+    "prefix": "matche",
+    "body": [
+      "match ${1:value}:",
+      "    case Ok(${2:v}): ${3:println(${2:v})}",
+      "    case Error(${4:e}): ${0:println(${4:e})}"
+    ],
+    "description": "Menangani hasil yang bisa gagal"
+  },
+  "Match None": {
+    "prefix": "matchn",
+    "body": [
+      "match ${1:value}:",
+      "    case None: ${2:println(\"kosong\")}",
+      "    case ${3:v}: ${0:println(${3:v})}"
+    ],
+    "description": "Menangani nilai yang bisa None"
+  },
+  "Python": {
+    "prefix": "use",
+    "body": [
+      "use python",
+      "import ${1:pandas} as ${2:pd}",
+      "$0"
+    ],
+    "description": "Memakai package Python"
+  },
+  "Tes": {
+    "prefix": "test",
+    "body": [
+      "func test_${1:name}():",
+      "    assert ${0:1 + 1 == 2}"
+    ],
+    "description": "Tes untuk jmk test"
+  }
+}

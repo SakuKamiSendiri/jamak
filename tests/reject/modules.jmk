@@ -1,0 +1,14 @@
+import os
+import file
+
+func file() -> int:  # error: `file` is an imported module
+    return 1
+
+func main():
+    x = file.lines("a")  # error: this can only be used in `for`
+    println(x, file)  # error: `file` is a module, not a value
+    file.write("a", "b")  # error: this may be an `Error` and is not handled
+    println(math.sqrt(2.0))  # error: unknown name `math`
+    y: os.Thing = 5  # error: `os` has no type `Thing`
+    os.exit(1)
+    println(y)  # error: this code can never run

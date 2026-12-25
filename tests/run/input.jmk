@@ -1,0 +1,3 @@
+match input("nama? "):
+    case Ok(x): println("ada", x)
+    case Error(e): println(e)

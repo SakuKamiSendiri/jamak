@@ -1,0 +1,29 @@
+# Program tanpa func main()
+import math
+
+struct User:
+    name: str
+    age: int
+
+println("start")
+total = 0
+for i in range(5):
+    if i == 3: continue
+    total += square(i)
+
+func square(x: int) -> int:
+    return x * x
+
+users = [User("Ana", 20), User("Budi", 17)]
+for u in users:
+    if u.age >= 18:
+        println(u.name, "adult")
+    else:
+        println(u.name, "minor")
+n = int("42")?
+from_value, use = n, 2
+use += 1
+match int("x"):
+    case Ok(v): println(v)
+    case Error(e): println(e)
+println(total, n, from_value, use, math.sqrt(16))

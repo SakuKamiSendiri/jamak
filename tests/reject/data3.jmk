@@ -1,0 +1,8 @@
+struct Empty:  # error: struct `Empty` has no fields
+
+struct Q:
+    x: int
+    func f():  # error: a function in a struct needs `self`
+
+func main():
+    println("a")

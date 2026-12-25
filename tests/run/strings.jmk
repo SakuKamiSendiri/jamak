@@ -1,0 +1,14 @@
+func main():
+    s = "  Halo, Dunia  "
+    println(s.strip().upper(), s.lower().strip(), len(s))
+    println("a b  c\n".split(), ",a,,b".split(","), "".split(), "".split(","))
+    println("-".join(["x", "y", "z"]), "".join([""]), "banana".replace("an", "AN"), "aaa".replace("aa", "b"))
+    println("jamak".startswith("ja"), "jamak".endswith("mak"), "jamak".contains("xyz"), "a".contains(""))
+    println("n = " + str(5) + ", " + str(0.1) + ", " + str(True) + str("!"))
+    t = ""
+    for i in range(5):
+        t += str(i) + ";"
+    println(t, t == "0;1;2;3;4;", t.split(";")[1])
+    p = "x"
+    p += p
+    println(p)

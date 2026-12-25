@@ -1,0 +1,13 @@
+struct A:
+    b: B
+
+struct B:
+    a: A  # error: struct `A` cannot contain itself directly
+    a: int  # error: field `a` is used twice
+
+struct P:
+    x: int
+    y: list  # error: `list` needs the type of its items
+
+func main():
+    println("a")

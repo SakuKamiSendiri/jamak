@@ -1,0 +1,4 @@
+func main():
+    a = {1: 1, 5: 5}
+    for k in a:  # panic: the map changed while looping over it
+        a[k + 1] = 1

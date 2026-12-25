@@ -1,0 +1,10 @@
+/jmk
+*.exe
+*.so
+*.pyd
+*.whl
+*.vsix
+__pycache__/
+.ipynb_checkpoints/
+/tests/testdata/
+/_site/

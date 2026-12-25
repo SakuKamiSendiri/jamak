@@ -1,0 +1,265 @@
+struct E2:
+    s: S or None
+    l: list[list[S] or None]
+
+struct S:
+    a: int
+    b: str or None
+
+func a0(x: int) -> int or None:
+    return x
+
+func b0(x: int or None) -> int or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c0(x: int or None) -> list[int or None] or Error:
+    return [b0(x)?, None]
+
+func a1(x: uint8) -> uint8 or None:
+    return x
+
+func b1(x: uint8 or None) -> uint8 or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c1(x: uint8 or None) -> list[uint8 or None] or Error:
+    return [b1(x)?, None]
+
+func a2(x: float32) -> float32 or None:
+    return x
+
+func b2(x: float32 or None) -> float32 or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c2(x: float32 or None) -> list[float32 or None] or Error:
+    return [b2(x)?, None]
+
+func a3(x: complex) -> complex or None:
+    return x
+
+func b3(x: complex or None) -> complex or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c3(x: complex or None) -> list[complex or None] or Error:
+    return [b3(x)?, None]
+
+func a4(x: rune) -> rune or None:
+    return x
+
+func b4(x: rune or None) -> rune or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c4(x: rune or None) -> list[rune or None] or Error:
+    return [b4(x)?, None]
+
+func a5(x: str) -> str or None:
+    return x
+
+func b5(x: str or None) -> str or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c5(x: str or None) -> list[str or None] or Error:
+    return [b5(x)?, None]
+
+func a6(x: bool) -> bool or None:
+    return x
+
+func b6(x: bool or None) -> bool or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c6(x: bool or None) -> list[bool or None] or Error:
+    return [b6(x)?, None]
+
+func a7(x: S) -> S or None:
+    return x
+
+func b7(x: S or None) -> S or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c7(x: S or None) -> list[S or None] or Error:
+    return [b7(x)?, None]
+
+func a8(x: E2) -> E2 or None:
+    return x
+
+func b8(x: E2 or None) -> E2 or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c8(x: E2 or None) -> list[E2 or None] or Error:
+    return [b8(x)?, None]
+
+func a9(x: list[int]) -> list[int] or None:
+    return x
+
+func b9(x: list[int] or None) -> list[int] or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c9(x: list[int] or None) -> list[list[int] or None] or Error:
+    return [b9(x)?, None]
+
+func a10(x: list[S]) -> list[S] or None:
+    return x
+
+func b10(x: list[S] or None) -> list[S] or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c10(x: list[S] or None) -> list[list[S] or None] or Error:
+    return [b10(x)?, None]
+
+func a11(x: list[str or None]) -> list[str or None] or None:
+    return x
+
+func b11(x: list[str or None] or None) -> list[str or None] or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c11(x: list[str or None] or None) -> list[list[str or None] or None] or Error:
+    return [b11(x)?, None]
+
+func a12(x: list[S or None]) -> list[S or None] or None:
+    return x
+
+func b12(x: list[S or None] or None) -> list[S or None] or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c12(x: list[S or None] or None) -> list[list[S or None] or None] or Error:
+    return [b12(x)?, None]
+
+func a13(x: list[list[rune]]) -> list[list[rune]] or None:
+    return x
+
+func b13(x: list[list[rune]] or None) -> list[list[rune]] or None or Error:
+    if x == None:
+        return Error("none")
+    return x
+
+func c13(x: list[list[rune]] or None) -> list[list[list[rune]] or None] or Error:
+    return [b13(x)?, None]
+
+func a14(x: Error) -> Error:
+    return x
+
+func main():
+    println(a0(5))
+    match c0(5):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c0(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a1(7))
+    match c1(7):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c1(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a2(1.5))
+    match c2(1.5):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c2(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a3(2j))
+    match c3(2j):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c3(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a4("r"))
+    match c4("r"):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c4(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a5("s"))
+    match c5("s"):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c5(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a6(True))
+    match c6(True):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c6(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a7(S(1, None)))
+    match c7(S(1, None)):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c7(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a8(E2(S(2, "k"), [None])))
+    match c8(E2(S(2, "k"), [None])):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c8(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a9([1]))
+    match c9([1]):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c9(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a10([S(1, None)]))
+    match c10([S(1, None)]):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c10(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a11([None, "q"]))
+    match c11([None, "q"]):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c11(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a12([S(3, None), None]))
+    match c12([S(3, None), None]):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c12(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a13([["a"]]))
+    match c13([["a"]]):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    match c13(None):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+    println(a14(Error("m")))

@@ -1,0 +1,52 @@
+use python
+import helper_module as h
+
+struct Box:
+    item: python.Object
+
+func keep(x: python.Object) -> python.Object: return x
+
+func make(n: int) -> python.Object or Error:
+    c = h.Counter(n)
+    if n < 0: return Error("negative")
+    return c
+
+func main():
+    kept: list[python.Object] = []
+    boxes: list[Box] = []
+    last = h.Counter(-1)
+    for i in range(500):
+        a = h.Counter(i)
+        a = h.Counter(i + 1)
+        b = h.Counter(i)
+        b.value = a
+        c = h.Counter(i * 2)
+        d = c
+        e = keep(d)
+        if i % 100 == 0:
+            kept.append(b.value)
+            kept.append(e)
+            boxes.append(Box(c))
+            last = c
+        x = c.value
+        x += 1
+        x = x * 2
+        if x != i * 4 + 2: println("wrong", x)
+        match make(i):
+            case Ok(m):
+                if m.value != i: println("wrong", m.value)
+            case Error(err): println(err)
+    for k in kept: print(k.value, "")
+    println()
+    for box in boxes: print(box.item.value, "")
+    println(last.value)
+    for item in [h.Counter(1), h.Counter(2)]: print(item.value, "")
+    first = kept[0]
+    first = kept[1]
+    println(first.value, kept[0].value, kept[1].value)
+    again = h.Counter(9)
+    again = again.add()
+    println(again.value)
+    p, q = h.Counter(3), h.Counter(4)
+    p, q = q, p
+    println(p.value, q.value)

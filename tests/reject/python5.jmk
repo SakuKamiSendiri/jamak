@@ -1,0 +1,4 @@
+use python  # error: `use python` has no imports after it
+
+func main():
+    println(1)

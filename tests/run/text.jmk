@@ -1,0 +1,12 @@
+func main():
+    println()
+    print()
+    println("tab\tquote\" back\\slash ??= %d", 'single "ok"')
+    println("Unicode: é 你好 🌏")
+    println(
+        "a",
+        "b",  # komentar di dalam kurung
+    )
+    one()
+
+func one(): println("one line")

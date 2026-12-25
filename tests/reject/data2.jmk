@@ -1,0 +1,24 @@
+struct P:
+    x: int
+    y: int
+
+func main():
+    p = P(1)  # error: `P` needs 2 values, but 1 given
+    p = P(x=1, z=2)  # error: `P` has no field `z`
+    p = P(1, "a")  # error: `y` is `int`, but this is `str`
+    println(p.w)  # error: `P` has no field `w`
+    e = []  # error: the type of this empty list is not known
+    l = [1, "a"]  # error: these items are `int`, but this is `str`
+    m = [1, 2]
+    m.append("a")  # error: `append` needs `int`, but this is `str`
+    m.push(1)  # error: `list[int]` has no function `push`
+    println(m["a"], "abc"[0])  # error: an index must be `int`, but this is `str`
+    ps = [P(1, 2)]
+    for q in ps:
+        q.x = 5  # error: `q` is a copy, so this change would be lost
+    P(1, 2).x = 3  # error: this value is temporary
+    ps[0].x = 3
+    println("a" + 1)  # error: `+` cannot be used with `str` and `int`
+    for c in 5:  # error: `for` cannot go through `int`
+        println(c)
+    n: list[float] = m  # error: `n` is `list[float]`, but this is `list[int]`

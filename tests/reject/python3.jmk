@@ -1,0 +1,6 @@
+use python
+import json  # error: `json` is imported but never used
+from os import path, getcwd  # error: `getcwd` is imported but never used
+
+func main():
+    println(path)

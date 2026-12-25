@@ -1,0 +1,10 @@
+import config
+
+TWICE = config.RATE * 2
+
+func label(i: int, names: list[str] = LOCAL) -> str: return f"{names[i]}/{config.LABELS[i]}"
+
+LOCAL = ["x", "y"]
+println(config.RATE, config.SIZE, TWICE, config.scaled(8), label(1), [n.upper() for n in config.LABELS])
+f: func(float) -> float = config.scaled
+println(f(4))

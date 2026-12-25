@@ -1,0 +1,97 @@
+import file
+
+EMPTY: list[int] = []
+ROWS: list[(str, int or None)] = [("x", None), ("y", 5)]
+SHARE = 1 / 4
+ODD = {1, 3, 5}
+
+struct Node:
+    value: int
+    visit: func(Node) -> int
+    kids: list[Node] = []
+    back: (func(Node) -> (int, Node) or Error) or None = None
+
+struct Counter:
+    n: int
+    step: func(int) -> int
+
+    func bump(self) -> int:
+        self.n = self.step(self.n)
+        return self.n
+
+    func all(self) -> list[int]:
+        return [self.bump() for _ in range(3)]
+
+    func maker(self) -> func(int) -> int:
+        return lambda x: x + self.n
+
+func twice(x: int) -> int: return x * 2 + 1
+
+func curry(a: int) -> func(int) -> func(int) -> int:
+    return lambda b: lambda c: a * 100 + b * 10 + c
+
+func risky(f: func(int) -> int or Error, x: int) -> (int, str) or Error:
+    n = f(x)?
+    return n, f"ok {n}"
+
+func half(x: int) -> int or Error:
+    if x % 2 != 0: return Error(f"odd {x}")
+    return x // 2
+
+func first(items: list[(str, int or None)]) -> str or None:
+    for name, n in items:
+        match n:
+            case None: continue
+            case v: return f"{name}{v}"
+    return None
+
+other = Counter(step=lambda x: x + 5, n=0)
+c = Counter(1, twice)
+println(c.all(), c.n, c.maker()(100), other.all())
+println(curry(1)(2)(3))
+tree = Node(1, lambda n: n.value + len(n.kids), [Node(2, lambda n: n.value * 10)])
+println(tree.visit(tree), [k.visit(k) for k in tree.kids], tree.back == None)
+for x in [4, 5]:
+    match risky(half, x):
+        case Ok(r): println(r, r[1])
+        case Error(e): println(e)
+match risky(lambda v: half(v)? + half(v + 2)?, 8):
+    case Ok(r): println(r)
+    case Error(e): println(e)
+println(first(ROWS), len(EMPTY), SHARE, 3 in ODD)
+file.write("/tmp/jamak-mixed.txt", "satu\ndua\n")?
+for i, line in enumerate(file.lines("/tmp/jamak-mixed.txt"), start=1): println(i, line?)
+grid = {f"{i}": [(i, j) for j in range(2)] for i in range(2)}
+println(grid, grid["1"][0][0])
+pick: func(bool) -> (func(int) -> int) or None = lambda b: twice if b else None
+match pick(True):
+    case None: println("none")
+    case g: println(g(1))
+x1, y1 = 1, 2
+x1, y1 = y1, x1 + y1
+t = (x1, y1)
+y1, x1 = t
+println(x1, y1, t)
+c.n, z = (7, 8)
+println(c.n, z)
+nested = [[(i, str(i * j)) for i in range(2)] for j in range(2)]
+println(nested, max2(3, 4), (lambda_test()))
+names = {"b": 2, "a": 1}
+order = names.keys()
+order.sort(key=lambda k: names[k])
+println(order, -2 ** 2 + 3 * 2 ** 2, 10 - 2 ** 2, 2 ** 2 * 3)
+total = 0
+for i, (p, q, r) in enumerate([(1, 2, 3), (4, 5, 6)]):
+    if i == 0: continue
+    total += p * q * r
+println(total, "ya" if total > 100 and not False else "tidak", f"{"a" if total == 0 else "b"}")
+fs: list[func() -> str] = [lambda: "nol", lambda: f"{total}"]
+println([f() for f in fs])
+
+func max2(a: int, b: int) -> int: return a if a > b else b
+
+func lambda_test() -> int:
+    acc: list[int] = []
+    run: func(int) = lambda x: acc.append(x ** 2)
+    for i in range(4): run(i)
+    return acc[-1]

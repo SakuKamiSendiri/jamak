@@ -1,0 +1,34 @@
+# Total penjualan per kota dari file CSV
+
+import csv
+import os
+
+struct Summary:
+    rows: int
+    total: float
+
+func summarize(path: str) -> map[str, Summary] or Error:
+    result: map[str, Summary] = {}
+    header = True
+    for line in csv.rows(path):
+        row = line?
+        if header:
+            header = False
+            continue
+        if len(row) != 5:
+            return Error("a row needs 5 columns")
+        city = row[1]
+        s = result.get(city, Summary(0, 0))
+        s.rows += 1
+        s.total += int(row[3])? * float(row[4])?
+        result[city] = s
+    return result
+
+func main() -> None or Error:
+    if len(os.args) != 2:
+        return Error("usage: main <file.csv>")
+    result = summarize(os.args[1])?
+    cities = result.keys()
+    cities.sort()
+    for city in cities:
+        println(city, result[city].rows, result[city].total)

@@ -1,0 +1,23 @@
+# Menulis CSV, membacanya lagi, lalu merangkumnya
+
+import csv
+import file
+
+func main() -> None or Error:
+    path = "/tmp/jamak-sales.csv"
+    file.write(path, "city,total\nUbud,20.5\nDenpasar,10\nUbud,4.5\n")?
+
+    totals: map[str, float] = {}
+    header = True
+    for line in csv.rows(path):
+        row = line?
+        if header:
+            header = False
+            continue
+        totals[row[0]] = totals.get(row[0], 0) + float(row[1])?
+
+    for city, total in totals:
+        println(city, total)
+
+    seen = {"Ubud", "Kuta"}
+    println("Ubud" in seen, "Denpasar" not in seen)

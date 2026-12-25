@@ -1,0 +1,2 @@
+for a, b in zip([1, 2], [1]):  # panic: zip needs lists of the same length, but these have 2 and 1 items
+    println(a, b)

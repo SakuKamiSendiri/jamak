@@ -1,0 +1,9 @@
+func main():
+    data = [1, 2]
+    println([x for x in data if x])  # error: a condition must be `bool`
+    println([x for x in 5])  # error: `for` cannot go through `int`
+    println({[x] for x in data})  # error: `list[int]` cannot be a key
+    names: list[str] = [x for x in data]  # error: this list holds `str`, but this is `int`
+    println([None for _ in data], names)  # error: the type of this `None` is not known
+    println([data for data in data])  # error: variable `data` already exists
+    println([x for x in data], x)  # error: unknown name `x`

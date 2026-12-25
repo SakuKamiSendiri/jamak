@@ -1,0 +1,41 @@
+import file
+
+struct P:
+    name: str
+    age: int
+
+func parse(items: list[str]) -> list[int] or Error:
+    return [int(x)? for x in items]
+
+func power(x: int, n: int = 2, label: str = "") -> str:
+    total = 1
+    for _ in range(n): total *= x
+    return f"{label}{total}"
+
+func collect(x: int, into: list[int] = []) -> list[int]:
+    into.append(x)
+    return into
+
+data = [5, 3, 8, 1]
+println([x * 2 for x in data], [x for x in data if x > 2 if x < 8], [i for i in range(10, 0, -3)])
+println([[i * j for j in range(3)] for i in range(3)], [i + j for i in range(2) for j in range(3) if i != j])
+println({x % 3 for x in data}, {f"k{x}": x * x for x in data if x != 3}, {k: v for v, k in {1: "a", 2: "b"}})
+halves: list[float] = [x for x in data]
+maybe: list[int or None] = [x for x in data]
+nothing: list[int] = [x for x in data if x > 100]
+println(halves, maybe, nothing, len([0 for _ in range(100000)]))
+people = [P("Ana", 20), P("Budi", 17)]
+println([p.name for p in people if p.age >= 18], [c for c in "né".runes()], [w.upper() for w in "a b".split()])
+println(parse(["1", "2"])?)
+match parse(["1", "x", "3"]):
+    case Ok(v): println(v)
+    case Error(e): println(e)
+file.write("/tmp/jamak-comps.txt", "a\nbb\n")?
+println([len(line?) for line in file.lines("/tmp/jamak-comps.txt")])
+println(power(3), power(2, 10), power(2, label="= "), power(label="n", x=5, n=1))
+println(collect(1), collect(2), collect(3, [9]))
+x = 7
+println([y + x for y in data], x)
+total = 0
+for v in [z * z for z in range(1000) if z % 2 == 0]: total += v
+println(total)

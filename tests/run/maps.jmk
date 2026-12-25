@@ -1,0 +1,61 @@
+struct User:
+    name: str
+    tags: set[str]
+
+func count(words: list[str]) -> map[str, int]:
+    counts: map[str, int] = {}
+    for w in words:
+        counts[w] = counts.get(w, 0) + 1
+    return counts
+
+func main():
+    c = count("a b a c b a".split())
+    println(c, len(c), c["a"], "b" in c, "z" in c, "z" not in c)
+    c["a"] += 10
+    c.remove("b")
+    c.remove("nothing")
+    c["b"] = 1
+    println(c, c.keys(), c.values())
+    for word, total in c:
+        print(word, total, "")
+    for word in c: print(word, "")
+    for _, total in c: print(total, "")
+    println()
+    match c.get("q"):
+        case None: println("no q")
+        case x: println(x)
+    match c.get("c"):
+        case None: println("no c")
+        case x: println(x)
+    squares: map[int, int] = {}
+    for i in range(1000): squares[i * 7919] = i * i
+    for i in range(0, 1000, 2): squares.remove(i * 7919)
+    total = 0
+    for k, v in squares: total += k // 7919 + v
+    println(len(squares), total, squares[7919 * 3])
+    s = {3, 1, 3, 2}
+    s.add(9)
+    s.remove(1)
+    empty: set[str] = {}
+    e2: map[str, list[int]] = {}
+    println(s, 3 in s, 1 in s, len(s), empty, e2, copy(s))
+    e2["x"] = []
+    e2["x"].append(5)
+    e2["x"].append(6)
+    d = copy(e2)
+    d["y"] = [1]
+    println(e2, d)
+    us = {"u": User("Ana", {"admin"})}
+    us["u"].tags.add("new")
+    us["u"].name += "!"
+    println(us)
+    m = {rune("a"): 1.5, rune("b"): 2}
+    println(m, {True: "yes", False: "no"}, "a" in m)
+    println(2 in [1, 2], 2.5 in [1.5], "ell" in "hello", not ("x" in ["y"]), "a" in "bcd".runes())
+    seen: set[int] = {}
+    for x in [5, 5, 6]:
+        if x in seen: println("again", x)
+        seen.add(x)
+    p, q = {"k": 1}, {1, 2}
+    p["k"], p["j"] = 5, 6
+    println(p, q)

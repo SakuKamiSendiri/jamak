@@ -1,0 +1,79 @@
+struct Vec:
+    x: int = 0
+    y: int = 0
+
+    func move(self, dx: int, dy: int = 0):
+        self.x += dx
+        self.y += dy
+
+    func size(self) -> int:
+        return self.x * self.x + self.y * self.y
+
+struct Player:
+    name: str
+    pos: Vec
+    items: list[str] = []
+    best: int or None = None
+
+    func walk(self, steps: int) -> int:
+        for _ in range(steps): self.pos.move(1, dy=2)
+        self.log(f"walk {steps}")
+        return self.pos.x
+
+    func log(self, text: str):
+        self.items.append(text)
+
+    func rename(self, name: str) -> str or Error:
+        if name == "": return Error("empty name")
+        old = self.name
+        self.name = name
+        return old
+
+    func twice(self) -> int:
+        return self.walk(1) + self.walk(1)
+
+    func show(self) -> str:
+        return f"{self.name}@{self.pos.x},{self.pos.y} {self.items}"
+
+    func copy_with(self, name: str) -> Player:
+        other = self
+        other.name = name
+        return other
+
+struct World:
+    players: list[Player]
+
+    func grow(self, i: int):
+        for k in range(100): self.players.append(Player(f"p{k}", Vec()))
+        self.players[i].pos.move(100)
+
+func start(p: Player) -> int:
+    p.pos.move(5)
+    return p.pos.x
+
+func run() -> None or Error:
+    p = Player("Ana", Vec())
+    println(p.walk(2), p.twice(), p.show())
+    println(p.name, p.rename("Budi")?, p.name)
+    println(start(p), p.pos.x, p.pos.size())
+    q = p.copy_with("Citra")
+    q.pos.move(-4)
+    println(p.show(), "|", q.show())
+    team = [p, q]
+    team[0].pos.move(10)
+    _ = team[-1].walk(1)
+    println(team[0].pos.x, team[1].pos, p.pos)
+    by_name = {"a": p}
+    by_name["a"].pos.move(1000)
+    println(by_name["a"].pos.x, Vec(3, 4).size(), Vec(y=2).size(), Vec())
+    w = World(team)
+    w.grow(0)
+    println(len(team), team[0].pos.x, len(w.players))
+    println(p.pos.x, p.walk(1), p.pos.x)
+    println(Player("X", Vec()).items, Player("Y", Vec()).best)
+    _ = p.rename("")?
+    return None
+
+match run():
+    case Ok: println("?")
+    case Error(e): println(e)

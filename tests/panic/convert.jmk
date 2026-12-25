@@ -1,0 +1,3 @@
+func main():
+    x = -1
+    println(uint32(x))  # panic: this number does not fit in uint32

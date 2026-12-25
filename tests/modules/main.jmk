@@ -1,0 +1,25 @@
+import shapes
+import helper
+
+struct Box:
+    name: str
+
+func area(b: Box) -> str:
+    return b.name
+
+func larger(b: shapes.Box) -> shapes.Box or Error:
+    return shapes.grow(b, 5)?
+
+func main():
+    a = shapes.Box(2, 3, ["x"])
+    b = shapes.Box(w=1, h=1, tags=[])
+    println(shapes.area(a), area(Box("main")), a, b, Box("k"))
+    match larger(a):
+        case Ok(c): println(c.w, helper.times(6, 7))
+        case Error(e): println(e)
+    match shapes.grow(a, -1):
+        case Ok(c): println(c)
+        case Error(e): println(e)
+    all: map[str, shapes.Box] = {"a": a}
+    all["a"].h = 10
+    println(all)

@@ -1,0 +1,2 @@
+func start():  # error: this program has nothing to run
+    println("a")

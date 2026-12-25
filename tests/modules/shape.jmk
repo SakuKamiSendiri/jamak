@@ -1,0 +1,12 @@
+struct Box:
+    w: int = 2
+    h: int = 3
+
+    func area(self) -> int: return self.w * self.h
+
+    func scale(self, by: int = 2) -> Box:
+        self.w *= by
+        self.h *= by
+        return self
+
+func make(w: int = 7) -> Box: return Box(w)

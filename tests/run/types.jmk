@@ -1,0 +1,43 @@
+struct Pixel:
+    r: uint8
+    alpha: float32
+
+func norm(x: uint8) -> float32:
+    return float32(x) / 255
+
+func main():
+    age: int16 = 20
+    age += 1
+    price: float = 5
+    pixels: list[uint8] = [0] * 4
+    pixels[1] = 200
+    pixels.append(255)
+    weights: list[float32] = [0.1, 1, -2.5]
+    println(age, price, pixels, weights, weights[0] * 3)
+    println(norm(200), Pixel(7, 0.3), float(weights[0]))
+    println(int(pixels[1]) + 100, pixels[1] // 7, pixels[1] % 7, pixels[1] / 7, -7 // age, int8(-128))
+    big: uint64 = 18446744073709551615
+    println(big, big // 10, big % 10, str(big), uint64(1.5e19), uint32(4294967295) == 4294967295)
+    small: int8 = -100
+    println(-small, small // 7, small % 7, small < 5)
+    w32: list[int32] = [3, -1, 2]
+    w32.sort()
+    weights.sort()
+    println(w32, weights)
+
+    for c in "né🌏".runes():
+        print(c, int(c), "")
+    println()
+    a = rune("A")
+    letters = "banana".runes()
+    letters.sort()
+    count = 0
+    for c in letters:
+        if c == "a":
+            count += 1
+    println(a, a < "B", rune(int(a) + 1), letters, count, str(a) + "!", rune("é"))
+
+    z = 3 + 4j
+    println(z, z * 2, z.real, z.imag, z / (1 - 2j), -z, 4j, z == 3 + 4j, str(z), complex(1, -0.5))
+    z *= 1j
+    println(z, [z, 1, 2.5], 2 * z + 1.5)

@@ -1,0 +1,61 @@
+func grade(score: int) -> str:
+    if score >= 80:
+        return "A"
+    elif score >= 70:
+        return "B"
+    elif score >= 60:
+        return "C"
+    else:
+        return "D"
+
+func forever() -> int:
+    n = 0
+    while True:
+        n += 1
+        if n == 5:
+            return n
+
+func loud(name: str, result: bool) -> bool:
+    print(name, "")
+    return result
+
+func pair(a: int, b: int): println(a, b)
+
+func next(n: int) -> int:
+    println("next", n)
+    return n + 1
+
+func main():
+    println(grade(95), grade(75), grade(60), grade(3))
+    println(forever())
+    for i in range(3): print(i, "")
+    println()
+    for i in range(10, 0, -3):
+        print(i, "")
+    println()
+    for i in range(9223372036854775805, 9223372036854775807): print(i, "")
+    println()
+    for i in range(-9223372036854775807, 9223372036854775807, 9223372036854775807): print(i, "")
+    println()
+    limit = 3
+    for i in range(limit):
+        limit = 100
+        i += 10
+        if i == 11:
+            continue
+        print(i, "")
+    println()
+    for i in range(3):
+        for j in range(10):
+            if j > i:
+                break
+            print(j, "")
+    println()
+    println(loud("a", False) and loud("b", True))
+    println(loud("a", True) or loud("b", True))
+    pair(next(1), next(2) * next(3))
+    if not (1 > 2) and "abc" < "abd" and "a" != "b":
+        x = 1
+        println("ok", x)
+    x = "baru"
+    println(x, len("né🌏"))

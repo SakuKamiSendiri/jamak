@@ -1,0 +1,2 @@
+func main():
+    println(int(1e300))  # panic: this float does not fit in int

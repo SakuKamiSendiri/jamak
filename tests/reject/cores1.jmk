@@ -1,0 +1,18 @@
+import parallel
+
+func nothing(x: int): println(x)
+
+func work(x: int) -> int: return x
+
+func apply(f: func(int) -> int) -> list[int]:
+    return parallel.map(f, [1])  # error: `map` cannot see what this function does
+
+func main():
+    total = [0]
+    println(apply(lambda x: x), total)
+    println(parallel.map(lambda x: total.pop() or x, [True]))  # error: `or` cannot be used with `int` and `bool`
+    println(parallel.map(nothing, [1]))  # error: this function must return a value
+    println(parallel.map([1], [1]))  # error: `map` needs a function first, but this is `list[int]`
+    println(parallel.map(work, 5))  # error: `map` needs a list, but this is `int`
+    println(parallel.map(work))  # error: `map` takes 2 values, but 1 given
+    println(parallel.map(lambda s: len(s), [1]))  # error: `len()` cannot be used with `int`

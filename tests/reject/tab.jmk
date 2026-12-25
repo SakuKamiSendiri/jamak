@@ -1,0 +1,2 @@
+func main():
+	println("a")  # error: tabs cannot be used for indentation

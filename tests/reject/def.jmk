@@ -1,0 +1,6 @@
+def helper() -> int:  # error: `def` is not used in Jamak
+    return 1
+
+func main():
+    println(helper())
+    x = 5 +  # error: expected a value, found end of line

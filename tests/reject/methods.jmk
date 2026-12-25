@@ -1,0 +1,13 @@
+struct User:
+    name: str
+
+    func missing() -> int: return 1  # error: a function in a struct needs `self`
+
+    func typed(self: User): println("a")  # error: `self` does not need a type
+
+    late: int  # error: fields must come before functions
+
+func outside(self) -> int:  # error: `self` can only be the first parameter
+    return 1
+
+println("a")

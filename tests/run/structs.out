@@ -1,0 +1,4 @@
+User(name='Ana', age=20) User(name='Budi', age=20) 21 20
+Team(name='Tim', lead=User(name='C', age=5), members=[User(name='Ana', age=20), User(name='Budi', age=33)]) 2
+2047
+2 1

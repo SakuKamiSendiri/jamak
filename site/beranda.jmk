@@ -1,0 +1,16 @@
+import parallel
+
+struct Student:
+    name: str
+    score: int
+
+func parse(line: str) -> Student or Error:
+    parts = line.split(",")
+    return Student(parts[0], int(parts[1])?)
+
+lines = ["Ana,90", "Budi,75", "Citra,88"]
+students = parallel.map(parse, lines)?
+students.sort(key=lambda s: -s.score)
+
+for i, s in enumerate(students, start=1):
+    println(f"{i}. {s.name:<6} {s.score}")

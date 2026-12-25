@@ -1,0 +1,24 @@
+func main():
+    a = "x" + "y"
+    b = a + "1"
+    c = a + "2"
+    d = b + "3"
+    e = b + "4"
+    println(a, b, c, d, e)
+    s = ""
+    all: list[str] = []
+    for i in range(300):
+        s += str(i % 10)
+        all.append(s)
+        if i % 50 == 0: all.append(s + "!")
+    good = True
+    for x in all:
+        if not s.startswith(x) and not x.endswith("!"): good = False
+    println(good, len(s), all[2], all[1], all[60])
+    big = ""
+    for _ in range(200000): big += "ab"
+    println(len(big), big.endswith("abab"))
+    t = ""
+    for c2 in "aé🌏".runes():
+        t += str(c2) + "|"
+    println(t, str(-9223372036854775807 - 1), str(0), str(-7))

@@ -1,0 +1,48 @@
+use python
+import helper_module as h
+import json
+import datetime
+import math
+
+struct Model:
+    layer: python.Object
+    scale: float = 2.0
+    calls: int = 0
+
+    func forward(self, x: float) -> float:
+        self.calls += 1
+        out: float = self.layer(x)
+        return out * self.scale
+
+    func info(self) -> str or Error:
+        return f"{self.layer(16)} {json.loads("{}")?}"
+
+func shout(text: str, mark: str = "!", times: int = 2) -> str:
+    println(f"dalam {text}")
+    return f"{text.upper()}{mark}{times}"
+
+struct Talker:
+    value: python.Object
+
+import_day = datetime.date(2026, 12, 25)
+m = Model(math.sqrt)
+println(m.forward(16), m.forward(9.0), m.calls)
+println(m.info()?)
+c = h.Counter(5, step=2)
+println(f"{c.value} {import_day:%d-%m-%Y} {json.dumps([1, 2]):>8}|", f"{c.value + 1:.1f}")
+day = f"{import_day}"
+println(day, [json.dumps(i) for i in range(3)], {str(k): json.loads(k) for k in ["1", "2.5"]})
+numbers = json.loads("[1, 2, 3]")
+println([x * 2 for x in numbers if x > 1], sum_all([int(x) for x in numbers]))
+println(h.call(shout, "a"), f"[{h.call(shout, "b")}]")
+ages: list[int] = [x for x in numbers]
+println(ages)
+for i in range(3000):
+    s = f"{json.dumps(i)} {[json.dumps(j) for j in range(3)]}"
+    if i == 2999: println(s)
+println(f"{import_day.nothing}")
+
+func sum_all(items: list[int]) -> int:
+    total = 0
+    for x in items: total += x
+    return total

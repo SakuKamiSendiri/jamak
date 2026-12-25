@@ -1,0 +1,29 @@
+struct P:
+    x: int
+    tags: list[str]
+    next: (int, float) or None = None
+
+struct Tree:
+    value: int
+    kids: list[Tree]
+
+func one(n: int) -> int or None: return n if n > 0 else None
+
+a, b = P(1, ["a"]), P(1, ["a"])
+println(a == b, a != b, a == P(1, ["b"]), a == P(1, ["a"], (1, 2)), P(1, [], (1, 2)) == P(1, [], (1, 2.0)))
+println([1, 2] == [1, 2], [1, 2] == [1], [[1.5], [2.0]] == [[1.5], [2.0]], [1, 2] != [2, 1])
+empty: list[int] = []
+println(empty == [], empty == [i for i in range(0)], [1.0, 2.0] == [1, 2])
+println((1, "a") == (1, "a"), (1, "a") == (2, "a"), {1, 2} == {2, 1}, {1, 2} == {1, 3})
+println({"a": [1], "b": [2]} == {"b": [2], "a": [1]}, {"a": 1} == {"a": 2}, {"a": 1} == {"b": 1})
+println(one(3) == 3, one(3) == 4, one(-1) == 3, 3 == one(3), one(1) == one(1), one(-1) == one(-2), one(5) != 5, one(-1) == None)
+println([1, 2] in [[3], [1, 2]], (1, 2) in [(1, 2)], P(2, []) in [a, b], a in [b], [(1, "x"), (2, "y")].index((2, "y")), [[1], [1]].count([1]))
+println(Tree(1, [Tree(2, [])]) == Tree(1, [Tree(2, [])]), Tree(1, [Tree(2, [])]) == Tree(1, [Tree(3, [])]))
+nan = (1e308 * 10) - (1e308 * 10)
+println([nan] == [nan], [1 + 2j] == [1 + 2j], ["é"] == ["é"], [one(1)] == [one(1)], ["é".runes()] == [["é".runes()[0]]])
+m, n = {1: 2}, {1: 2, 3: 4}
+n.remove(3)
+println(m == n, m != n, "z" if m == n and [1] == [1] else "q")
+assert a == b
+assert one(3) == 3, "tidak muncul"
+assert [1, 2].index(2) == 1 and not False

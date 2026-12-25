@@ -1,0 +1,9 @@
+import math
+
+RATE = 0.1
+NAMES = ["a"]
+UNUSED = 5  # error: constant `UNUSED` is never used
+
+func add(a: int, b: int) -> int: return a + b
+
+println(RATE, NAMES, math.pi, add(1, 2))

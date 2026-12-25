@@ -1,0 +1,17 @@
+struct P:
+    e: list[Error]
+
+func bad(x: Error) -> int: return len(x.message)
+
+func ok(x: int) -> int: return x
+
+func main():
+    a = [1, 2]
+    a[0:1] = [5]  # error: a slice is a copy
+    println(a[::2])  # error: a slice of `list[int]` cannot have a step
+    println("abc"[0])  # error: `str` cannot be used with one index
+    println({1: 2}[0:1])  # error: `map[int, int]` cannot be sliced
+    println(True & False)  # error: `&` cannot be used with `bool`
+    println(a[0, 1, 2])  # error: `list[int]` cannot take this many indexes
+    println(1.5 | 2.5)  # error: `|` cannot be used with `float`
+    println(ok)  # error: unknown name `ok`

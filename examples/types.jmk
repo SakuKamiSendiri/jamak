@@ -1,0 +1,16 @@
+# Tipe ditebak, tipe ditulis, rune, dan complex
+
+age = 20
+price: float = 5
+pixels: list[uint8] = [0, 128, 255]
+weights: list[float32] = [0.5, 1.2]
+println(age, price, pixels, weights)
+
+total = 0
+for c in "Bahasa Jamak".runes():
+    if c == "a":
+        total += 1
+println("huruf a:", total)
+
+z = 3 + 4j
+println(z * 2, z.real, z.imag)

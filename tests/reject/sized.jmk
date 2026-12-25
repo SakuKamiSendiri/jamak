@@ -1,0 +1,18 @@
+func main():
+    x = 5
+    p: uint8 = 300  # error: 300 does not fit in `uint8`
+    q: uint8 = 200
+    println(x + q)  # error: `+` cannot be used with `int` and `uint8`
+    q = x  # error: `q` is `uint8`, but this is `int`
+    println(-q, p)  # error: `-` needs a number that can be negative
+    f: float32 = 1.5
+    f = 2.0 * 3.0  # error: `f` is `float32`, but this is `float`
+    println(f, int8(-129))  # error: -129 does not fit in `int8`
+    a: int64 = 5  # error: unknown type `int64`
+    c = rune("ab")  # error: a `rune` is exactly one character
+    println(c + 1, a)  # error: `+` cannot be used with `rune` and `int`
+    z = 1 + 2j
+    println(z < 1j)  # error: `<` cannot be used with `complex` and `complex`
+    z.real = 5  # error: part of a `complex` cannot be changed
+    g: float32 = 1e60  # error: this number does not fit in `float32`
+    println(9223372036854775808)  # error: this number does not fit in `int`

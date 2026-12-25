@@ -1,0 +1,35 @@
+# Memakai pandas dan scikit-learn langsung dari Jamak (butuh pip install pandas scikit-learn)
+# jmk run examples/python_packages.jmk examples/iris.csv
+
+import math
+import os
+
+use python
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+
+# Loop ini jalan dengan kecepatan Jamak, bukan Python.
+func ratios(length: list[float], width: list[float]) -> list[float]:
+    out: list[float] = []
+    for i in range(len(length)):
+        out.append(math.sqrt(length[i] / width[i]))
+    return out
+
+func main() -> None or Error:
+    path = "examples/iris.csv"
+    if len(os.args) > 1:
+        path = os.args[1]
+    df = pd.read_csv(path)?
+    df["ratio"] = ratios(df["petal_length"], df["petal_width"])
+    println(df.head(3))
+
+    for name, group in df.groupby("species"):
+        mean: float = group["ratio"].mean()
+        println(name, len(group), math.round(mean * 100) / 100)
+
+    x = df[["petal_length", "petal_width", "ratio"]]
+    parts = train_test_split(x, df["species"], test_size=0.3, random_state=1)
+    model = LogisticRegression(max_iter=500)
+    model.fit(parts[0], parts[2])
+    println("accuracy:", model.score(parts[1], parts[3]))

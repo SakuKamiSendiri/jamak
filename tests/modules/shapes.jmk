@@ -1,0 +1,15 @@
+import helper
+
+struct Box:
+    w: int
+    h: int
+    tags: list[str]
+
+func area(b: Box) -> int:
+    return helper.times(b.w, b.h)
+
+func grow(b: Box, n: int) -> Box or Error:
+    if n < 0:
+        return Error("cannot shrink")
+    b.w += n
+    return b

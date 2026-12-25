@@ -1,0 +1,10 @@
+struct User:
+    name: str
+    age: int = 0
+
+    func bad(self):
+        self = User("x")  # error: `self` cannot be replaced
+
+    func age(self) -> int: return 1  # error: `User` already has `age` on line 3
+
+println(User("a"))

@@ -1,0 +1,37 @@
+struct Node:
+    next: Node or None  # error: struct `Node` cannot contain itself directly
+
+func f() -> int or Error:
+    return 1
+
+func g() -> int or None:
+    return None
+
+func h() -> int:
+    x = f()?  # error: `?` needs `h` to return an `Error`
+    return x
+
+func k() -> int:
+    return None  # error: `k` returns `int`, so it cannot be `None`
+
+func bad(x: int or None or None):  # error: `int or None or None` is not a valid type
+    println(1)
+
+func main():
+    f()  # error: this may be an `Error` and is not handled
+    _ = f()  # error: this may be an `Error` and is not handled
+    println(f())  # error: this may be an `Error` and is not handled
+    println(f() + 1)  # error: this may be an `Error` and is not handled
+    println(g() + 1)  # error: this may be `None` and is not handled
+    a: int = f()  # error: this may be an `Error` and is not handled
+    b: int = g()  # error: this may be `None` and is not handled
+    c = None  # error: the type of this `None` is not known
+    println(a, b, c, 5 == None)  # error: `int` is never `None`
+    match f():  # error: this `match` does not handle every possibility
+        case Ok(x): println(x)
+    match g():  # error: this `match` does not handle every possibility
+        case x: println(x)
+    match f():
+        case Ok: println("a")  # error: the value of `Ok` is ignored
+        case Error(e): println(e)
+        case _: println("b")  # error: this `case` can never match `int or Error`

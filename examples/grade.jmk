@@ -1,0 +1,15 @@
+# Angka, fungsi, if/elif/else, dan loop
+
+func grade(score: int) -> str:
+    if score >= 80:
+        return "A"
+    elif score >= 70:
+        return "B"
+    else:
+        return "C"
+
+total = 0
+for score in range(60, 100, 10):
+    println(score, grade(score))
+    total += score
+println("average:", total / 4)

@@ -1,0 +1,4 @@
+func main():
+    x = 0
+    for i in range(1, 5, x):  # panic: the step of range cannot be 0
+        println(i)

@@ -1,0 +1,35 @@
+"""Tuple, lambda, konstanta, dan sort dengan kunci."""
+
+import math
+
+LEARNING_RATE = 0.1
+STEPS = 10 ** 3
+
+struct Player:
+    name: str
+    score: int
+
+func summary(items: list[float]) -> (float, float):
+    """Rata-rata dan simpangan baku."""
+    mean = math.sum(items) / len(items)
+    spread = math.sum([(x - mean) ** 2 for x in items]) / len(items)
+    return mean, spread ** 0.5
+
+# Mencari nilai terkecil dari fungsi apa pun
+func minimize(loss: func(float) -> float, start: float = 0) -> float:
+    x = start
+    for _ in range(STEPS):
+        slope = (loss(x + 0.0001) - loss(x - 0.0001)) / 0.0002
+        x -= LEARNING_RATE * slope
+    return x
+
+players = [Player("Ana", 90), Player("Budi", 75), Player("Citra", 90)]
+players.sort(key=lambda p: (-p.score, p.name))
+for i, p in enumerate(players, start=1):
+    println(f"{i}. {p.name:<6} {p.score} {"lulus" if p.score >= 80 else "ulang"}")
+
+mean, spread = summary([p.score for p in players])
+println(f"rata-rata {mean:.1f}, simpangan {spread:.2f}")
+
+target = 3.0
+println(f"nilai terkecil di x = {minimize(lambda x: (x - target) ** 2 + 1):.3f}")

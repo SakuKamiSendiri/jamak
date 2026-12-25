@@ -1,0 +1,4 @@
+BIG = 10
+x = 2
+println(x ** 62)
+println(BIG ** 19)  # panic: integer overflow

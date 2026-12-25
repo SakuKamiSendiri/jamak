@@ -1,0 +1,4 @@
+func main():
+    a = [1, 2]
+    for x in a:  # panic: the list changed while looping over it
+        a.append(x)

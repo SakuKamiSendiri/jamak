@@ -1,0 +1,36 @@
+# Potongan, saringan, dan fungsi Jamak di dalam pandas (butuh pip install pandas)
+# jmk run examples/pandas.jmk
+
+use python
+import pandas as pd
+
+func size(length: float) -> str:
+    if length < 2:
+        return "small"
+    elif length < 5:
+        return "medium"
+    return "large"
+
+func describe(row: python.Object) -> str:
+    name: str = row["species"]
+    return name[0:3].upper() + "-" + str(row["petal_length"])
+
+func spread(group: python.Object) -> float:
+    return float(group.max()) - float(group.min())
+
+df = pd.read_csv("examples/iris.csv")?
+
+println(df[1:3])
+println(df.iloc[0:2, 2:4])
+println(df.iloc[:, 0].mean())
+
+df["size"] = df["petal_length"].apply(size)
+df["code"] = df.apply(describe, axis=1)
+println(df[["code", "size"]].tail(2))
+
+big = df[(df["petal_length"] > 5) & (df["size"] == "large") & ~(df["petal_width"] < 2)]
+println("rows:", len(big))
+println(df.loc[df["species"] == "setosa", "petal_length"].max())
+
+println(df.groupby("species")["petal_length"].agg(spread))
+println(df["size"].value_counts().to_dict())

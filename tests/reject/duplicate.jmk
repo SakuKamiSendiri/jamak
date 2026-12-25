@@ -1,0 +1,6 @@
+func main():
+    println("a")
+func main():  # error: function `main` is already defined on line 1
+    println("b")
+func print():  # error: `print` is a built-in function
+    println("c")

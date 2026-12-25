@@ -1,0 +1,13 @@
+use python
+import json
+import math
+
+func main():
+    x = json.loads("1")
+    y: list[Error] = x  # error: `y` is `list[Error]`, but this is `python.Object`
+    z = x?  # error: this can never be an `Error`
+    println(y, z)
+    json = 5  # error: `json` is an imported module
+    println(Error("a") + x)  # error: `Error` cannot be given to Python
+    println(x.real?)  # error: `?` needs `main` to return an `Error`
+    println(math.pi)

@@ -1,0 +1,9 @@
+[one] [two] [] [né!] 14 True
+['name', 'city', 'n']
+['Ana', 'Den, "pasar"', '5']
+['Budi', 'a\nb', '']
+['a', 'b']
+line 2: the quote is never closed
+cannot open `/tmp/not/here`: No such file or directory
+cannot open `/tmp/not/here`: No such file or directory
+a,"b,c","d""e", 1 None

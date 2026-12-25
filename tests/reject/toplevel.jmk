@@ -1,0 +1,6 @@
+println("a")
+func main():
+    println("a")
+        println("b")  # error: unexpected indentation
+    import x  # error: `import` cannot be used inside a function
+    println("a" "b")  # error: expected `,` or `)` in the call

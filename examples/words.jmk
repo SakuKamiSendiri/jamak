@@ -1,0 +1,24 @@
+# Menghitung kata di sebuah file: jmk run examples/words.jmk README.md
+
+import file
+import os
+
+func count_words(path: str) -> map[str, int] or Error:
+    counts: map[str, int] = {}
+    for line in file.lines(path):
+        text = line?
+        for word in text.lower().split():
+            counts[word] = counts.get(word, 0) + 1
+    return counts
+
+func main():
+    if len(os.args) < 2:
+        println("usage: words <file>")
+        return
+    match count_words(os.args[1]):
+        case Ok(counts):
+            for word, total in counts:
+                if total > 2:
+                    println(word, total)
+        case Error(e):
+            println("failed:", e)

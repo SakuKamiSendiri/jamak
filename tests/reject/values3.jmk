@@ -1,0 +1,20 @@
+RATE = 0.1
+RATE = 0.2  # error: constant `RATE` cannot be changed
+RATE += 1  # error: constant `RATE` cannot be changed
+items = [1, 2]
+for i, x in items: println(i, x)  # error: each item of `list[int]` is one value
+for p in enumerate(items): println(p)  # error: `enumerate` gives two values
+for q in zip(items): println(q)  # error: `zip` takes at least 2 values
+for r in zip(items, 5): println(r)  # error: `zip` needs lists, but this is `int`
+println(zip(items, items))  # error: `zip` can only be used in `for`
+println(1 if items else 2)  # error: a condition must be `bool`
+println(1 if True else "a")  # error: both sides must have the same type
+println(2 ** -1)  # error: a negative power of `int` is not a whole number
+println("a" ** 2)  # error: `**` cannot be used with `str` and `int`
+name = input()
+println(name)  # error: this may be an `Error` and is not handled
+println(int(input()?) + 1)  # error: this may be an `Error`
+println(len)  # error: unknown name `len`
+a, b = 5  # error: 2 variables need 2 values, but 1 given
+s = (1, "a")
+println(s[2:3])  # error: a tuple needs a fixed index

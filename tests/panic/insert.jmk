@@ -1,0 +1,2 @@
+items = [1, 2]
+items.insert(3, 5)  # panic: cannot insert outside the list

@@ -1,0 +1,28 @@
+# Memakai semua inti prosesor dengan parallel.map.
+import math
+import parallel
+import time
+
+# Memperkirakan pi dengan melempar titik acak ke dalam kotak.
+func hits(count: int) -> int:
+    inside = 0
+    for _ in range(count):
+        x = math.random()
+        y = math.random()
+        if x * x + y * y <= 1.0:
+            inside += 1
+    return inside
+
+EACH = 5_000_000
+
+parts = [EACH for _ in range(16)]
+math.seed(42)
+
+start = time.perf_counter()
+one = [hits(n) for n in parts]
+middle = time.perf_counter()
+many = parallel.map(hits, parts)
+end = time.perf_counter()
+
+println(f"pi, satu inti   : {4 * math.sum(one) / (EACH * len(parts)):.5f}  {middle - start:.2f} detik")
+println(f"pi, {parallel.cores()} inti      : {4 * math.sum(many) / (EACH * len(parts)):.5f}  {end - middle:.2f} detik")

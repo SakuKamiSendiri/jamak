@@ -1,0 +1,10 @@
+from pandas import x  # error: `from` is only used for Python
+from python import a  # error: `from python` is not used in Jamak
+use pandas  # error: only `python` can be used
+use python
+from os import *  # error: `import *` is not allowed
+import json,  # error: expected a name, found end of line
+use python  # error: `use python` is written twice
+
+func main():
+    println(1)

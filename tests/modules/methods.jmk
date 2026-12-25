@@ -1,0 +1,54 @@
+import shape
+import matrix
+
+struct Holder:
+    box: shape.Box
+    m: map[str, int] = {"a": 1}
+    s: set[int] = {1, 2}
+    z: complex = 2j
+    f: float32 = 0.5
+    r: rune = "x"
+    u: uint8 = 255
+    neg: float = -1.5
+
+    func go(self) -> list[int]:
+        return [self.bump(i) for i in range(3)]
+
+    func bump(self, i: int) -> int:
+        self.box.w += i
+        return self.box.w
+
+    func same(self, other: Holder) -> bool:
+        return self.box.area() == other.box.area() and self.bump(1) > 0 or self.bump(100) < 0
+
+func pick(n: int or None = 3, e: list[str] or None = None) -> str:
+    match e:
+        case None: return f"{n}"
+        case x: return f"{n}{x}"
+
+b = shape.Box()
+println(b.area(), shape.Box(5).area(), shape.make().area(), shape.make(w=1))
+c = b.scale()
+println(b, c, b.scale(by=1).area(), b.w)
+h = Holder(b)
+println(h.go(), h.box.w, h)
+println(h.same(h), h.box.w, h.same(Holder(shape.Box())), h.box.w)
+println(pick(), pick(None), pick(e=["q"]), pick(1, ["a"]))
+i = 0
+while len([x for x in range(5) if x > i]) > 0: i += 1
+println(i)
+if h.bump(0) > 0 and [k for k, _ in h.m][0] == "a": println("ok")
+m = matrix.from_rows([[float(p * q) for p in range(2)] for q in range(2)])
+println(f"{m}", m.sum())
+boxes = {"a": [shape.Box()]}
+println(boxes["a"][0].scale(4), boxes)
+match f"{i}":
+    case "4": println("empat")
+    case _: println("lain")
+grid = [[0] * 2 for _ in range(2)]
+grid[0][1] = 5
+println(grid, f"{f"{f"{1}"}"}", [f"{k}={v}" for k, v in h.m])
+a, d = h.box.w, h.bump(5)
+println(a, d)
+words = "b a c".split()
+println({w: [r for r in w.runes()] for w in words})

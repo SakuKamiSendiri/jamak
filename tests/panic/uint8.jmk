@@ -1,0 +1,4 @@
+func main():
+    x: uint8 = 250
+    x += 10  # panic: uint8 overflow
+    println(x)

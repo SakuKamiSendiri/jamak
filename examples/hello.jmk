@@ -1,0 +1,7 @@
+# Program pertama dalam bahasa Jamak
+
+func greet(name: str):
+    println("Halo,", name)
+
+greet("dunia")
+println("Ini", "bahasa", "Jamak")

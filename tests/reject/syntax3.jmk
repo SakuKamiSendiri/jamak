@@ -1,0 +1,2 @@
+println((1, 2)
+x = 5  # error: expected `,` or `)` in the call

@@ -1,0 +1,6 @@
+import os
+import os  # error: `os` is imported twice
+import file
+
+func main():
+    println(os.arg)  # error: `os` has no value `arg`

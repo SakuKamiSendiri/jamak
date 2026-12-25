@@ -1,0 +1,19 @@
+# Teks, list, dan struct
+
+struct Student:
+    name: str
+    scores: list[int]
+
+func average(s: Student) -> float:
+    total = 0
+    for x in s.scores:
+        total += x
+    return total / len(s.scores)
+
+func main():
+    students = [Student("Ana", [80, 90, 100]), Student("Budi", [70, 65, 75])]
+    students.append(Student(name="Citra", scores=[95, 85]))
+    students[1].scores.append(90)
+    for s in students:
+        println(s.name.upper(), average(s))
+    println(students[1])

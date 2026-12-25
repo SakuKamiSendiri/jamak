@@ -1,0 +1,62 @@
+"""Tes untuk tuple, enumerate, dan zip."""
+
+struct P:
+    """Titik."""
+    name: str
+    spot: (int, int) = (0, 0)
+
+func stats(items: list[int]) -> (int, int, float):
+    """Terkecil, terbesar, rata-rata."""
+    low, high, total = items[0], items[0], 0
+    for x in items:
+        if x < low: low = x
+        if x > high: high = x
+        total += x
+    return low, high, total / len(items)
+
+func parse(text: str) -> (str, int) or Error:
+    parts = text.split("=")
+    if len(parts) != 2: return Error(f"bad: {text}")
+    return parts[0], int(parts[1])?
+
+func swap(p: (int, str)) -> (str, int): return (p[1], p[0])
+
+low, high, mean = stats([3, 1, 2])
+println(low, high, mean, stats([5]))
+key, value = parse("a=5")?
+println(key, value, swap((1, "x")), swap((2, "y"))[0], (1, 2.5, "z")[-1])
+match parse("oops"):
+    case Ok(p): println(p)
+    case Error(e): println(e)
+low, _, other = stats([9, 8])
+println(low, other)
+pairs = [(1, "satu"), (2, "dua")]
+pairs.append((3, "tiga"))
+for n, word in pairs: print(n, word, "")
+for p in pairs: print(p, p[1], "")
+println()
+for i, x in enumerate(["a", "b"]): print(i, x, "")
+for i, x in enumerate("né".runes(), start=1): print(i, x, "")
+for i, (n, word) in enumerate(pairs, 5): print(i, n, word, "")
+println()
+for a, b in zip([1, 2], ["x", "y"]): print(a, b, "")
+for a, b, c in zip([1, 2], [0.5, 1.5], [True, False]): print(a, b, c, "")
+for i, (a, b) in enumerate(zip([1, 2], [3, 4])): print(i, a * b, "")
+for t in zip([1], [2]): println(t)
+println([a * b for a, b in zip([1, 2, 3], [4, 5, 6])], {w: n for n, w in pairs}, [i + a + b for i, (a, b) in enumerate([(1, 2), (3, 4)])])
+for k, (a, b) in {"m": (1, 2)}: println(k, a, b)
+for i, k in enumerate({"q": 1, "r": 2}): print(i, k, "")
+for _, _ in enumerate([1, 2]): print("-", "")
+for i, _ in enumerate({5, 6}): print(i, "")
+println()
+s = P("s", (3, 4))
+x, y = s.spot
+println(s, P("t"), x + y, s.spot[1])
+nested: list[((int, int), str)] = [((1, 2), "a")]
+for (a, b), c in nested: println(a, b, c, nested)
+maybe: (int, float) or None = (1, 2)
+println(maybe, f"{(1, "a")}")
+for i, w in enumerate([1, 2, 3]):
+    if w == 2: continue
+    print(i, w, "")
+println()

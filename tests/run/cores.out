@@ -1,0 +1,35 @@
+True
+[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
+[9, 49, 121]
+[]
+[3, 6, 9]
+['1', '2', '3']
+[1, 2, 3]
+Error: 5 is odd
+Error: 51 is too large
+[None, None, 5]
+a b a: 2
+c: 1
+d e f: 3
+g g g g: 1
+[{'a': 2, 'b': 1}, {'c': 1}, {'d': 1, 'e': 1, 'f': 1}, {'g': 4}]
+[0, 0, 1, 5, 14, 30]
+[User(name='u0', scores=[0, 0]), User(name='u1', scores=[1, 2]), User(name='u2', scores=[2, 4])]
+[0, 2, 4, 6, 8]
+[[[4, 5], [2, 3]], [[6, 7]]]
+True
+[['0', '01', '012'], ['0', '01', '012', '0123']]
+[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3]
+[3]
+True True
+item 0
+item 1
+item 2
+item 3
+item 4
+item 5
+item 6
+item 7
+item 8
+9
+True

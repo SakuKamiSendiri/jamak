@@ -1,0 +1,39 @@
+"""Membaca JSON ke struct, mengubahnya, lalu menulisnya lagi."""
+
+import json
+import time
+
+struct Student:
+    name: str
+    scores: list[float]
+    email: str or None = None
+    average: float = 0
+
+start = time.perf_counter()
+text = """[
+    {"name": "Ana", "scores": [90, 85.5, 78], "email": "ana@example.com"},
+    {"name": "Budi", "scores": [70, 65]}
+]"""
+students: list[Student] = json.loads(text)?
+
+for i in range(len(students)):
+    s = students[i]
+    total = 0.0
+    for x in s.scores: total += x
+    students[i].average = total / len(s.scores)
+    println(f"{s.name:<6} {students[i].average:.2f}")
+
+saved = json.dumps(students[1], indent=2)
+println(saved)
+back: Student = json.loads(saved)?
+println(back)
+
+# Kesalahan di dalam JSON menyebut letaknya
+match read("[{\"name\": \"Citra\", \"scores\": [90, \"A\"]}]"):
+    case Ok(list): println(list)
+    case Error(e): println(e)
+
+println("tahun", len(time.strftime("%Y")), "digit, selesai:", time.perf_counter() - start < 60)
+
+func read(text: str) -> list[Student] or Error:
+    return json.loads(text)

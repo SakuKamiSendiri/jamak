@@ -1,0 +1,14 @@
+func main():
+    a = [0, 1, 2, 3, 4]
+    println(a[1:3], a[:2], a[3:], a[:], a[-2:], a[:-1], a[3:1], a[9:], a[-99:99])
+    b = a[1:3]
+    b[0] = 99
+    println(a, b)
+    s = "né🌏abc"
+    println(s[0:1], s[1:3], s[-2:], s[:2] + "|", s[5:2] + "|", "halo"[1:3])
+    n = 6
+    println(n & 3, n | 1, n ^ 2, ~n, 1 | 2 & 3 ^ 1, 1 + 2 & 3)
+    m: uint8 = 200
+    println(m & 15, ~m, m ^ 255)
+    empty: list[int] = []
+    println(empty[0:5], len(a[1:4]))

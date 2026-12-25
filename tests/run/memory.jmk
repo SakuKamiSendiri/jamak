@@ -1,0 +1,19 @@
+# Data sementara jauh lebih besar dari RAM yang boleh dipakai.
+struct Item:
+    name: str
+    values: list[float]
+
+func main():
+    keep: list[Item] = []
+    for i in range(3000):
+        item = Item("item " + str(i), [float(i)] * 50)
+        if i % 100 == 0:
+            keep.append(item)
+    total = 0.0
+    for item in keep:
+        total += item.values[49]
+    println(len(keep), total, keep[29].name)
+    big = [0] * 100000
+    for i in range(20):
+        big = [i] * 100000
+    println(big[99999])

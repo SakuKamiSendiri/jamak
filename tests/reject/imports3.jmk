@@ -1,0 +1,4 @@
+import nothing  # error: module `nothing` was not found
+
+func main():
+    println("a")

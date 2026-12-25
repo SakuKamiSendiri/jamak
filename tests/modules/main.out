@@ -1,0 +1,4 @@
+6 main Box(w=2, h=3, tags=['x']) Box(w=1, h=1, tags=[]) Box(name='k')
+7 42
+cannot shrink
+{'a': Box(w=2, h=10, tags=['x'])}

@@ -1,0 +1,5 @@
+import matrix
+
+func main():
+    a = matrix.zeros(2, 3)
+    println(a @ a)  # panic: cannot multiply a 2x3 matrix and a 2x3 matrix

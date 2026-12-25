@@ -1,0 +1,107 @@
+import math
+import parallel
+
+TABLE = [1, 2]
+
+struct Box:
+    items: list[int]
+    f: func(int) -> int
+
+    func put(self, x: int):
+        self.items.append(x)
+
+struct Counter:
+    n: int
+
+    func up(self):
+        self.n += 1
+
+func add_all(rows: list[list[int]], x: int):
+    for r in rows:
+        r.append(x)
+
+func through(rows: list[list[int]], n: int):
+    if n > 0:
+        through(rows, n - 1)
+    else:
+        add_all(rows, n)
+
+func to_first(r: list[int]) -> int:
+    r[0] = 1
+    return 1
+
+func alias(r: list[int]) -> int:
+    a = r if len(r) > 2 else [0]
+    b = [a]
+    b[0].sort()
+    return 1
+
+func hidden(r: list[int]) -> int:
+    box: list[list[int]] = []
+    again = box
+    again.append(r)
+    box[0].clear()
+    return 1
+
+func stored(r: list[int]) -> int:
+    m: map[str, list[int]] = {}
+    keep(m, r)
+    for _, v in m:
+        v.append(1)
+    return 1
+
+func keep(m: map[str, list[int]], r: list[int]):
+    m["a"] = r
+
+func table(x: int) -> int:
+    t = TABLE
+    t.append(x)
+    return x
+
+func seeded(x: int) -> int:
+    math.seed(x)
+    return x
+
+func asks(x: int) -> int:
+    match input():
+        case Ok(t): return len(t) + x
+        case Error(_): return 0
+
+func boxed(b: Box) -> int:
+    b.put(1)
+    return 1
+
+func call_field(b: Box) -> int: return b.f(1)
+
+func counters(list_of: list[Counter]) -> int:
+    list_of[0].up()
+    return 1
+
+func inner(r: list[int]) -> list[int]:
+    return parallel.map(lambda x: push(r, x), [1])  # error: this cannot run in parallel, because line 84 changes `r`
+
+func push(r: list[int], x: int) -> int:
+    r.append(x)
+    return x
+
+func main():
+    rows = [[1], [2]]
+    total = [0]
+    boxes = [Box([1], lambda x: x)]
+    println(parallel.map(lambda x: push(total, x), [1]))  # error: this cannot run in parallel, because line 84 changes `r`
+    println(parallel.map(to_first, rows))  # error: this cannot run in parallel, because line 30 changes `r`
+    println(parallel.map(alias, rows))  # error: this cannot run in parallel, because line 36 changes `b`
+    println(parallel.map(hidden, rows))  # error: this cannot run in parallel, because line 43 changes `box`
+    println(parallel.map(stored, rows))  # error: this cannot run in parallel, because line 50 changes `v`
+    println(parallel.map(table, [1]))  # error: this cannot run in parallel, because line 58 changes `t`
+    println(parallel.map(seeded, [1]))  # error: this cannot run in parallel, because line 62 calls `seed`, which changes the random numbers of the whole program
+    println(parallel.map(asks, [1]))  # error: this cannot run in parallel, because line 66 uses `input`
+    println(parallel.map(boxed, boxes))  # error: this cannot run in parallel, because line 11 changes `self`
+    println(parallel.map(call_field, boxes))  # error: this cannot run in parallel, because line 74 calls a function that is only known when the program runs
+    println(parallel.map(counters, [[Counter(1)]]))  # error: this cannot run in parallel, because line 77 changes `list_of`
+    println(parallel.map(lambda n: deep(rows, n), [1]))  # error: this cannot run in parallel, because line 21 changes `r`
+    println(inner(total))
+
+func deep(rows: list[list[int]], n: int) -> int:
+    through(rows, n)
+    return n

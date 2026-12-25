@@ -1,0 +1,21 @@
+func main():
+    x = 1
+    if x = 1:  # error: `=` cannot be used in a condition
+        println("a")
+    else:
+        println("b")
+    if x == 1:
+        println("a")
+    else if x == 2:  # error: `else if` is not used in Jamak
+        println("b")
+    else:
+        println("c")
+    if 1 < x < 3:  # error: comparisons cannot be chained
+        println("d")
+    for in x:  # error: expected a variable name after `for`
+        println(i)
+    else:  # error: `else` has no matching `if`
+        println("e")
+    println(12abc, 1)  # error: `12abc` is not a valid number
+    println(1 && 2)  # error: unexpected character `&`
+    5 = x  # error: only a variable, field or list item can be given a value

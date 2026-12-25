@@ -1,0 +1,3 @@
+println("a")
+text = """abc  # error: text is missing its closing quote
+x

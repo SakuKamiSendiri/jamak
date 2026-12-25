@@ -1,0 +1,2 @@
+items = [1, 2]
+_ = items.pop(2)  # panic: index 2 is out of range, the list has 2 items

@@ -1,0 +1,4 @@
+import helper
+
+func main():
+    println(helper.fail([1, 2]))

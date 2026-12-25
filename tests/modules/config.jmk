@@ -1,0 +1,5 @@
+RATE = 0.25
+LABELS = ["cat", "dog"]
+SIZE = 4 ** 3
+
+func scaled(x: float) -> float: return x * RATE

@@ -1,0 +1,15 @@
+func f() -> int or Error:
+    return 1
+
+func main():
+    match 5:  # error: this `match` does not handle every possibility
+        case 1: println("a")
+        case 1: println("a")  # error: an earlier `case` already handles this
+        case "a": println("a")  # error: `match` compares `int`, but this is `str`
+    println(int("5")?)  # error: `?` needs `main` to return an `Error`
+    p, q = 1  # error: 2 variables need 2 values, but 1 given
+    println(p, q)  # error: unknown name `p`
+    match f():
+        case Ok(m): return
+        case Error(m): return
+    println("x")  # error: this code can never run

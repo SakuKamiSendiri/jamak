@@ -1,0 +1,17 @@
+struct F:
+    f: func(int) -> int
+
+func may() -> int or Error: return 1
+
+func main():
+    a = F(lambda x: x)
+    println(a == a)  # error: `==` cannot be used with `F` and `F`
+    println([1] == ["a"])  # error: this list holds `int`, but this is `str`
+    println([1] == 1)  # error: `==` cannot be used with `list[int]` and `int`
+    println(a in [a])  # error: `in` cannot be used with `list[F]`
+    println(may() == 1)  # error: this may be an `Error` and is not handled
+    assert 1  # error: a condition must be `bool`
+    assert (True, "pesan")  # error: `assert` needs a condition
+    assert True, 5  # error: the message must be `str`
+    println([1].index("a") == 2)  # error: `index` needs `int`
+    println((1, 2) == (1, "a"))  # error: this value is `int`, but this is `str`

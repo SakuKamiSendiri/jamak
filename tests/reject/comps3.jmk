@@ -1,0 +1,3 @@
+func main():
+    println([x for x in [1] else 2])  # error: expected `]` after the `for`
+    println([x if x > 1])  # error: expected `else` after the condition

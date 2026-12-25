@@ -1,0 +1,3 @@
+func main():
+    printn("a")  # error: unknown function `printn`
+    foo()  # error: unknown function `foo`

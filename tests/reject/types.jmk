@@ -1,0 +1,30 @@
+func add(a: int, b: int) -> int:
+    return a + b
+
+func bad() -> int:  # error: function `bad` can end without returning `int`
+    if True:
+        return 1
+
+func loop(n: int, n: int):  # error: parameter `n` is used twice
+    println(n)
+
+func nothing():
+    return 1  # error: `nothing` has no return type
+
+func main():
+    x = 5
+    x = "a"  # error: `x` is `int`, but this is `str`
+    x = 1.5  # error: `x` is `int`, but this is `float`
+    x /= 2  # error: `x` is `int`, but this is `float`
+    println("a" + 1)  # error: `+` cannot be used with `str` and `int`
+    println(add(1))  # error: `add` takes 2 values, but 1 given
+    println(add(1, "b"))  # error: `b` is `int`, but this is `str`
+    if x:  # error: a condition must be `bool`, but this is `int`
+        y = 1
+    println(y)  # error: unknown name `y`
+    z += 1  # error: unknown name `z`
+    w: number = 1  # error: unknown type `number`
+    x: int = 3  # error: variable `x` already exists
+    v = main()  # error: `main` does not return a value
+    println(1.5 // 2)  # error: `//` only works on `int`
+    break  # error: `break` can only be used inside a loop

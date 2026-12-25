@@ -1,0 +1,26 @@
+# Error sebagai nilai: tanpa try/except
+
+struct Student:
+    name: str
+    age: int
+    email: str or None
+
+func parse(line: str) -> Student or Error:
+    parts = line.split(",")
+    if len(parts) != 3:
+        return Error("need 3 values: " + line)
+    age = int(parts[1])?
+    email: str or None = None
+    if parts[2] != "":
+        email = parts[2]
+    return Student(parts[0], age, email)
+
+func main():
+    for line in ["Ana,20,ana@example.com", "Budi,21,", "Citra,dua puluh,", "Dewi"]:
+        match parse(line):
+            case Ok(s):
+                match s.email:
+                    case None: println(s.name, "has no email")
+                    case email: println(s.name, email)
+            case Error(e):
+                println("skipped:", e)

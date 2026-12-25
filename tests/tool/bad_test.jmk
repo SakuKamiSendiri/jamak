@@ -1,0 +1,1 @@
+func test_bad(x: int) -> int: return x

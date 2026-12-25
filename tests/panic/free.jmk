@@ -1,0 +1,3 @@
+println("a")
+items = [1]
+println(items[4])  # panic: index 4 is out of range, the list has 1 items

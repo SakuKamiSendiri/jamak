@@ -1,0 +1,4 @@
+x = 1  # error: variable `x` is never used
+println("a")
+for i in range(3):  # error: variable `i` is never used
+    println("b")

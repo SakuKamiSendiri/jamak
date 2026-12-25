@@ -1,0 +1,43 @@
+struct Team:
+    name: str
+    lead: User
+    members: list[User]
+
+struct User:
+    name: str
+    age: int
+
+struct Node:
+    value: int
+    next: list[Node]
+
+func older(u: User) -> User:
+    u.age += 1
+    return u
+
+func tree(depth: int) -> Node:
+    n = Node(depth, [])
+    if depth > 0:
+        n.next.append(tree(depth - 1))
+        n.next.append(tree(depth - 1))
+    return n
+
+func count(n: Node) -> int:
+    c = 1
+    for x in n.next:
+        c += count(x)
+    return c
+
+func main():
+    a = User("Ana", 20)
+    b = a
+    b.name = "Budi"
+    println(a, b, older(a).age, a.age)
+    t = Team(members=[a, b], name="Tim", lead=User(age=1, name="C"))
+    t.members[1].age = 33
+    t.lead.age *= 5
+    println(t, len(t.members))
+    println(count(tree(10)))
+    loop = Node(1, [])
+    loop.next.append(loop)
+    println(count(Node(1, [Node(2, [])])), loop.next[0].value)

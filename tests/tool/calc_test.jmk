@@ -1,0 +1,28 @@
+struct User:
+    name: str
+    age: int
+
+func add(a: int, b: int) -> int: return a + b
+
+func test_add():
+    assert add(1, 2) == 3
+    assert add(-1, 1) == 0, "harus nol"
+
+func test_values():
+    println("sebelum gagal")
+    assert [User("Ana", add(1, 1))] == [User("Ana", 3)], f"umur salah {add(1, 1)}"
+
+func test_error() -> None or Error:
+    _ = int("x")?
+
+func test_panic():
+    items = [1]
+    println(items[add(1, 1)])
+
+func test_plain():
+    ok = False
+    assert ok
+
+func test_last(): assert "a" in ["b"]
+
+println("kode utama tidak boleh jalan")

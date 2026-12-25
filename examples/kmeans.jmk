@@ -1,0 +1,90 @@
+# K-means dari nol pada data bunga Iris
+# jmk run examples/kmeans.jmk examples/iris.csv
+
+import csv
+import math
+import os
+
+struct Flower:
+    values: list[float]
+    species: str
+
+func load(path: str) -> list[Flower] or Error:
+    flowers: list[Flower] = []
+    header = True
+    for line in csv.rows(path):
+        row = line?
+        if header:
+            header = False
+            continue
+        species = row.pop()
+        values: list[float] = []
+        for text in row:
+            values.append(float(text)?)
+        flowers.append(Flower(values, species))
+    return flowers
+
+func distance(a: list[float], b: list[float]) -> float:
+    total = 0.0
+    for i in range(len(a)):
+        d = a[i] - b[i]
+        total += d * d
+    return total
+
+func nearest(x: list[float], centers: list[list[float]]) -> int:
+    best = 0
+    for k in range(1, len(centers)):
+        if distance(x, centers[k]) < distance(x, centers[best]):
+            best = k
+    return best
+
+# Pusat awal: bunga yang paling jauh dari semua pusat sebelumnya.
+func start(flowers: list[Flower], k: int) -> list[list[float]]:
+    centers = [copy(flowers[0].values)]
+    while len(centers) < k:
+        far, best = 0, -1.0
+        for i in range(len(flowers)):
+            x = flowers[i].values
+            d = distance(x, centers[nearest(x, centers)])
+            if d > best:
+                far, best = i, d
+        centers.append(copy(flowers[far].values))
+    return centers
+
+func kmeans(flowers: list[Flower], k: int) -> list[int]:
+    size = len(flowers[0].values)
+    centers = start(flowers, k)
+    groups = [-1] * len(flowers)
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(flowers)):
+            g = nearest(flowers[i].values, centers)
+            if g != groups[i]:
+                groups[i] = g
+                changed = True
+        for g in range(k):
+            count = 0
+            sums = [0.0] * size
+            for i in range(len(flowers)):
+                if groups[i] == g:
+                    count += 1
+                    for j in range(size):
+                        sums[j] += flowers[i].values[j]
+            for j in range(size):
+                centers[g][j] = sums[j] / math.max(count, 1)
+    return groups
+
+func main() -> None or Error:
+    path = "examples/iris.csv"
+    if len(os.args) > 1:
+        path = os.args[1]
+    flowers = load(path)?
+    groups = kmeans(flowers, 3)
+    for g in range(3):
+        counts: map[str, int] = {}
+        for i in range(len(flowers)):
+            if groups[i] == g:
+                name = flowers[i].species
+                counts[name] = counts.get(name, 0) + 1
+        println("group", g, counts)

@@ -1,0 +1,15 @@
+import math
+
+use python
+import json, os.path
+import xml.dom
+import xml.etree.ElementTree
+from collections import (
+    OrderedDict,
+    Counter as Count,
+)
+
+func main():
+    println(math.sqrt(16), json.dumps([1]), os.path.basename("/a/b"), os.sep)
+    println(xml.etree.ElementTree.fromstring("<a><b/></a>").tag, xml.dom.INDEX_SIZE_ERR)
+    println(OrderedDict(), Count("aab")["a"])

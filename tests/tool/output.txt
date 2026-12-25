@@ -1,0 +1,31 @@
+tool/bad_test.jmk
+  FAIL  it could not be compiled
+        tool/bad_test.jmk:1:15: error: a test cannot have parameters
+            func test_bad(x: int) -> int: return x
+                          ^
+        help: remove it
+tool/calc_test.jmk
+  ok    test_add
+  FAIL  test_values
+        sebelum gagal
+        tool/calc_test.jmk:13: error: assert failed: [User("Ana", add(1, 1))] == [User("Ana", 3)]
+            umur salah 2
+            left is  [User(name='Ana', age=2)]
+            right is [User(name='Ana', age=3)]
+  FAIL  test_error
+        error: `x` is not an int
+  FAIL  test_panic
+        tool/calc_test.jmk:20: error: index 2 is out of range, the list has 1 items
+  FAIL  test_plain
+        tool/calc_test.jmk:24: error: assert failed: ok
+  FAIL  test_last
+        tool/calc_test.jmk:26: error: assert failed: "a" in ["b"]
+            left is  'a'
+            right is ['b']
+tool/py_test.jmk
+  ok    test_loads
+  FAIL  test_wrong
+        tool/py_test.jmk:10: assert failed: json.loads("5") > 6
+            terlalu kecil
+
+2 passed, 7 failed

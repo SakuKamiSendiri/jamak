@@ -1,0 +1,43 @@
+import math
+
+RATE = 0.1
+NAMES = ["a"]
+PAIR = (1, 2)
+
+struct User:
+    name: str
+    age: int
+
+    func grow(self): self.age += 1
+
+func add(a: int, b: int) -> int: return a + b
+
+func change():
+    RATE = 0.2  # error: constant `RATE` cannot be changed
+    NAMES.append("b")  # error: constant `NAMES` cannot be changed
+    NAMES[0] = "c"  # error: constant `NAMES` cannot be changed
+
+func values(f: func(int) -> int) -> (int, str):
+    t = (1, "a")
+    t[0] = 2  # error: a tuple cannot be changed
+    println(t[5])  # error: index 5 is out of range
+    i = 1
+    println(t[i])  # error: a tuple needs a fixed index
+    a, b, c = t  # error: 3 variables need 3 values, but this gives 2
+    f(1, 2)  # error: this function takes 1 values, but 2 given
+    return 1, 2  # error: this value is `str`, but this is `int`
+
+func lambdas(users: list[User]):
+    f = lambda x: x + 1  # error: the types in this `lambda` are not known
+    g: func(int) -> int = add  # error: this needs `func(int) -> int`, but `add` is
+    h: func(int) -> int = lambda x: "a"  # error: this function returns `int`, but this is `str`
+    u = User("a", 1)
+    k: func() = lambda: u.grow()  # error: a `lambda` works on a copy of `u`
+    users.sort(key=lambda x: x)  # error: `User` cannot be sorted
+    users.sort()  # error: `list[User]` cannot be sorted
+    users.sort(lambda x: x.age)  # error: `sort` needs the names of its values
+    println(f, g, h, k)
+
+change()
+println(values(lambda x: x), PAIR)
+lambdas([])

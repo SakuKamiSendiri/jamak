@@ -1,0 +1,4 @@
+import b
+
+func main():
+    b.f()

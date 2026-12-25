@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dokumentasi Jamak</title>
+<meta name="claude:search" content="Dokumentasi bahasa pemrograman Jamak (JMK) dalam bahasa Indonesia. Berisi cara memasang, panduan dasar bahasa, data dan AI, alat, serta daftar fungsi, dengan contoh kode dan hasilnya. Ada menu samping, pencarian, dan tombol salin, seperti situs dokumentasi Python atau Go.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%230f766e'/%3E%3Cpath d='M19 8v11a5 5 0 0 1-10 0' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='23' r='2' fill='%23facc15'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1615);--ink:light-dark(#14201f,#e6efed);--soft:light-dark(#526462,#9db3b0);--line:light-dark(#dbe5e3,#263634);--tint:light-dark(#eef5f3,#15211f);--teal:light-dark(#0f766e,#5ed0c3);--deep:light-dark(#0b524c,#0a3b37);--sun:#facc15;
+--k:light-dark(#0b655e,#5ed0c3);--s:light-dark(#9a4a00,#f2b66d);--n:light-dark(#a3265f,#f394bd);--t:light-dark(#2456a6,#8fbcff);--c:light-dark(#5f706e,#8aa09d);--bad:light-dark(#b3261e,#ff9a90);--badbg:light-dark(#fdf0ee,#2a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal);text-underline-offset:3px}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:14px}
+pre{margin:0;overflow-x:auto;line-height:1.6;tab-size:4}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:64px;padding:0 max(16px,calc((100vw - 1360px)/2));background:var(--deep);color:#fff}
+header .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px}
+header .logo svg{width:32px;height:32px}
+header .logo small{font-weight:600;font-size:13px;color:#cfe5e2}
+header button{height:44px;border:0;border-radius:8px;background:#ffffff1f;color:#fff;cursor:pointer;padding:0 14px}
+header button:hover{background:#ffffff33}
+#find{margin-left:auto;display:flex;align-items:center;gap:10px}
+#find kbd{font:600 13px "JetBrains Mono",monospace;border:1px solid #ffffff59;border-radius:4px;padding:0 6px}
+#open svg,#find svg{width:20px;height:20px;display:block}
+@media(min-width:900px){#open{display:none}#find{min-width:240px}#find kbd{margin-left:auto}}
+@media(max-width:899px){#find kbd{display:none}}
+@media(max-width:480px){header .logo small{display:none}}
+</style>
+<header>
+<button type="button" id="open" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+<a class="logo" href="#beranda"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#fff"/><path d="M19 7v12a5 5 0 0 1-10 0" fill="none" stroke="#0f766e" stroke-width="3.6" stroke-linecap="round"/><circle cx="25" cy="24" r="2.4" fill="#eab308"/></svg>Jamak <small>0.11</small></a>
+<button type="button" id="find"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 4 4"/></svg><span>Cari</span><kbd>/</kbd></button>
+</header>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding:clamp(24px,4vw,56px) max(16px,calc((100vw - 1240px)/2)) clamp(40px,6vw,80px)}
+.hero>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.08;font-weight:800;margin:0 0 18px;text-wrap:balance;letter-spacing:-.02em}
+.hero p{font-size:17px;margin:0 0 26px;color:#e0efed;max-width:46ch}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--sun);color:#1c1a05}
+.go a+a{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff73}
+.hero .code{margin:0;border:0;box-shadow:0 24px 48px #00000047}
+.code{margin:20px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);color:var(--ink)}
+.code figcaption{display:flex;align-items:center;justify-content:space-between;padding-left:16px;font-size:13px;font-weight:600;color:var(--soft);background:var(--tint);border-bottom:1px solid var(--line)}
+.copy{border:0;background:none;color:var(--teal);font-weight:600;min-height:44px;padding:0 16px;cursor:pointer}
+.code>pre{padding:14px 16px}
+.out{border-top:1px solid var(--line);background:var(--tint);padding:10px 16px 14px}
+.out b{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+.out.bad{background:var(--badbg)}.out.bad b{color:var(--bad)}
+.k{color:var(--k);font-weight:600}.s{color:var(--s)}.n{color:var(--n)}.t{color:var(--t)}.c{color:var(--c)}.f{font-weight:600}
+@media(max-width:820px){.hero>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="beranda">
+<section class="hero"><div>
+<div><h1>Bahasa pemrograman untuk data dan AI</h1>
+<p>Jamak ditulis seperti Python, diperiksa seketat Go, lalu menjadi satu file program yang cepat. Dokumentasi ini membawamu dari program pertama sampai memakai semua inti prosesor.</p>
+<div class="go"><a href="#pasang">Pasang Jamak</a><a href="#dari-python">Sudah bisa Python?</a></div></div>
+{{hero}}
+</div></section>
+<style>
+.band{padding:clamp(36px,5vw,68px) max(16px,calc((100vw - 1240px)/2))}
+.band h2{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;font-weight:800}
+.speed{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.speed p{color:var(--soft);margin:0 0 12px;max-width:52ch}
+.bars{display:grid;gap:18px}
+.bars h3{margin:0 0 4px;font-size:16px}
+.bars div div{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:10px;font-size:14px;line-height:1.7}
+.bars i{display:flex;align-items:center;gap:8px;font-style:normal;font-variant-numeric:tabular-nums}
+.bars i::before{content:"";flex:0 0 auto;width:calc(var(--w)*(100% - 76px));min-width:3px;height:14px;border-radius:3px;background:var(--line)}
+.bars .me i::before{background:var(--teal)}.bars .me{font-weight:700}
+.why{background:var(--tint)}
+.why ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 40px}
+.why h3{margin:0 0 6px;font-size:18px;line-height:1.3}.why p{margin:0;color:var(--soft)}
+.why a{font-weight:600}
+@media(max-width:820px){.speed{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band speed">
+<div><h2>Loop angka 19 sampai 32 kali lebih cepat dari Python</h2>
+<p>Program yang sama ditulis dalam tiga bahasa, dalam detik. Makin pendek makin cepat.</p>
+<p>Diukur 25 Desember 2026 dengan Jamak 0.11, Go, dan Python 3.13 di mesin cloud 2 inti. Untuk olah teks selisihnya hanya 4 kali, dan Go lebih cepat di program yang membuat banyak objek kecil.</p></div>
+<div class="bars" id="bars"></div>
+</section>
+<section class="band why"><h2>Yang membuatnya berbeda</h2>
+<ul>
+<li><h3>Error tidak bisa terlupa</h3><p>Fungsi yang bisa gagal menuliskannya di tipenya. Kalau tidak ditangani, program tidak bisa di-compile. <a href="#error">Menangani error</a></p></li>
+<li><h3>Semua inti prosesor, tanpa rebutan data</h3><p>Cukup <code>parallel.map</code>. Kode yang berbahaya ditolak sebelum berjalan. <a href="#paralel">Banyak inti</a></p></li>
+<li><h3>pandas dan PyTorch tetap bisa dipakai</h3><p>Tulis <code>use python</code>, lalu import seperti biasa. <a href="#python">Library Python</a></p></li>
+<li><h3>Hasilnya satu file</h3><p>Program bisa dijalankan di komputer lain tanpa memasang Jamak atau Python. <a href="#perintah">Perintah jmk</a></p></li>
+<li><h3>Alatnya sudah termasuk</h3><p>Tes, perapi kode, dan ekstensi VS Code tersedia sejak awal. <a href="#tes">Menulis tes</a></p></li>
+<li><h3>Masih beta</h3><p>Cocok untuk belajar dan bereksperimen. Sintaksnya masih bisa berubah sebelum 1.0. <a href="#status">Status dan batasan</a></p></li>
+</ul></section>
+</main>
+
+<style>
+.docs{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1360px;margin:auto;padding:0 16px}
+nav h2{font-size:14px;margin:22px 0 6px;font-weight:800}
+nav ul{list-style:none;margin:0;padding:0}
+nav a{display:flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:6px;color:var(--soft);text-decoration:none;font-size:15px;line-height:1.35}
+nav a:hover{color:var(--ink);background:var(--tint)}
+nav a[aria-current]{background:var(--teal);color:var(--bg);font-weight:700}
+#menu{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow-y:auto;padding:6px 16px 40px 0;border-right:1px solid var(--line)}
+.read{display:grid;grid-template-columns:minmax(0,760px) minmax(0,200px);gap:56px;padding:36px 0 56px clamp(0px,4vw,56px)}
+.page h1{font-size:clamp(32px,4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;font-weight:800}
+.page h2{font-size:24px;line-height:1.25;margin:44px 0 10px;font-weight:700}
+.page p,.page li{max-width:68ch}.page p{margin:12px 0}
+.page li{margin:6px 0}.page ul,.page ol{padding-left:22px}
+.page :not(pre)>code{background:var(--tint);border-radius:4px;padding:2px 5px;font-size:.88em;overflow-wrap:anywhere}
+.page blockquote{margin:20px 0;padding:4px 18px;background:light-dark(#fff6cf,#2b2609);border-radius:8px}
+.page table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}
+.page th{text-align:left;font-weight:700;border-bottom:2px solid var(--teal);padding:8px 14px 8px 0}
+.page td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}
+#toc{position:sticky;top:96px;align-self:start;font-size:14px}
+#toc b{display:block;margin-bottom:6px}#toc a{display:block;padding:5px 0;color:var(--soft);text-decoration:none;line-height:1.35}#toc a:hover{color:var(--teal)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.next a{text-decoration:none;font-weight:700;padding:10px 0}.next a+a,.next span+a{text-align:right}
+.next small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+#shade{position:fixed;inset:64px 0 0;background:#00000080;z-index:3}
+@media(max-width:1199px){.read{grid-template-columns:minmax(0,760px)}#toc{display:none}}
+@media(max-width:899px){.docs{grid-template-columns:minmax(0,1fr)}.read{padding-left:0;padding-top:24px}nav a{min-height:44px}
+#menu{display:none;position:fixed;z-index:4;left:0;top:64px;width:min(300px,86vw);background:var(--bg);padding:6px 14px 40px;border:0}#menu.on{display:block}}
+@media(max-width:600px){.page table{font-size:14px}.page table code{font-size:12.5px}}
+</style>
+<div class="docs" id="docs">
+<nav id="menu" aria-label="Isi dokumentasi">{{menu}}</nav>
+<div class="read"><div>
+{{pages}}
+<div class="next" id="next"></div></div>
+<aside id="toc" aria-label="Di halaman ini"></aside></div>
+</div>
+<div id="shade" hidden></div>
+
+<style>
+footer{background:var(--deep);color:#d6e8e5;padding:28px max(16px,calc((100vw - 1240px)/2));display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+footer p{margin:0;margin-right:auto}footer a{color:#fff}
+dialog{width:min(640px,calc(100vw - 24px));max-height:min(620px,80vh);margin:72px auto auto;padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 24px 80px #0008;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0008}
+dialog form{display:flex;border-bottom:1px solid var(--line)}
+dialog input{flex:1;height:58px;border:0;background:none;padding:0 18px;font-size:17px;outline-offset:-3px}
+dialog button{border:0;background:none;padding:0 18px;color:var(--soft);cursor:pointer}
+#hits{overflow-y:auto;padding:8px}
+#hits a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+#hits a:hover,#hits a.on{background:var(--tint)}
+#hits b{display:block}#hits span{display:block;font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hits p{padding:12px;margin:0;color:var(--soft)}
+</style>
+<footer><p>Jamak 0.11, © 2026 SakuKamiSendiri</p><a href="#pasang">Pasang</a><a href="#bawaan">Fungsi bawaan</a><a href="#modul-bawaan">Modul bawaan</a><a href="#status">Status</a><a href="#status-lisensi">Lisensi MIT</a><a href="https://github.com/SakuKamiSendiri/jamak">GitHub</a></footer>
+<dialog id="search" aria-label="Cari di dokumentasi"><form id="ask"><input id="q" type="search" placeholder="Cari, misalnya: sort, csv, error" autocomplete="off" aria-label="Kata yang dicari"><button type="button" id="shut">Tutup</button></form><div id="hits"></div></dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id), all = [...document.querySelectorAll('.page')];
+
+// Grafik kecepatan, hasil bench/run.py
+const speed = [['Mandelbrot', .026, .026, .82], ['Bilangan prima', .043, .070, 1.24], ['K-means, 100.000 titik', .155, .112, 3.53], ['Banyak objek kecil', .046, .027, .87], ['Olah teks', .044, .057, .16]];
+const num = x => String(x).replace('.', ',');
+$('bars').innerHTML = speed.map(([name, ...t]) => `<div><h3>${name}</h3>${['Jamak', 'Go', 'Python'].map((l, i) => `<div class="${i ? '' : 'me'}"><span>${l}</span><i style="--w:${t[i] / Math.max(...t)}">${num(t[i])} s</i></div>`).join('')}</div>`).join('');
+
+// Halaman mengikuti alamat: #error, atau #error-meneruskan-error-dengan untuk satu bagian.
+const title = p => p.querySelector('h1').textContent;
+const drawer = on => { $('menu').classList.toggle('on', on); $('shade').hidden = !on; $('open').setAttribute('aria-expanded', on); };
+const show = first => {
+  const at = document.getElementById(decodeURIComponent(location.hash.slice(1))), page = at?.closest('.page');
+  $('beranda').hidden = !!page; $('docs').hidden = !page;
+  drawer(false);
+  for (const p of all) p.hidden = p !== page;
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + page?.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = page ? title(page) + ' | Jamak' : 'Dokumentasi Jamak';
+  if (!page) { if (!first) scrollTo(0, 0); return; }
+  const heads = [...page.querySelectorAll('h2')], i = all.indexOf(page);
+  $('toc').innerHTML = heads.length > 1 ? '<b>Di halaman ini</b>' + heads.map(h => `<a href="#${h.id}">${h.innerHTML.replace(/<\/?code>/g, '')}</a>`).join('') : '';
+  const link = (p, l) => p ? `<a href="#${p.id}"><small>${l}</small>${title(p).replace(/</g, '&lt;')}</a>` : '<span></span>';
+  $('next').innerHTML = link(all[i - 1], 'Sebelumnya') + link(all[i + 1], 'Berikutnya');
+  const now = document.querySelector('nav a[aria-current]'), m = $('menu');
+  if (now && (now.offsetTop < m.scrollTop || now.offsetTop > m.scrollTop + m.clientHeight - 60)) m.scrollTop = now.offsetTop - 120;
+  at === page ? scrollTo(0, 0) : at.scrollIntoView();
+};
+addEventListener('hashchange', () => show());
+$('open').onclick = () => drawer(!$('menu').classList.contains('on'));
+$('shade').onclick = () => drawer(false);
+show(true);
+
+// Salin
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.copy');
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.closest('figure').querySelector('pre').textContent); b.textContent = 'Tersalin'; }
+  catch { b.textContent = 'Gagal menyalin'; }
+  setTimeout(() => b.textContent = 'Salin', 1600);
+});
+
+// Pencarian per bagian
+const index = [];
+for (const p of all) {
+  let part = { id: p.id, page: title(p), head: title(p), text: '' };
+  index.push(part);
+  for (const el of p.children) {
+    if (el.tagName === 'H1') continue;
+    if (el.tagName === 'H2') index.push(part = { id: el.id, page: title(p), head: el.textContent, text: '' });
+    else part.text += ' ' + (el.matches('figure') ? el.querySelector('pre').textContent : el.textContent).replace(/\s+/g, ' ');
+  }
+}
+let picked = 0;
+const safe = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const look = () => {
+  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = !words.length ? index.filter(x => x.head === x.page).slice(0, 8) : index.map(x => {
+    const h = x.head.toLowerCase(), g = x.page.toLowerCase(), t = x.text.toLowerCase();
+    let score = 0;
+    for (const w of words) { const s = (h.includes(w) ? 10 : 0) + (g.includes(w) ? 4 : 0) + Math.min(3, t.split(w).length - 1); if (!s) return null; score += s; }
+    return { ...x, score };
+  }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 12);
+  picked = 0;
+  $('hits').innerHTML = hits.map((x, i) => {
+    const at = words.length ? Math.max(0, x.text.toLowerCase().indexOf(words[0]) - 24) : 0;
+    return `<a href="#${x.id}" class="${i ? '' : 'on'}"><b>${safe(x.head)}</b><span>${x.head === x.page ? '' : safe(x.page) + ': '}${safe(x.text.slice(at, at + 110).trim())}</span></a>`;
+  }).join('') || '<p>Tidak ada yang cocok. Coba kata lain, atau nama fungsinya.</p>';
+};
+const ask = () => { if ($('search').open) return; $('search').showModal(); $('q').select(); look(); };
+$('find').onclick = ask; $('shut').onclick = () => $('search').close(); $('q').oninput = look;
+$('search').onclick = e => { if (e.target === $('search') || e.target.closest('#hits a')) $('search').close(); };
+$('ask').onsubmit = e => { e.preventDefault(); document.querySelector('#hits a.on')?.click(); };
+$('q').onkeydown = e => {
+  const list = [...document.querySelectorAll('#hits a')], step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (!step || !list.length) return;
+  e.preventDefault();
+  list[picked].classList.remove('on');
+  picked = (picked + step + list.length) % list.length;
+  list[picked].classList.add('on'); list[picked].scrollIntoView({ block: 'nearest' });
+};
+addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) || e.key === 'k' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ask(); } });
+}
+</script>
+</body>
+</html>

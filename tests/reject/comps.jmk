@@ -1,0 +1,13 @@
+func bad(a: int = 1, b: int) -> int: return a + b  # error: parameters without a default must come first
+
+func worse(a: int = len("x")) -> int: return a  # error: a default must be a fixed value
+
+func wrong(a: int = "x") -> int: return a  # error: `a` is `int`, but this is `str`
+
+struct S:
+    a: int = 1
+    b: int  # error: fields without a default must come first
+
+func main():
+    data = [1, 2]
+    println([x for i in data])  # error: unknown name `x`

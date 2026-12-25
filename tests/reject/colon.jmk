@@ -1,0 +1,2 @@
+func main()  # error: expected `:` at the end of the `func` line
+    println("a")

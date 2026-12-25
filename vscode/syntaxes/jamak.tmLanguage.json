@@ -1,0 +1,440 @@
+{
+  "name": "Jamak",
+  "scopeName": "source.jamak",
+  "patterns": [
+    {
+      "include": "#code"
+    }
+  ],
+  "repository": {
+    "code": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#import"
+        },
+        {
+          "include": "#func"
+        },
+        {
+          "include": "#struct"
+        },
+        {
+          "include": "#lambda"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#constant"
+        },
+        {
+          "include": "#type"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#call"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#name"
+        }
+      ]
+    },
+    "comment": {
+      "name": "comment.line.number-sign.jamak",
+      "match": "#.*$"
+    },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.interpolated.jamak",
+          "begin": "\\b(f)(\"\"\")",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.jamak"
+            }
+          },
+          "end": "\"\"\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\{\\{|\\}\\}"
+            },
+            {
+              "include": "#value"
+            },
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\\\[ntr0\\\\\"']"
+            },
+            {
+              "name": "invalid.illegal.jamak",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.interpolated.jamak",
+          "begin": "\\b(f)(''')",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.jamak"
+            }
+          },
+          "end": "'''",
+          "patterns": [
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\{\\{|\\}\\}"
+            },
+            {
+              "include": "#value"
+            },
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\\\[ntr0\\\\\"']"
+            },
+            {
+              "name": "invalid.illegal.jamak",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.interpolated.jamak",
+          "begin": "\\b(f)(\")",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.jamak"
+            }
+          },
+          "end": "\"|(?=$)",
+          "patterns": [
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\{\\{|\\}\\}"
+            },
+            {
+              "include": "#value"
+            },
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\\\[ntr0\\\\\"']"
+            },
+            {
+              "name": "invalid.illegal.jamak",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.interpolated.jamak",
+          "begin": "\\b(f)(')",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.jamak"
+            }
+          },
+          "end": "'|(?=$)",
+          "patterns": [
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\{\\{|\\}\\}"
+            },
+            {
+              "include": "#value"
+            },
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\\\[ntr0\\\\\"']"
+            },
+            {
+              "name": "invalid.illegal.jamak",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.triple.jamak",
+          "begin": "\"\"\"",
+          "end": "\"\"\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\\\[ntr0\\\\\"']"
+            },
+            {
+              "name": "invalid.illegal.jamak",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.triple.jamak",
+          "begin": "'''",
+          "end": "'''",
+          "patterns": [
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\\\[ntr0\\\\\"']"
+            },
+            {
+              "name": "invalid.illegal.jamak",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.jamak",
+          "begin": "\"",
+          "end": "\"|(?=$)",
+          "patterns": [
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\\\[ntr0\\\\\"']"
+            },
+            {
+              "name": "invalid.illegal.jamak",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.jamak",
+          "begin": "'",
+          "end": "'|(?=$)",
+          "patterns": [
+            {
+              "name": "constant.character.escape.jamak",
+              "match": "\\\\[ntr0\\\\\"']"
+            },
+            {
+              "name": "invalid.illegal.jamak",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "value": {
+      "name": "meta.embedded.expression.jamak",
+      "begin": "\\{",
+      "end": "\\}|(?=$)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.jamak"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.jamak"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#group"
+        },
+        {
+          "match": ":(?:.?[<>^=])?[+\\- ]?0?[0-9]*[,_]?(?:\\.[0-9]+)?[a-zA-Z%]*(?=\\})",
+          "name": "constant.other.placeholder.jamak"
+        },
+        {
+          "include": "#code"
+        }
+      ]
+    },
+    "group": {
+      "patterns": [
+        {
+          "begin": "\\(",
+          "end": "\\)|(?=$)",
+          "patterns": [
+            {
+              "include": "#group"
+            },
+            {
+              "include": "#code"
+            }
+          ]
+        },
+        {
+          "begin": "\\[",
+          "end": "\\]|(?=$)",
+          "patterns": [
+            {
+              "include": "#group"
+            },
+            {
+              "include": "#code"
+            }
+          ]
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}|(?=$)",
+          "patterns": [
+            {
+              "include": "#group"
+            },
+            {
+              "include": "#code"
+            }
+          ]
+        }
+      ]
+    },
+    "import": {
+      "patterns": [
+        {
+          "match": "^\\s*(use)\\s+(python)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.import.jamak"
+            },
+            "2": {
+              "name": "entity.name.namespace.jamak"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(from)\\s+([\\w.]+)\\s+(import)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.import.jamak"
+            },
+            "2": {
+              "name": "entity.name.namespace.jamak"
+            },
+            "3": {
+              "name": "keyword.control.import.jamak"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(import)\\s+([\\w.]+)(?:\\s+(as)\\s+(\\w+))?",
+          "captures": {
+            "1": {
+              "name": "keyword.control.import.jamak"
+            },
+            "2": {
+              "name": "entity.name.namespace.jamak"
+            },
+            "3": {
+              "name": "keyword.control.import.jamak"
+            },
+            "4": {
+              "name": "entity.name.namespace.jamak"
+            }
+          }
+        }
+      ]
+    },
+    "func": {
+      "match": "\\b(func)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.jamak"
+        },
+        "2": {
+          "name": "entity.name.function.jamak"
+        }
+      }
+    },
+    "struct": {
+      "match": "\\b(struct)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.struct.jamak"
+        },
+        "2": {
+          "name": "entity.name.type.struct.jamak"
+        }
+      }
+    },
+    "lambda": {
+      "name": "storage.type.function.jamak",
+      "match": "\\b(lambda|func)\\b"
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.jamak",
+          "match": "\\b0(?:[xX][0-9a-fA-F_]+|[bB][01_]+|[oO][0-7_]+)\\b"
+        },
+        {
+          "name": "constant.numeric.jamak",
+          "match": "\\b[0-9][0-9_]*(?:\\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9]+)?j?\\b"
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "name": "keyword.control.jamak",
+          "match": "\\b(if|elif|else|for|in|while|break|continue|return|match|case|assert)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.jamak",
+          "match": "\\b(and|or|not)\\b"
+        }
+      ]
+    },
+    "constant": {
+      "patterns": [
+        {
+          "name": "constant.language.jamak",
+          "match": "\\b(True|False|None)\\b"
+        },
+        {
+          "name": "variable.language.self.jamak",
+          "match": "\\bself\\b"
+        },
+        {
+          "name": "variable.other.constant.jamak",
+          "match": "\\b[A-Z][A-Z0-9_]*\\b(?!\\()"
+        }
+      ]
+    },
+    "type": {
+      "name": "support.type.jamak",
+      "match": "\\b(int8|int16|int32|int|uint8|uint16|uint32|uint64|float32|float|bool|str|rune|complex|list|map|set|Error|Ok)\\b"
+    },
+    "builtin": {
+      "name": "support.function.builtin.jamak",
+      "match": "(?<!\\.)\\b(println|print|len|range|copy|enumerate|zip|input)\\b(?=\\s*\\()"
+    },
+    "call": {
+      "patterns": [
+        {
+          "match": "\\b([A-Z][a-z]\\w*)(?=\\s*\\()",
+          "name": "entity.name.type.jamak"
+        },
+        {
+          "match": "\\b([A-Za-z_]\\w*)(?=\\s*\\()",
+          "name": "entity.name.function.call.jamak"
+        }
+      ]
+    },
+    "operator": {
+      "name": "keyword.operator.jamak",
+      "match": "->|\\*\\*=?|//=?|[+\\-*/%]=?|[<>!=]=|[<>=?&|^~]"
+    },
+    "name": {
+      "name": "variable.other.jamak",
+      "match": "\\b[A-Za-z_]\\w*\\b"
+    }
+  }
+}

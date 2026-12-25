@@ -1,0 +1,5 @@
+import json
+x = 0.0
+y = [1.0, x * 1e308 * 10 - x]
+y.append(1e308 * 10)
+println(json.dumps(y))  # panic: inf cannot be written as JSON

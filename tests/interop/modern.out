@@ -1,0 +1,15 @@
+8.0 6.0 2
+4.0 {}
+5 25-12-2026   [1, 2]| 6.0
+2026-12-25 ['0', '1', '2'] {'1': 1, '2.5': 2.5}
+[4, 6] 6
+dalam a
+dalam a
+dalam a
+dalam b
+dalam b
+dalam b
+A!2 A!5 A?2 [B!2 B!5 B?2]
+[1, 2, 3]
+2999 ['0', '1', '2']
+tests/interop/modern.jmk:43: AttributeError: 'datetime.date' object has no attribute 'nothing'

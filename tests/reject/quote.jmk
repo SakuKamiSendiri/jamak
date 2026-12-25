@@ -1,0 +1,2 @@
+func main():
+    println("no end)  # error: text is missing its closing quote

@@ -1,0 +1,41 @@
+import csv
+import file
+import os
+
+func work(path: str) -> None or Error:
+    file.write(path, "one\r\ntwo\n\nné")?
+    file.append(path, "!\n")?
+    for line in file.lines(path):
+        text = line?
+        print("[" + text + "]", "")
+    println(len(file.read(path)?), file.exists(path))
+    file.write(path, "name,city,n\nAna,\"Den, \"\"pasar\"\"\",5\r\n\nBudi,\"a\nb\",\n")?
+    for row in csv.rows(path):
+        println(row?)
+    file.write(path, "a;b\nx;\"open")?
+    for row in csv.rows(path, ";"):
+        println(row?)
+
+func first(path: str) -> str or Error:
+    for line in file.lines(path):
+        return line
+    return Error("empty")
+
+func main():
+    path = "/tmp/jamak-test.txt"
+    match work(path):
+        case Ok: println("done")
+        case Error(e): println(e)
+    match file.read("/tmp/not/here"):
+        case Ok(t): println(t)
+        case Error(e): println(e)
+    for line in file.lines("/tmp/not/here"):
+        match line:
+            case Ok(t): println(t)
+            case Error(e): println(e)
+    for _ in range(3000):
+        match first(path):
+            case Ok(_): continue
+            case Error(e): println(e)
+    println(csv.line(["a", "b,c", "d\"e", ""]), len(os.args), os.env("JAMAK_NOTHING"))
+    os.exit(0)

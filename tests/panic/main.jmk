@@ -1,0 +1,4 @@
+func main() -> None or Error:
+    println("start")
+    println(int("x1")?)
+    println("never")

@@ -1,0 +1,43 @@
+5
+[5, None]
+none
+7
+[7, None]
+none
+1.5
+[1.5, None]
+none
+2j
+[2j, None]
+none
+r
+['r', None]
+none
+s
+['s', None]
+none
+True
+[True, None]
+none
+S(a=1, b=None)
+[S(a=1, b=None), None]
+none
+E2(s=S(a=2, b='k'), l=[None])
+[E2(s=S(a=2, b='k'), l=[None]), None]
+none
+[1]
+[[1], None]
+none
+[S(a=1, b=None)]
+[[S(a=1, b=None)], None]
+none
+[None, 'q']
+[[None, 'q'], None]
+none
+[S(a=3, b=None), None]
+[[S(a=3, b=None), None], None]
+none
+[['a']]
+[[['a']], None]
+none
+m

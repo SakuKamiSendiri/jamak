@@ -1,0 +1,10 @@
+func f() -> int:
+    return 1
+    println("x")  # error: this code can never run
+
+func main():
+    f()  # error: the `int` returned here is not used
+    [1].pop()  # error: the `int` returned here is not used
+    while True:
+        println("x")
+    println("y")  # error: this code can never run

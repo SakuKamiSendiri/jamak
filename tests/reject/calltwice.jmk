@@ -1,0 +1,4 @@
+func f() -> int: return 1
+
+func main():
+    println(f()(2))  # error: `int` cannot be called

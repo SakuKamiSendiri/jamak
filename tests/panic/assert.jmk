@@ -1,0 +1,6 @@
+func check(n: int):
+    ok = n > 0
+    assert ok  # panic: assert failed: ok
+
+check(1)
+check(0)

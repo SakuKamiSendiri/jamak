@@ -1,0 +1,28 @@
+struct Point:
+    x: int
+    y: float
+
+func side(name: str, n: int) -> int:
+    println("call", name)
+    return n
+
+name, score, price = "Ana", 90, 1234567.891
+println(f"Halo {name}, nilai {score}!")
+println(f"{name}", f'{score + 1} "dua"', f"{{x}} {{{score}}}")
+println(f"[{name:>6}] [{name:<6}] [{name:^6}] [{name:*^7}] [{name:.2}]")
+println(f"[{score:5}] [{score:<5}] [{score:05d}] [{score:+d}] [{score:x}] [{score:b}] [{-score:06}]")
+println(f"{price:.2f} {price:,.2f} {price:,} {price:e} {price:g} {0.256:.1%} {1e300:g}")
+println(f"{1234567:,} {1234567:_} {-1234:,} {True:>6} {float32(0.1)} {uint64(18446744073709551615):,}")
+println(f'{[1, 2]} {Point(1, 2.5)} {{"a": 1}} { {"a": 1} } {[Point(1, 2.0)]} {3 + 4j}')
+println(f"{name == "Ana"} {"é🌏":>4}| {rune("é"):>3} {"a" + f"b{score}c"} {[f"{i}" for i in range(3)]}")
+println(f"{side("a", 1)} {side("b", 2)}", side("c", 3))
+maybe: int or None = 5
+empty: str or None = None
+println(f"{maybe} {empty}")
+text = f"{name}\t{score}\n"
+println(len(text), [text])
+long = ""
+for i in range(2000):
+    long = f"{long}{i % 10}"
+println(len(long), long[1995:])
+println(f"{0.0 / 1.0:.1f} {-0.0:.1f} {2.5:.0f} {3.5:.0f} {1e16:,} {0.00001}")

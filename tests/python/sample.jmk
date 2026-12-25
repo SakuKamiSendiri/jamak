@@ -1,0 +1,123 @@
+import csv
+import math
+import matrix
+import os
+
+struct User:
+    name: str
+    age: int
+    tags: set[str]
+    friend: str or None
+
+struct Tree:
+    value: int
+    children: list[Tree]
+
+func add(a: int, b: int) -> int:
+    return a + b
+
+func half(x: float) -> float: return x / 2
+
+func total(x: list[float]) -> float: return math.sum(x)
+
+func total32(x: list[float32]) -> float32: return math.sum(x)
+
+func invert(pixels: list[uint8]) -> list[uint8]:
+    out: list[uint8] = []
+    for p in pixels: out.append(255 - p)
+    return out
+
+func count(words: list[str]) -> map[str, int]:
+    result: map[str, int] = {}
+    for w in words: result[w] = result.get(w, 0) + 1
+    return result
+
+func birthday(u: User) -> User:
+    u.age += 1
+    u.tags.add("older")
+    return u
+
+func maybe(x: int or None) -> int or None:
+    match x:
+        case None: return 0
+        case n:
+            if n > 5: return None
+            return n
+
+func divide(a: float, b: float) -> float or Error:
+    if b == 0: return Error("cannot divide by zero")
+    return a / b
+
+func check(n: int) -> None or Error:
+    if n < 0: return Error("negative: " + str(n))
+
+func multiply(a: matrix.Matrix, b: matrix.Matrix) -> matrix.Matrix: return a @ b
+
+func pick(x: list[int], i: int) -> int: return x[i]
+
+func shout(text: str, c: rune) -> str: return text.upper() + str(c)
+
+func turn(z: complex) -> complex: return z * 1j
+
+func flip(x: list[bool], y: bool) -> list[bool]:
+    out: list[bool] = []
+    for v in x: out.append(v != y)
+    return out
+
+func grow(t: Tree) -> Tree:
+    t.children.append(Tree(t.value + 1, []))
+    return t
+
+func broken_read(path: str) -> int:
+    x = [1]
+    for row in csv.rows(path):
+        match row:
+            case Ok(r): x[0] = x[len(r)]
+            case Error(_): return -1
+    return x[0]
+
+func spin(n: int) -> int:
+    x = 1
+    for i in range(n): x = (x * 31 + i) % 1000003
+    return x
+
+func garbage(n: int) -> int:
+    size = 0
+    for i in range(n): size += len("text " + str(i))
+    return size
+
+func stop(): os.exit(3)
+
+func _private(e: Error) -> str: return str(e)
+
+func use_private() -> str: return _private(Error("x"))
+
+func big(n: int) -> uint64 or Error: return uint64(n)
+
+func deep(n: int) -> list[list[int]]:
+    out: list[list[int]] = []
+    for i in range(n): out.append([i] * 3)
+    return out
+
+struct Box:
+    size: int = 1
+
+    func grow(self, by: int): self.size += by
+
+func options(a: int, name: str = "x", factor: float = 1, items: list[int] = [], box: Box or None = None) -> str:
+    more = items
+    more.append(a)
+    match box:
+        case None: return f"{name} {factor * a:.1f} {more}"
+        case b:
+            c = b
+            c.grow(10)
+            return f"{name} {c.size}"
+
+SCALE = [1.5, 2]
+LIMIT: int = 10
+
+func span(p: (int, str), more: (int, float) or None = None, top: int = LIMIT) -> (int, str, list[float]) or Error:
+    if p[0] > top: return Error("too big")
+    n, s = p
+    return n + 1, s if more == None else s + "+", SCALE

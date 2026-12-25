@@ -1,0 +1,39 @@
+import math
+
+func main():
+    n, size, k = 100000, 8, 10
+    # Data semu acak yang bisa dibuat sama persis di setiap bahasa.
+    points: list[list[float]] = []
+    seed = 1
+    for _ in range(n):
+        p: list[float] = []
+        for _ in range(size):
+            seed = (seed * 1103515245 + 12345) % 2147483648
+            p.append(seed / 2147483648)
+        points.append(p)
+    centers: list[list[float]] = []
+    for i in range(k): centers.append(copy(points[i]))
+
+    groups = [0] * n
+    for _ in range(10):
+        sums: list[list[float]] = []
+        for _ in range(k): sums.append([0.0] * size)
+        counts = [0] * k
+        for i in range(n):
+            p = points[i]
+            best, low = 0, 1e300
+            for g in range(k):
+                c = centers[g]
+                d = 0.0
+                for j in range(size):
+                    x = p[j] - c[j]
+                    d += x * x
+                if d < low:
+                    best, low = g, d
+            groups[i] = best
+            counts[best] += 1
+            s = sums[best]
+            for j in range(size): s[j] += p[j]
+        for g in range(k):
+            for j in range(size): centers[g][j] = sums[g][j] / math.max(counts[g], 1)
+    println(math.sum(groups), centers[0][0], centers[9][7])

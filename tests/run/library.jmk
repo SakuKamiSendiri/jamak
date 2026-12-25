@@ -1,0 +1,58 @@
+import json
+import time
+
+struct Address:
+    city: str
+    zip: int or None = None
+
+struct User:
+    name: str
+    age: int
+    home: Address or None
+    tags: list[str] = []
+    score: float = 1.5
+    small: uint8 = 3
+
+func load(text: str) -> User or Error: return json.loads(text)
+
+u: User = json.loads("""{"name": "An\\u0061 \\ud83c\\udf0f \\"x\\"", "age": 20, "extra": [1, {"a": null}], "home": {"city": "Denpasar"}, "tags": ["a", "b"]}""")?
+println(u)
+println(json.dumps(u), json.dumps(u, indent=2))
+for text in ["{}", "[", "{\"name\": 5}", "{\"name\": \"a\", \"age\": 1.5}", "{\"name\": \"a\", \"age\": 1,\n \"home\": {\"city\": true}}", "{\"name\": \"a\", \"age\": 1, \"small\": 300}", "{\"name\": \"a\" \"age\": 1}", "{\"name\": \"a\", \"age\": 1, \"tags\": [\"a\", 5]}", "{\"name\": \"a\", \"age\": 1,}", "", "{\"name\": \"a\", \"age\": 1} x"]:
+    match load(text):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+m: map[int, list[(str, bool)]] = json.loads("{\"1\": [[\"a\", true]], \"2\": []}")?
+println(m, json.dumps(m), json.dumps(m, indent=2))
+println(json.dumps([1.0, 1e-7, 1e22]), json.dumps("é\n\t"), json.dumps({3}), json.dumps((1, None if u.age > 5 else 3)))
+start = time.perf_counter()
+time.sleep(0.05)
+gone = time.perf_counter() - start
+println(gone >= 0.05 and gone < 0.3, time.time() > 1.7e9, len(time.strftime("%Y-%m-%d %H:%M:%S")), time.strftime("%M:%S.%f %%", 1766620800.25))
+x = [3, 1, 2]
+x.insert(0, 9)
+x.insert(4, 7)
+x.insert(-1, 8)
+println(x, x.pop(0), x.pop(-2), x, x.index(2), x.index(100), x.count(1))
+x.reverse()
+x.extend([4, 5])
+x.extend(x)
+println(x, "néko é".index("é"), "aXbXc".count("X"), "abc".index("z"))
+x.clear()
+println(x)
+s = {1, 2}
+s.clear()
+m.clear()
+println(s, m, len(m))
+m[5] = []
+println(m)
+small: list[(float32, rune, uint64, int8)] = json.loads("[[0.1, \"é\", 18446744073709551615, -128]]")?
+println(small, json.dumps(small))
+for text in ["[[1e60, \"a\", 1, 1]]", "[[1, \"ab\", 1, 1]]", "[[1, \"a\", -1, 1]]", "[[1, \"a\", 1]]", "[[1, \"a\", 1, 1, 2]]"]:
+    match other(text):
+        case Ok(v): println(v)
+        case Error(e): println(e)
+keys: map[int, int] or None = json.loads("{\"1\": 2}")?
+println(keys, json.dumps(keys))
+
+func other(text: str) -> list[(float32, rune, uint64, int8)] or Error: return json.loads(text)

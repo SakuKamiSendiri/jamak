@@ -1,0 +1,39 @@
+# Fitur teks untuk dipakai dari Python: jmk build --python fitur.jmk
+
+import matrix
+
+# Membuang tanda baca dan memisahkan kata.
+func tokenize(text: str) -> list[str]:
+    words: list[str] = []
+    word = ""
+    for c in text.lower().runes():
+        if c >= "a" and c <= "z" or c >= "0" and c <= "9" or int(c) > 127:
+            word += str(c)
+        elif word != "":
+            words.append(word)
+            word = ""
+    if word != "":
+        words.append(word)
+    return words
+
+# Nomor untuk setiap kata yang muncul minimal `least` kali.
+func vocabulary(texts: list[str], least: int) -> map[str, int]:
+    counts: map[str, int] = {}
+    for text in texts:
+        for word in tokenize(text):
+            counts[word] = counts.get(word, 0) + 1
+    result: map[str, int] = {}
+    for word, n in counts:
+        if n >= least:
+            result[word] = len(result)
+    return result
+
+# Satu baris per teks, satu kolom per kata.
+func bag_of_words(texts: list[str], words: map[str, int]) -> matrix.Matrix:
+    m = matrix.zeros(len(texts), len(words))
+    for i in range(len(texts)):
+        for word in tokenize(texts[i]):
+            match words.get(word):
+                case None: continue
+                case j: m[i, j] += 1
+    return m

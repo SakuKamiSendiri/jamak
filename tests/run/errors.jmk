@@ -1,0 +1,107 @@
+struct User:
+    name: str
+    email: str or None
+    age: int
+
+struct Tree:
+    left: list[Tree]
+    value: int or None
+
+func parse_age(text: str) -> int or Error:
+    age = int(text)?
+    if age < 0:
+        return Error("age cannot be negative")
+    return age
+
+func total(items: list[str]) -> float or Error:
+    sum = 0.0
+    for x in items:
+        sum += float(x)?
+    return sum
+
+func check(n: int) -> None or Error:
+    if n > 2:
+        return Error("too big: " + str(n))
+    if n == 2:
+        return
+    println("checked", n)
+
+func both(n: int) -> None or Error:
+    check(n)?
+    check(n + 1)?
+
+func find(items: list[int], x: int) -> int or None:
+    for i in range(len(items)):
+        if items[i] == x:
+            return i
+    return None
+
+func lookup(n: int) -> str or None or Error:
+    match n:
+        case 0: return None
+        case 1: return "one"
+        case -1: return Error("negative")
+        case _: return Error("unknown")
+
+func contact(u: User) -> str:
+    match u.email:
+        case None: return u.name + " has no email"
+        case email: return email
+
+func show(r: int or Error):
+    match r:
+        case Ok(x): println("ok", x)
+        case Error(e): println("failed:", e, len(e.message))
+
+func main():
+    show(parse_age(" 42 "))
+    show(parse_age("-5"))
+    show(parse_age("abc"))
+    show(int("9223372036854775808"))
+    show(int("-9223372036854775808"))
+    match total(["1.5", "2", "1e3"]):
+        case Ok(x): println(x)
+        case Error(e): println(e)
+    match total(["1.5", "x"]):
+        case Ok(_): println("no")
+        case Error(e): println(str(e) + "!")
+    for i in range(3):
+        match both(i):
+            case Ok: println("fine")
+            case Error(e): println(e)
+    match find([5, 6, 7], 6):
+        case None: println("none")
+        case i: println("found", i)
+    println(find([1], 9), find([1], 9) == None, find([1], 1) != None)
+    for n in [0, 1, 2, -1]:
+        match lookup(n):
+            case Ok(value):
+                match value:
+                    case None: println("empty")
+                    case text: println(text)
+            case Error(e): println(e)
+    a = User("Ana", None, 20)
+    b = User("Budi", "budi@example.com", 21)
+    println(contact(a), contact(b))
+    println(a, b)
+    a, b = b, a
+    a.email = None
+    println(a.name, b.name, a.email)
+    x, y, z = 1, 2.5, "z"
+    x, y = x + 1, float(x)
+    items = [1, 2, 3]
+    items[0], items[2], _ = items[2], items[0], 5
+    println(x, y, z, items)
+    maybe: list[int or None] = [1, None, 3]
+    maybe.append(None)
+    n: uint8 or None = 200
+    println(maybe, n, Tree([], 5), Tree([], None))
+    for k in range(5):
+        match k == 3:
+            case True: break
+            case False: print(k, "")
+    println()
+    match "b":
+        case "a": println("A")
+        case "b": println("B")
+        case _: println("?")

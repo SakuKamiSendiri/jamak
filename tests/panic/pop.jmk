@@ -1,0 +1,3 @@
+func main():
+    a: list[int] = []
+    println(a.pop())  # panic: cannot pop from an empty list

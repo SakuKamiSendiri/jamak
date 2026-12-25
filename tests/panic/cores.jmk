@@ -1,0 +1,11 @@
+import parallel
+
+func work(x: int) -> int:
+    data = [1, 2, 3]
+    total = 0
+    for i in range(20000):
+        total += i % 7
+    return data[x // 30] + total * 0  # panic: index 3 is out of range, the list has 3 items
+
+func main():
+    println(len(parallel.map(work, range(1000))))

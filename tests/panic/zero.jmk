@@ -1,0 +1,3 @@
+func main():
+    x = 0
+    println(1 / x)  # panic: division by zero

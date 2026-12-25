@@ -1,0 +1,1 @@
+func main():  # error: function `main` has no body

@@ -1,0 +1,41 @@
+# Melatih jaringan kecil dengan PyTorch, ditulis dengan Jamak (butuh pip install torch)
+
+use python
+import torch
+from torch import nn
+
+struct Data:
+    x: list[list[float]]
+    y: list[list[float]]
+
+# Data latih dibuat oleh Jamak: benar jika titiknya di dalam lingkaran.
+func circle(n: int) -> Data:
+    d = Data([], [])
+    for i in range(n):
+        for j in range(n):
+            a = 2 * i / n - 1
+            b = 2 * j / n - 1
+            d.x.append([a, b])
+            if a * a + b * b < 0.5:
+                d.y.append([1])
+            else:
+                d.y.append([0])
+    return d
+
+func main():
+    torch.manual_seed(0)
+    d = circle(40)
+    x = torch.tensor(d.x)
+    y = torch.tensor(d.y)
+    model = nn.Sequential(nn.Linear(2, 16), nn.Tanh(), nn.Linear(16, 1))
+    optimizer = torch.optim.Adam(model.parameters(), lr=0.02)
+    measure = nn.BCEWithLogitsLoss()
+    for step in range(301):
+        loss = measure(model(x), y)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        if step % 100 == 0:
+            println("step", step, "loss", loss.item())
+    correct: float = ((model(x) > 0) == (y > 0.5)).float().mean().item()
+    println("accuracy", correct)
