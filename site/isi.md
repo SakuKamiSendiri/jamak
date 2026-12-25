@@ -1,13 +1,13 @@
 === pasang | Memasang Jamak | Mulai
 
-Kamu butuh Python 3.10 atau lebih baru. Jamak dibagikan sebagai file `.whl` dan belum ada di PyPI, jadi unduh dulu file yang sesuai:
+Kamu butuh Python 3.10 atau lebih baru. Unduh dulu file yang sesuai dengan komputermu:
 
-| Komputer | File |
+|Komputer|File|
 |---|---|
-| Windows | `jamak-0.11.1-py3-none-win_amd64.whl` |
-| Linux | `jamak-0.11.1-py3-none-manylinux2014_x86_64.whl` |
-| Mac M1 atau lebih baru | `jamak-0.11.1-py3-none-macosx_13_0_arm64.whl` |
-| Mac Intel | `jamak-0.11.1-py3-none-macosx_13_0_x86_64.whl` |
+|Windows|[jamak-0.11.1-py3-none-win_amd64.whl](https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak-0.11.1-py3-none-win_amd64.whl)|
+|Linux|[jamak-0.11.1-py3-none-manylinux2014_x86_64.whl](https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak-0.11.1-py3-none-manylinux2014_x86_64.whl)|
+|Mac M1 atau lebih baru|[jamak-0.11.1-py3-none-macosx_13_0_arm64.whl](https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak-0.11.1-py3-none-macosx_13_0_arm64.whl)|
+|Mac Intel|[jamak-0.11.1-py3-none-macosx_13_0_x86_64.whl](https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak-0.11.1-py3-none-macosx_13_0_x86_64.whl)|
 
 Sesudah itu buka terminal di folder tempat file itu diunduh.
 
@@ -40,7 +40,7 @@ jmk run halo.jmk
 
 ## Mac
 
-Butuh macOS 13 atau lebih baru. Pasang compiler C bawaan Apple, lalu `pipx` lewat [Homebrew](https://brew.sh):
+Butuh macOS 13 atau lebih baru. Pasang compiler C bawaan Apple, lalu `pipx` lewat [Homebrew](https://brew.sh/):
 
 ```sh
 xcode-select --install
@@ -55,7 +55,7 @@ Untuk Mac Intel, ganti nama filenya. Tutup lalu buka lagi terminalnya, kemudian 
 
 ## Google Colab dan Jupyter
 
-Unggah file untuk Linux, lalu di sel pertama:
+Unggah file untuk Linux, lalu di sel pertama tulis perintah di bawah. Ada juga [contoh notebook](https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak_colab.ipynb) yang bisa langsung dibuka.
 
 ```text
 %pip install jamak-0.11.1-py3-none-manylinux2014_x86_64.whl
@@ -72,13 +72,13 @@ println("Halo, dunia!")
 
 ## Kalau ada masalah
 
-| Pesan | Yang dilakukan |
+|Pesan|Yang dilakukan|
 |---|---|
-| `jmk` tidak dikenal | Buka terminal baru. Di Windows pakai `py -m jamak` |
-| `externally-managed-environment` | Pakai `pipx`, bukan `pip` |
-| `no C compiler found` | Linux: pasang `gcc`. Mac: `xcode-select --install` |
-| pandas atau library lain tidak ditemukan | Jika memakai `pipx`: `pipx inject jamak pandas` |
-| `is not a supported wheel` | Filenya untuk sistem lain, cek tabel di atas |
+|`jmk` tidak dikenal|Buka terminal baru. Di Windows pakai `py -m jamak`|
+|`externally-managed-environment`|Pakai `pipx`, bukan `pip`|
+|`no C compiler found`|Linux: pasang `gcc`. Mac: `xcode-select --install`|
+|pandas atau library lain tidak ditemukan|Jika memakai `pipx`: `pipx inject jamak pandas`|
+|`is not a supported wheel`|Filenya untuk sistem lain, cek tabel di atas|
 
 === program-pertama | Program pertama | Mulai
 
@@ -101,7 +101,7 @@ Setiap nilai yang dipisah koma dicetak dengan satu spasi di antaranya. `println`
 
 Jamak memeriksa seluruh program sebelum menjalankannya. Variabel dan import yang tidak dipakai dianggap kesalahan, jadi salah ketik cepat ketahuan.
 
-```jmk error
+```jmk
 total = 10
 totl = total + 5
 println(total)
@@ -131,18 +131,18 @@ func main():
 
 Kalau sudah bisa Python, sebagian besar Jamak langsung terbaca. Ini yang berbeda:
 
-| | Python | Jamak |
+||Python|Jamak|
 |---|---|---|
-| Fungsi | `def f(x):` | `func f(x: int) -> int:` |
-| Kelas data | `class` | `struct` |
-| Kesalahan | `try` / `except` | `T or Error`, `?`, dan `match` |
-| Mencetak satu baris | `print(x)` | `println(x)` |
-| Tipe | diperiksa saat berjalan | diperiksa sebelum berjalan |
-| Variabel tak terpakai | dibiarkan | ditolak |
-| `if x:` untuk angka | boleh | tulis `if x != 0:` |
-| Nilai kosong | variabel apa pun bisa `None` | hanya tipe `T or None` |
-| Banyak inti | `multiprocessing` | `parallel.map(f, items)` |
-| Hasil | butuh Python | satu file program |
+|Fungsi|`def f(x):`|`func f(x: int) -> int:`|
+|Kelas data|`class`|`struct`|
+|Kesalahan|`try` / `except`|`T or Error`, `?`, dan `match`|
+|Mencetak satu baris|`print(x)`|`println(x)`|
+|Tipe|diperiksa saat berjalan|diperiksa sebelum berjalan|
+|Variabel tak terpakai|dibiarkan|ditolak|
+|`if x:` untuk angka|boleh|tulis `if x != 0:`|
+|Nilai kosong|variabel apa pun bisa `None`|hanya tipe `T or None`|
+|Banyak inti|`multiprocessing`|`parallel.map(f, items)`|
+|Hasil|butuh Python|satu file program|
 
 Yang tetap sama: indentasi, `for x in items`, `list`, f-string, comprehension, `lambda`, potongan `items[1:3]`, indeks negatif, dan operator matematika.
 
@@ -160,7 +160,7 @@ println(names)
 
 Tipe variabel tidak bisa berubah di tengah jalan:
 
-```jmk error
+```jmk
 x = 5
 x = "lima"
 println(x)
@@ -181,20 +181,20 @@ println(age, height, name, active, price)
 
 ## Tipe dasar
 
-| Tipe | Isi |
+|Tipe|Isi|
 |---|---|
-| `int` | bilangan bulat 64-bit |
-| `float` | bilangan desimal 64-bit |
-| `bool` | `True` atau `False` |
-| `str` | teks UTF-8 |
-| `rune` | satu karakter |
-| `complex` | bilangan kompleks, `3 + 4j` |
+|`int`|bilangan bulat 64-bit|
+|`float`|bilangan desimal 64-bit|
+|`bool`|`True` atau `False`|
+|`str`|teks UTF-8|
+|`rune`|satu karakter|
+|`complex`|bilangan kompleks, `3 + 4j`|
 
 Untuk data besar atau format khusus ada `int8`, `int16`, `int32`, `uint8`, `uint16`, `uint32`, `uint64`, dan `float32`. Sebagai contoh, piksel gambar cukup `uint8`.
 
 ## Mengubah tipe
 
-`int` otomatis menjadi `float`. Selain itu ditulis sendiri. Mengubah teks menjadi angka bisa gagal, jadi hasilnya perlu ditangani, lihat [Menangani error](#error).
+`int` otomatis menjadi `float`. Selain itu ditulis sendiri. Mengubah teks menjadi angka bisa gagal, jadi hasilnya perlu ditangani, lihat [Menangani error](https://claude.ai/chat/9e0dddd8-8e2b-3ad7-9997-e284a1fb2339?artifact=ed9fe96f-4786-4297-a9a5-a1a331a77085#error).
 
 ```jmk
 x = 7
@@ -544,7 +544,7 @@ Di kode luar fungsi, `?` menampilkan error lalu menghentikan program.
 
 Error yang tidak ditangani membuat program tidak bisa di-compile:
 
-```jmk error
+```jmk
 age = int("20")
 println(age + 1)
 ```
@@ -569,7 +569,7 @@ match find(["Ana", "Budi"], "B"):
 
 Indeks di luar batas, kunci map yang tidak ada, `int` yang meluap, dan pembagian `int` dengan nol adalah kesalahan di kodenya. Program berhenti dengan nama file dan nomor baris:
 
-```jmk stop
+```jmk
 items = [1, 2, 3]
 i = 5
 println(items[i])
@@ -579,7 +579,7 @@ println(items[i])
 
 `import nama` memuat modul bawaan, atau file `nama.jmk` di folder yang sama. Isinya dipakai dengan nama modulnya.
 
-```jmk file=bentuk.jmk
+```jmk
 PI = 3.14
 
 struct Circle:
@@ -764,7 +764,7 @@ Hasil, urutan `print`, error, dan bilangan acaknya sama berapa pun jumlah intiny
 
 Bug paling sulit di program paralel adalah dua inti yang mengubah data yang sama. Di Jamak program seperti itu tidak bisa di-compile:
 
-```jmk error
+```jmk
 import parallel
 
 func add(total: list[int], x: int) -> int:
@@ -804,7 +804,7 @@ match parallel.map(parse, ["1", "2", "x", "y"]):
 
 Tulis `use python`, lalu import seperti biasa. pandas, NumPy, scikit-learn, dan PyTorch bisa dipakai langsung.
 
-```jmk python
+```jmk
 import math
 
 use python
@@ -870,15 +870,15 @@ Setiap sel `%%jamak` berdiri sendiri. Fungsi Jamak di satu sel belum bisa memang
 
 === perintah | Perintah `jmk` | Alat
 
-| Perintah | Gunanya |
+|Perintah|Gunanya|
 |---|---|
-| `jmk run app.jmk` | compile lalu jalankan |
-| `jmk build app.jmk -o app` | buat file program |
-| `jmk build --python app.jmk` | buat modul Python |
-| `jmk check app.jmk` | hanya periksa kesalahan |
-| `jmk test` | jalankan semua tes |
-| `jmk fmt .` | rapikan semua file di folder ini |
-| `jmk fmt --check .` | sebutkan file yang belum rapi |
+|`jmk run app.jmk`|compile lalu jalankan|
+|`jmk build app.jmk -o app`|buat file program|
+|`jmk build --python app.jmk`|buat modul Python|
+|`jmk check app.jmk`|hanya periksa kesalahan|
+|`jmk test`|jalankan semua tes|
+|`jmk fmt .`|rapikan semua file di folder ini|
+|`jmk fmt --check .`|sebutkan file yang belum rapi|
 
 Nilai setelah nama file diterima program lewat `os.args`:
 
@@ -896,7 +896,7 @@ println("jumlah argumen:", len(os.args) - 1)
 
 Fungsi yang namanya diawali `test_` adalah tes. `assert` memeriksa sebuah syarat, dan pesannya boleh ditambahkan setelah koma.
 
-```jmk tes
+```jmk
 func add(a: int, b: int) -> int: return a + b
 
 func test_add():
@@ -921,7 +921,7 @@ Ekstensinya memberi warna kode, garis merah saat mengetik, tipe saat nama disoro
 
 1. Buka **Extensions** di VS Code.
 2. Klik `...` di pojok atas panel, lalu pilih **Install from VSIX...**
-3. Pilih file `jamak-vscode.vsix`.
+3. Pilih file [jamak-vscode-0.11.1.vsix](https://github.com/SakuKamiSendiri/jamak/releases/download/v0.11.1/jamak-vscode-0.11.1.vsix) yang sudah diunduh.
 
 `Shift+Alt+F` merapikan kode. Tes bisa dijalankan dari panah di sebelah tombol jalankan.
 
@@ -931,54 +931,54 @@ Saran otomatis setelah titik dan "go to definition" belum ada.
 
 Bisa dipakai tanpa `import`.
 
-| Fungsi | Hasil |
+|Fungsi|Hasil|
 |---|---|
-| `print(...)` | mencetak tanpa ganti baris |
-| `println(...)` | mencetak lalu ganti baris |
-| `input("Nama: ")` | `str or Error`, satu baris dari pengguna |
-| `len(x)` | jumlah isi, atau jumlah karakter |
-| `copy(x)` | salinan list, map, set, atau matrix |
-| `int(x)`, `float(x)` | mengubah ke angka. Dari teks hasilnya `or Error` |
-| `str(x)` | mengubah ke teks |
-| `rune(x)` | satu karakter |
-| `complex(a, b)` | bilangan kompleks |
-| `Error("pesan")` | nilai error |
-| `range(...)`, `enumerate(...)`, `zip(...)` | hanya di dalam `for` |
+|`print(...)`|mencetak tanpa ganti baris|
+|`println(...)`|mencetak lalu ganti baris|
+|`input("Nama: ")`|`str or Error`, satu baris dari pengguna|
+|`len(x)`|jumlah isi, atau jumlah karakter|
+|`copy(x)`|salinan list, map, set, atau matrix|
+|`int(x)`, `float(x)`|mengubah ke angka. Dari teks hasilnya `or Error`|
+|`str(x)`|mengubah ke teks|
+|`rune(x)`|satu karakter|
+|`complex(a, b)`|bilangan kompleks|
+|`Error("pesan")`|nilai error|
+|`range(...)`, `enumerate(...)`, `zip(...)`|hanya di dalam `for`|
 
 ## Fungsi milik list
 
-| Fungsi | Gunanya |
+|Fungsi|Gunanya|
 |---|---|
-| `append(x)` | tambah di akhir |
-| `insert(i, x)` | sisipkan di nomor `i` |
-| `extend(items)` | tambah semua isi list lain |
-| `pop()`, `pop(i)` | ambil dan hapus satu isi |
-| `sort(key=..., reverse=...)` | urutkan |
-| `reverse()`, `clear()` | balik urutan, kosongkan |
-| `index(x)` | letaknya, `int or None` |
-| `count(x)` | berapa kali muncul |
+|`append(x)`|tambah di akhir|
+|`insert(i, x)`|sisipkan di nomor `i`|
+|`extend(items)`|tambah semua isi list lain|
+|`pop()`, `pop(i)`|ambil dan hapus satu isi|
+|`sort(key=..., reverse=...)`|urutkan|
+|`reverse()`, `clear()`|balik urutan, kosongkan|
+|`index(x)`|letaknya, `int or None`|
+|`count(x)`|berapa kali muncul|
 
 ## Fungsi milik map dan set
 
-| Fungsi | Gunanya |
+|Fungsi|Gunanya|
 |---|---|
-| `m.get(k)` | nilainya, atau `None` |
-| `m.get(k, default)` | nilainya, atau cadangan |
-| `m.keys()`, `m.values()` | semua kunci atau nilai sebagai list |
-| `m.remove(k)`, `m.clear()` | hapus satu atau semua |
-| `s.add(x)`, `s.remove(x)`, `s.clear()` | untuk set |
+|`m.get(k)`|nilainya, atau `None`|
+|`m.get(k, default)`|nilainya, atau cadangan|
+|`m.keys()`, `m.values()`|semua kunci atau nilai sebagai list|
+|`m.remove(k)`, `m.clear()`|hapus satu atau semua|
+|`s.add(x)`, `s.remove(x)`, `s.clear()`|untuk set|
 
 ## Fungsi milik teks
 
-| Fungsi | Gunanya |
+|Fungsi|Gunanya|
 |---|---|
-| `split(sep)`, `join(items)` | pisah dan gabung |
-| `strip()` | buang spasi di ujung |
-| `lower()`, `upper()` | huruf kecil dan besar, A sampai Z |
-| `replace(a, b)` | ganti semua |
-| `startswith(x)`, `endswith(x)`, `contains(x)` | memeriksa isi |
-| `index(x)`, `count(x)` | letak dan jumlah |
-| `runes()` | semua karakter sebagai `list[rune]` |
+|`split(sep)`, `join(items)`|pisah dan gabung|
+|`strip()`|buang spasi di ujung|
+|`lower()`, `upper()`|huruf kecil dan besar, A sampai Z|
+|`replace(a, b)`|ganti semua|
+|`startswith(x)`, `endswith(x)`, `contains(x)`|memeriksa isi|
+|`index(x)`, `count(x)`|letak dan jumlah|
+|`runes()`|semua karakter sebagai `list[rune]`|
 
 === modul-bawaan | Modul bawaan | Referensi
 
@@ -988,57 +988,57 @@ Bisa dipakai tanpa `import`.
 
 ## `matrix`
 
-| Fungsi | Gunanya |
+|Fungsi|Gunanya|
 |---|---|
-| `zeros(rows, cols)` | berisi nol |
-| `identity(n)` | matriks identitas |
-| `random(rows, cols)` | acak dari 0 sampai 1 |
-| `from_rows(items)` | dari `list[list[float]]` |
+|`zeros(rows, cols)`|berisi nol|
+|`identity(n)`|matriks identitas|
+|`random(rows, cols)`|acak dari 0 sampai 1|
+|`from_rows(items)`|dari `list[list[float]]`|
 
 Milik matrix: `transpose()`, `sum()`, `row(i)`, `col(j)`, `rows`, `cols`.
 
 ## `file` dan `csv`
 
-| Fungsi | Hasil |
+|Fungsi|Hasil|
 |---|---|
-| `file.read(path)` | `str or Error` |
-| `file.write(path, text)` | `None or Error`, isi lama diganti |
-| `file.append(path, text)` | `None or Error` |
-| `file.exists(path)` | `bool` |
-| `file.lines(path)` | baris demi baris, di dalam `for` |
-| `csv.rows(path, sep)` | baris sebagai `list[str]`, di dalam `for` |
-| `csv.line(values)` | satu baris CSV sebagai teks |
+|`file.read(path)`|`str or Error`|
+|`file.write(path, text)`|`None or Error`, isi lama diganti|
+|`file.append(path, text)`|`None or Error`|
+|`file.exists(path)`|`bool`|
+|`file.lines(path)`|baris demi baris, di dalam `for`|
+|`csv.rows(path, sep)`|baris sebagai `list[str]`, di dalam `for`|
+|`csv.line(values)`|satu baris CSV sebagai teks|
 
 ## `json`
 
-| Fungsi | Hasil |
+|Fungsi|Hasil|
 |---|---|
-| `json.loads(text)` | tipe yang diminta `or Error` |
-| `json.dumps(x, indent=2)` | teks JSON |
+|`json.loads(text)`|tipe yang diminta `or Error`|
+|`json.dumps(x, indent=2)`|teks JSON|
 
 ## `parallel`
 
-| Fungsi | Hasil |
+|Fungsi|Hasil|
 |---|---|
-| `parallel.map(f, items)` | list hasil, dihitung di semua inti |
-| `parallel.cores()` | jumlah inti |
+|`parallel.map(f, items)`|list hasil, dihitung di semua inti|
+|`parallel.cores()`|jumlah inti|
 
 ## `time`
 
-| Fungsi | Gunanya |
+|Fungsi|Gunanya|
 |---|---|
-| `time.time()` | detik sejak 1970 |
-| `time.perf_counter()` | mengukur lama proses |
-| `time.sleep(seconds)` | menunggu |
-| `time.strftime("%Y-%m-%d")` | tanggal dan jam setempat sebagai teks |
+|`time.time()`|detik sejak 1970|
+|`time.perf_counter()`|mengukur lama proses|
+|`time.sleep(seconds)`|menunggu|
+|`time.strftime("%Y-%m-%d")`|tanggal dan jam setempat sebagai teks|
 
 ## `os`
 
-| Isi | Gunanya |
+|Isi|Gunanya|
 |---|---|
-| `os.args` | argumen program, nomor 0 adalah nama programnya |
-| `os.env(name)` | variabel lingkungan, `str or None` |
-| `os.exit(code)` | menghentikan program |
+|`os.args`|argumen program, nomor 0 adalah nama programnya|
+|`os.env(name)`|variabel lingkungan, `str or None`|
+|`os.exit(code)`|menghentikan program|
 
 === status | Status dan batasan | Referensi
 
